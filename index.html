@@ -146,13 +146,14 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 /* Mascot Positioning Fix */
 .hero-mascot {
-  position: absolute; right: 20px; top: -30px; height: 130%; 
+  position: absolute; right: 20px; top: 0; height: 100%; /* Dikecilkan agar tidak kepotong */
   z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); object-fit: contain;
+  pointer-events: none;
 }
 @media (max-width: 768px) {
   .hero h1 { max-width: 100%; font-size: 26px; }
   .hero p { max-width: 70%; font-size: 13px; }
-  .hero-mascot { top: auto; bottom: 0; height: 120px; right: 10px; }
+  .hero-mascot { top: auto; bottom: 0; height: 110px; right: 10px; opacity: 0.9; }
 }
 
 /* ============ BENTO GRID ============ */
@@ -225,8 +226,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .sidebar-member .role { font-size: 11px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-icon-sm { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(52, 199, 89, 0.15); color: var(--success); transition: all 0.2s; }
 .btn-icon-sm:hover { background: var(--success); color: white; }
-.btn-icon-sm.blue { background: rgba(0, 122, 255, 0.15); color: var(--primary); }
-.btn-icon-sm.blue:hover { background: var(--primary); color: white; }
 
 /* ============ FOOTER ============ */
 .bottom-footer {
@@ -263,7 +262,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .modal-overlay.active { opacity: 1; pointer-events: auto; }
 @media (min-width: 768px) { .modal-overlay { align-items: center; } }
-.modal-content { background: var(--bg-app); width: 100%; max-width: 500px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 24px; max-height: 85vh; overflow-y: auto; transform: translateY(100%); transition: transform 0.3s var(--spring); }
+.modal-content { background: var(--bg-app); width: 100%; max-width: 600px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 24px; max-height: 85vh; overflow-y: auto; transform: translateY(100%); transition: transform 0.3s var(--spring); }
 @media (min-width: 768px) { .modal-content { border-radius: var(--radius-lg); transform: translateY(20px) scale(0.95); } }
 .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
 .chip-btn { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; background: var(--glass-border); transition: all 0.2s; display: inline-block; text-align: center; }
@@ -278,6 +277,40 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .nav-item.active svg { transform: scale(1.1); }
 @media (min-width: 1024px) { .bottom-nav { display: none !important; } }
 
+/* ============ AL-QUR'AN ============ */
+.quran-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+@media (min-width: 768px) { .quran-header { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+.segmented-control { display: flex; background: rgba(118, 118, 128, 0.12); padding: 4px; border-radius: 12px; width: fit-content; flex-wrap: wrap; }
+.segmented-control button { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--txt-main); transition: all 0.2s; }
+.segmented-control button.active { background: var(--bg-app); box-shadow: 0 2px 8px rgba(0,0,0,0.1); color: var(--primary); }
+
+.search-bar { width: 100%; padding: 12px 16px 12px 40px; border-radius: var(--radius-sm); background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--txt-main); outline: none; transition: border-color 0.2s; }
+.search-bar:focus { border-color: var(--primary); }
+
+.surah-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 600px) { .surah-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .surah-grid { grid-template-columns: repeat(3, 1fr); } }
+.surah-card { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; }
+.surah-card:hover { background: var(--glass-hover); transform: translateY(-2px); }
+.surah-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--teal), var(--primary)); color: white; border-radius: 12px; font-weight: 800; font-size: 14px; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); flex-shrink: 0; }
+.surah-arab { font-family: var(--font-ar); font-size: 24px; color: var(--primary); line-height: 1; }
+
+/* Reader */
+.reader-topbar { position: sticky; top: 64px; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--glass-border); }
+.reader-actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+
+.ayah-block { padding: 24px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 16px; box-shadow: var(--glass-shadow); }
+.ayah-text { font-family: var(--font-ar); font-size: 28px; line-height: 2.2; text-align: right; direction: rtl; margin-bottom: 16px; transition: font-size 0.2s; color: var(--txt-main); }
+.ayah-latin { font-size: 14px; font-style: italic; color: var(--primary); margin-bottom: 8px; line-height: 1.5; }
+.ayah-trans { font-size: 15px; color: var(--txt-main); line-height: 1.6; }
+
+/* Arab Only Mode */
+.arab-only-mode .ayah-block { padding: 12px 16px; background: transparent; border: none; border-bottom: 1px dashed var(--glass-border); border-radius: 0; margin-bottom: 0; box-shadow: none; }
+.arab-only-mode .ayah-latin, .arab-only-mode .ayah-trans, .arab-only-mode .ayah-tools { display: none; }
+.arab-only-mode .ayah-text { font-size: 32px; line-height: 2; text-align: justify; text-align-last: center; margin-bottom: 0; }
+.arab-only-mode .ayah-text::after { content: "﴿" attr(data-ayah) "﴾"; font-family: var(--font-ar); font-size: 0.7em; color: var(--primary); margin: 0 8px; }
+
 /* Skeleton */
 .skeleton { background: linear-gradient(90deg, var(--glass-border) 25%, var(--glass-hover) 50%, var(--glass-border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -289,7 +322,8 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <header class="top-header">
   <div class="brand-wrap">
-    <img id="nav-logo" class="brand-logo" src="https://drive.google.com/thumbnail?id=11oiYTTWsK9xvFG6oW7z2fie1RADI9Xiv&sz=w400" alt="IPARI" referrerpolicy="no-referrer">
+    <!-- LOGO BARU DARI USER -->
+    <img id="nav-logo" class="brand-logo" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w400" alt="IPARI" referrerpolicy="no-referrer">
     <div>
       <div class="brand-title">PD IPARI</div>
       <div class="brand-sub">Kab. Bangkalan</div>
@@ -378,9 +412,19 @@ const S = {
 };
 
 const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $ = s => [...document.querySelectorAll(s)];
 const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatRp = num => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
+
+// Helper untuk mencari kunci kolom secara fleksibel
+const getKValue = (obj, keywords) => {
+  const keys = Object.keys(obj);
+  for (let k of keywords) {
+    const found = keys.find(key => key.toLowerCase().includes(k.toLowerCase()));
+    if (found && obj[found] !== undefined && obj[found] !== '') return obj[found];
+  }
+  return '';
+};
 
 /* ==========================================================
    INITIALIZATION & ROUTING
@@ -490,7 +534,7 @@ async function fetchData(force = false) {
 function render() {
   const app = $('#app');
   
-  $$('.nav-item, .nav-link').forEach(el => {
+  $('.nav-item, .nav-link').forEach(el => {
     el.classList.toggle('active', el.dataset.go === S.route);
   });
 
@@ -524,15 +568,11 @@ function viewBeranda() {
   const keuangan = S.data.keuangan || [];
   
   keuangan.forEach(k => {
-    // Ambil angka murni dari kolom "Jumlah (Rp)" yang mungkin berisi teks "Rp 50.000" atau angka biasa
-    let rawNominal = k['Jumlah (Rp)'] || k.jumlah || 0;
-    if (typeof rawNominal === 'string') {
-        rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,"")); // Bersihkan karakter non-angka
-    }
+    let rawNominal = getKValue(k, ['jumlah', 'nominal']) || 0;
+    if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
     
-    // Cek jenis transaksi dari kolom "Jenis (Pemasukan Iuran / Pemasukan Lain / Pengeluaran)"
-    const jenis = (k['Jenis (Pemasukan Iuran / Pemasukan Lain / Pengeluaran)'] || '').toLowerCase();
+    const jenis = (getKValue(k, ['jenis']) || '').toLowerCase();
     
     if (jenis.includes('pemasukan')) { 
         saldo += nominal; 
@@ -623,12 +663,13 @@ function viewBeranda() {
           </div>
         </div>
         
-        <!-- CARD KEUANGAN -->
-        <div class="bento-card card-emerald" onclick="openKeuangan(${saldo}, ${masuk}, ${keluar})">
+        <!-- CARD KEUANGAN (Memicu Modal Detail) -->
+        <div class="bento-card card-emerald" onclick="openKeuangan()">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
           <div>
             <div class="bento-title">Rekap Keuangan</div>
             <div class="bento-desc" style="font-size:14px; font-weight:700;">Saldo: ${formatRp(saldo)}</div>
+            <button style="margin-top:8px; background:rgba(255,255,255,0.2); padding:6px 12px; border-radius:12px; font-size:11px; font-weight:bold; color:white; border:none; cursor:pointer;">Lihat Detail</button>
           </div>
         </div>
 
@@ -654,7 +695,7 @@ function viewBeranda() {
   const footerHTML = `
     <div class="bottom-footer">
       <div class="footer-left">
-        <img src="https://drive.google.com/thumbnail?id=11oiYTTWsK9xvFG6oW7z2fie1RADI9Xiv&sz=w400" class="footer-logo" alt="Logo" referrerpolicy="no-referrer">
+        <img src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w400" class="footer-logo" alt="Logo" referrerpolicy="no-referrer">
         <div class="footer-text">
           <h4>${esc(p['Footer Credit'] || 'Developed by TIM-IT IPARI Kemenag Bangkalan')}</h4>
           <p>${esc(p['Footer Hak Cipta'] || '© 2026 PD IPARI Kabupaten Bangkalan')}<br>
@@ -680,7 +721,7 @@ function viewBeranda() {
   // Logika Pencarian Sidebar
   $('#sidebar-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $$('#sidebar-members .sidebar-member').forEach(el => {
+    $('#sidebar-members .sidebar-member').forEach(el => {
       el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -720,54 +761,68 @@ $('#modal-overlay').onclick = (e) => {
   if (e.target.id === 'modal-overlay') $('#modal-overlay').classList.remove('active');
 };
 
-function openKeuangan(saldo, masuk, keluar) {
-  const data = S.data.keuangan || [];
-  const history = data.map(k => {
-    // Ambil nilai nominal bersih
-    let rawNominal = k['Jumlah (Rp)'] || k.jumlah || 0;
+function openKeuangan() {
+  const keuangan = S.data.keuangan || [];
+  let runningSaldo = 0;
+  
+  // Urutkan data berdasarkan tanggal (terlama ke terbaru)
+  const sortedData = [...keuangan].sort((a, b) => {
+    const d1 = new Date(getKValue(a, ['tanggal']) || 0);
+    const d2 = new Date(getKValue(b, ['tanggal']) || 0);
+    return d1 - d2;
+  });
+
+  const rows = sortedData.map((k, index) => {
+    let rawNominal = getKValue(k, ['jumlah', 'nominal']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
     
-    // Cek jenis
-    const jenisStr = k['Jenis (Pemasukan Iuran / Pemasukan Lain / Pengeluaran)'] || '';
-    const isMasuk = jenisStr.toLowerCase().includes('pemasukan');
+    const jenisStr = (getKValue(k, ['jenis']) || '').toLowerCase();
+    const isMasuk = jenisStr.includes('pemasukan');
+    
+    if (isMasuk) runningSaldo += nominal;
+    else runningSaldo -= nominal;
+
+    const tgl = getKValue(k, ['tanggal']) || '-';
+    const ket = getKValue(k, ['uraian', 'keterangan']) || '-';
 
     return `
-      <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px dashed var(--glass-border);">
-        <div style="flex:1; padding-right:12px;">
-          <div style="font-weight:600; font-size:14px; line-height:1.3; margin-bottom:2px;">${esc(k['Uraian / Keterangan'] || '-')}</div>
-          <div class="text-muted" style="font-size:11px;">${esc(k['Tanggal'] || '-')} • ${esc(k['Kategori'] || 'Umum')}</div>
-        </div>
-        <div style="font-weight:700; font-size:14px; color:${isMasuk ? 'var(--success)' : 'var(--danger)'}; white-space:nowrap;">
+      <tr style="border-bottom: 1px solid var(--glass-border);">
+        <td style="padding: 10px 8px; text-align: center; color:var(--txt-muted);">${index + 1}</td>
+        <td style="padding: 10px 8px; white-space: nowrap;">${esc(tgl)}</td>
+        <td style="padding: 10px 8px; font-weight:600; min-width:150px;">${esc(ket)}</td>
+        <td style="padding: 10px 8px; text-align: right; color: ${isMasuk ? 'var(--success)' : 'var(--danger)'}; white-space: nowrap; font-weight:700;">
           ${isMasuk ? '+' : '-'} ${formatRp(nominal)}
-        </div>
-      </div>
+        </td>
+        <td style="padding: 10px 8px; text-align: right; font-weight: bold; white-space: nowrap;">${formatRp(runningSaldo)}</td>
+      </tr>
     `;
   }).join('');
 
   openModal(`
-    <h2 style="font-size:22px; font-weight:800; margin-bottom:4px;">Rekap Keuangan</h2>
-    <p class="text-muted" style="margin-bottom:20px;">Ringkasan Kas PD IPARI</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:4px;">Buku Kas Keuangan</h2>
+        <p class="text-muted">Detail pemasukan & pengeluaran PD IPARI</p>
+      </div>
+      <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
     
-    <div style="background:var(--primary); color:white; padding:20px; border-radius:var(--radius-md); margin-bottom:20px; text-align:center;">
-      <div style="font-size:13px; opacity:0.8; font-weight:600; text-transform:uppercase; margin-bottom:4px;">Saldo Akhir</div>
-      <div style="font-size:28px; font-weight:800;">${formatRp(saldo)}</div>
-    </div>
-
-    <div style="display:flex; gap:12px; margin-bottom:24px;">
-      <div style="flex:1; background:var(--glass-border); padding:12px; border-radius:var(--radius-sm); text-align:center;">
-        <div class="text-muted" style="font-size:11px; text-transform:uppercase; font-weight:700;">Pemasukan</div>
-        <div style="font-weight:800; color:var(--success);">${formatRp(masuk)}</div>
-      </div>
-      <div style="flex:1; background:var(--glass-border); padding:12px; border-radius:var(--radius-sm); text-align:center;">
-        <div class="text-muted" style="font-size:11px; text-transform:uppercase; font-weight:700;">Pengeluaran</div>
-        <div style="font-weight:800; color:var(--danger);">${formatRp(keluar)}</div>
-      </div>
-    </div>
-
-    <h3 style="font-size:16px; margin-bottom:8px;">Riwayat Transaksi</h3>
-    <div style="max-height:300px; overflow-y:auto; padding-right:8px;">
-      ${history || '<div class="text-muted">Belum ada data transaksi di Spreadsheet.</div>'}
+    <div style="overflow-x: auto; max-height: 60vh; border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <thead style="background: var(--glass-border); position: sticky; top: 0; z-index: 10;">
+          <tr>
+            <th style="padding: 12px 8px; text-align: center; font-weight:800;">No</th>
+            <th style="padding: 12px 8px; text-align: left; font-weight:800;">Tanggal</th>
+            <th style="padding: 12px 8px; text-align: left; font-weight:800;">Keterangan</th>
+            <th style="padding: 12px 8px; text-align: right; font-weight:800;">Nominal</th>
+            <th style="padding: 12px 8px; text-align: right; font-weight:800;">Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows || '<tr><td colspan="5" style="text-align: center; padding: 20px;" class="text-muted">Belum ada data transaksi di Spreadsheet.</td></tr>'}
+        </tbody>
+      </table>
     </div>
   `);
 }
@@ -961,11 +1016,11 @@ function viewSurat() {
 }
 
 /* ==========================================================
-   AL-QUR'AN (ASYNC FIXED)
+   AL-QUR'AN
    ========================================================== */
 function viewAlQuran() {
   $('#app').innerHTML = `
-    <div class="fade-in" style="max-width:900px; margin:0 auto;">
+    <div class="fade-in" style="max-width:1000px; margin:0 auto;">
       <div class="quran-header">
         <div>
           <h1>Al-Qur'an Digital</h1>
@@ -976,14 +1031,18 @@ function viewAlQuran() {
           <button class="${S.quran.listMode === 'juz' ? 'active' : ''}" data-qtab="juz">Per Juz</button>
         </div>
       </div>
-      <div id="q-content"></div>
+      <div id="q-content">
+        <div class="skeleton" style="height:60px; margin-bottom:16px;"></div>
+        <div class="skeleton" style="height:80px; margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:80px;"></div>
+      </div>
     </div>
   `;
 
-  $$('#q-tabs button').forEach(b => {
+  $('#q-tabs button').forEach(b => {
     b.onclick = () => {
       S.quran.listMode = b.dataset.qtab;
-      $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      $('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
       loadQuranContent();
     };
   });
@@ -1046,7 +1105,7 @@ async function loadQuranContent() {
 
   $('#q-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $$('.surah-card').forEach(c => {
+    $('.surah-card').forEach(c => {
       c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -1097,14 +1156,15 @@ function renderQuranReader(isJuz = false) {
   
   container.innerHTML = `
     <div class="reader-topbar">
-      <button class="icon-btn" onclick="loadQuranContent()" style="background:transparent;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div style="font-weight:800; font-size:16px;">${esc(title)}</div>
+      <button class="icon-btn" onclick="loadQuranContent()" style="background:transparent; flex-shrink:0;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div style="font-weight:800; font-size:16px; flex-shrink:0;">${esc(title)}</div>
+      
       <div class="reader-actions">
         <div class="segmented-control" style="padding:2px;">
           <button class="${q.mode === 'lengkap' ? 'active' : ''}" onclick="setQuranMode('lengkap')">Lengkap</button>
           <button class="${q.mode === 'arab' ? 'active' : ''}" onclick="setQuranMode('arab')">Arab Saja</button>
         </div>
-        <select id="qari-select" class="chip-btn" style="outline:none;">
+        <select id="qari-select" class="chip-btn" style="outline:none; padding:6px 12px;">
           <option value="01" ${q.qari==='01'?'selected':''}>Al-Juhany</option>
           <option value="02" ${q.qari==='02'?'selected':''}>Al-Qasim</option>
           <option value="03" ${q.qari==='03'?'selected':''}>As-Sudais</option>
@@ -1113,6 +1173,7 @@ function renderQuranReader(isJuz = false) {
         </select>
       </div>
     </div>
+    
     <div class="${q.mode === 'arab' ? 'arab-only-mode' : ''}" id="ayah-container">
       ${data.map(a => `
         <div class="ayah-block">
@@ -1120,24 +1181,26 @@ function renderQuranReader(isJuz = false) {
           ${q.mode === 'lengkap' ? `
             <div class="ayah-latin">${esc(a.teksLatin)}</div>
             <div class="ayah-trans">${esc(a.teksIndonesia)}</div>
-            <div class="ayah-tools" style="margin-top:12px; display:flex; gap:8px;">
-              ${a.audio && a.audio[q.qari] ? `<button class="chip-btn" onclick="playAudio('${esc(a.audio[q.qari])}')">▶ Putar</button>` : ''}
-              <button class="chip-btn" onclick="copyAyah('${esc(a.teksArab)}', '${esc(a.teksIndonesia)}', '${esc(isJuz ? a.surahName : q.activeSurah.namaLatin)}', ${a.nomorAyat})">Salin</button>
+            <div class="ayah-tools" style="margin-top:16px; display:flex; gap:8px;">
+              ${a.audio && a.audio[q.qari] ? `<button class="chip-btn" onclick="playAudio('${esc(a.audio[q.qari])}')" style="padding:6px 12px; font-size:12px;">▶ Putar</button>` : ''}
+              <button class="chip-btn" onclick="copyAyah('${esc(a.teksArab)}', '${esc(a.teksIndonesia)}', '${esc(isJuz ? a.surahName : q.activeSurah.namaLatin)}', ${a.nomorAyat})" style="padding:6px 12px; font-size:12px;">Salin</button>
             </div>
           ` : ''}
         </div>
       `).join('')}
     </div>
+    
     <div style="position:fixed; bottom:100px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:90;">
-      <button class="icon-btn glass" onclick="changeFontSize(2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1);">A+</button>
-      <button class="icon-btn glass" onclick="changeFontSize(-2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1);">A-</button>
+      <button class="icon-btn glass" onclick="changeFontSize(2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-weight:bold;">A+</button>
+      <button class="icon-btn glass" onclick="changeFontSize(-2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-weight:bold;">A-</button>
     </div>
   `;
+  
   $('#qari-select').onchange = (e) => { q.qari = e.target.value; renderQuranReader(isJuz); };
 }
 
 function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
-function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $$('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
+function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
 let audioPlayer = null;
 function playAudio(url) { if (audioPlayer) audioPlayer.pause(); audioPlayer = new Audio(url); audioPlayer.play(); }
 function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
