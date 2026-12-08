@@ -701,10 +701,31 @@ function openKUA(id) {
 function viewPengurus() {
   const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
   const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
+  
+  // Pisahkan pengurus berdasarkan kategori
   const inti = pengurus.filter(x => x.bidang === 'INTI');
+  const dewan = pengurus.filter(x => x.bidang === 'DEWAN');
+
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:900px; margin:0 auto;">
       <h1 style="margin-bottom:24px;">Struktur Pengurus</h1>
+      
+      <!-- DEWAN & PELINDUNG -->
+      ${dewan.length ? `
+      <h2 class="section-title" style="margin-bottom:16px;">Dewan & Pelindung</h2>
+      <div class="list-grid" style="margin-bottom:32px;">
+        ${dewan.map(x => `
+          <div class="list-item">
+            <div class="avatar-lg" style="background:var(--slate); color:white;">${esc((x.nama||'?').substring(0,2).toUpperCase())}</div>
+            <div class="item-info">
+              <div class="item-title">${esc(x.nama || 'Belum Ditetapkan')}</div>
+              <div class="item-sub" style="font-weight:700;">${esc(x.jabatan)}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>` : ''}
+
+      <!-- PENGURUS INTI -->
       <h2 class="section-title" style="margin-bottom:16px;">Pengurus Inti</h2>
       <div class="list-grid" style="margin-bottom:32px;">
         ${inti.map(x => `
@@ -714,14 +735,19 @@ function viewPengurus() {
           </div>
         `).join('')}
       </div>
+
+      <!-- BIDANG & SEKSI -->
       <h2 class="section-title" style="margin-bottom:16px;">Bidang & Seksi</h2>
       <div class="list-grid">
-        ${bidang.map(x => `
+        ${bidang.length ? bidang.map(x => `
           <div class="list-item">
             <div class="avatar-lg" style="background:var(--purple); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-            <div class="item-info"><div class="item-title">${esc(x.nama)}</div><div class="item-sub">${x.jumlah || 0} Anggota</div></div>
+            <div class="item-info">
+              <div class="item-title">${esc(x.nama)}</div>
+              <div class="item-sub">${x.jumlah || 0} Anggota</div>
+            </div>
           </div>
-        `).join('')}
+        `).join('') : '<div class="text-muted glass-panel" style="padding:20px; text-align:center;">Data Bidang belum tersedia. Klik tombol Refresh di pojok kanan atas.</div>'}
       </div>
     </div>
   `;
