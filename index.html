@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#f2f2f7" />
+<meta name="theme-color" content="#f5f5f7" />
 <title>PD IPARI Kabupaten Bangkalan — Portal Digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
   
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-border: rgba(255, 255, 255, 0.8);
-  --glass-hover: rgba(255, 255, 255, 0.85);
+  --glass-hover: rgba(255, 255, 255, 0.9);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
   
   --primary: #007aff;
@@ -56,7 +56,7 @@
   
   --glass-bg: rgba(30, 30, 30, 0.65);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-hover: rgba(50, 50, 50, 0.85);
+  --glass-hover: rgba(50, 50, 50, 0.9);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
@@ -76,7 +76,7 @@ body {
 img { max-width: 100%; display: block; }
 a { text-decoration: none; color: var(--primary); }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-input, select { font-family: inherit; font-size: 16px; /* prevents iOS zoom */ }
+input, select { font-family: inherit; font-size: 16px; }
 
 /* ============ BACKGROUND MESH ============ */
 .bg-mesh {
@@ -89,14 +89,7 @@ input, select { font-family: inherit; font-size: 16px; /* prevents iOS zoom */ }
   transition: background 0.6s var(--ease);
 }
 
-/* ============ GLASSMORPHISM UTILS ============ */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
+/* ============ UTILS ============ */
 .glass-panel {
   background: var(--glass-bg);
   backdrop-filter: blur(24px) saturate(180%);
@@ -105,13 +98,12 @@ input, select { font-family: inherit; font-size: 16px; /* prevents iOS zoom */ }
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
-
-/* ============ TYPOGRAPHY SCALE ============ */
 h1 { font-size: clamp(24px, 5vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
 h2 { font-size: clamp(20px, 4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01em; }
-p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-height: 1.6; }
 .text-muted { font-size: 13px; color: var(--txt-muted); font-weight: 500; }
+.fade-in { animation: fadeIn 0.4s var(--ease); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ============ LAYOUT & HEADER ============ */
 .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
@@ -143,7 +135,7 @@ p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-heig
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
   display: flex; justify-content: space-around;
-  padding: 10px 10px 20px 10px; /* Safe area bottom */
+  padding: 10px 10px 20px 10px; 
   background: var(--glass-bg);
   backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-top: 1px solid var(--glass-border);
@@ -172,6 +164,10 @@ p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-heig
   }
   .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); }
 }
+
+/* ============ SKELETON LOADER ============ */
+.skeleton { background: linear-gradient(90deg, var(--glass-border) 25%, var(--glass-hover) 50%, var(--glass-border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* ============ HERO / BANNER ============ */
 .hero {
@@ -207,9 +203,7 @@ p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-heig
   gap: 16px;
   margin-bottom: 32px;
 }
-@media (min-width: 768px) {
-  .bento-grid { grid-template-columns: repeat(4, 1fr); }
-}
+@media (min-width: 768px) { .bento-grid { grid-template-columns: repeat(4, 1fr); } }
 .bento-card {
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -221,15 +215,11 @@ p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-heig
 .bento-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
 .bento-card:active { transform: scale(0.97); }
 
-/* Sizes */
 .bento-card.span-2 { grid-column: span 2; }
-.bento-card.tall { grid-row: span 2; }
 
-/* Colors */
 .card-blue { background: linear-gradient(135deg, #007aff, #00c6ff); color: white; }
 .card-orange { background: linear-gradient(135deg, #ff9500, #ff5e00); color: white; }
 .card-purple { background: linear-gradient(135deg, #af52de, #5e5ce6); color: white; }
-.card-emerald { background: linear-gradient(135deg, #34c759, #00b09b); color: white; }
 .card-gray { background: var(--glass-bg); color: var(--txt-main); border: 1px solid var(--glass-border); }
 
 .bento-icon {
@@ -253,7 +243,7 @@ p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-heig
 }
 .badge-pill.maint { background: rgba(0,0,0,0.3); color: #fff; }
 
-/* ============ LIST ITEMS (Members / KUA) ============ */
+/* ============ LIST ITEMS ============ */
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 
@@ -379,15 +369,6 @@ p.lead { font-size: clamp(14px, 2.5vw, 17px); color: var(--txt-muted); line-heig
   content: "﴿" attr(data-ayah) "﴾";
   font-family: var(--font-ar); font-size: 0.7em; color: var(--primary); margin: 0 8px;
 }
-
-/* Skeleton */
-.skeleton { background: linear-gradient(90deg, var(--glass-border) 25%, var(--glass-hover) 50%, var(--glass-border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-/* Utilities */
-.fade-in { animation: fadeIn 0.4s var(--ease); }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.d-none { display: none !important; }
 </style>
 </head>
 <body>
@@ -471,14 +452,14 @@ const S = {
   route: 'beranda',
   theme: localStorage.getItem(THEME_KEY) || 'light',
   quran: {
-    listMode: 'surah', // 'surah' | 'juz'
+    listMode: 'surah',
     surahList: JSON.parse(localStorage.getItem(QURAN_CACHE)) || null,
     activeSurah: null,
     activeJuz: null,
     juzAyahs: null,
     qari: '05',
-    mode: 'lengkap', // 'lengkap' | 'arab'
-    fontSize: 28 // 22, 28, 34, 40
+    mode: 'lengkap',
+    fontSize: 28
   }
 };
 
@@ -492,12 +473,10 @@ const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':
 function init() {
   setTheme(S.theme);
   
-  // Mobile Nav show
   if (window.innerWidth < 900) {
     $('#bottom-nav').classList.add('show');
   }
 
-  // Event Listeners for Navigation
   document.body.addEventListener('click', e => {
     const btn = e.target.closest('[data-go]');
     if (btn) {
@@ -506,7 +485,6 @@ function init() {
     }
   });
 
-  // Theme & Refresh
   $('#btn-theme').onclick = () => setTheme(S.theme === 'dark' ? 'light' : 'dark');
   $('#btn-refresh').onclick = (e) => {
     e.currentTarget.querySelector('svg').style.animation = 'spin 1s linear infinite';
@@ -515,7 +493,6 @@ function init() {
     });
   };
 
-  // Handle Hash Change
   window.addEventListener('hashchange', () => {
     const r = location.hash.replace('#', '') || 'beranda';
     if (r !== S.route) {
@@ -524,10 +501,21 @@ function init() {
     }
   });
 
-  // Set Initial Route
   S.route = location.hash.replace('#', '') || 'beranda';
   
-  // Fetch Data
+  // Render Skeleton First to avoid blank screen
+  $('#app').innerHTML = `
+    <div class="fade-in" style="padding-top:20px;">
+      <div class="skeleton" style="height:200px; margin-bottom:24px; border-radius:24px;"></div>
+      <div class="bento-grid">
+        <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+        <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+        <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+        <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+      </div>
+    </div>
+  `;
+
   fetchData(false);
 }
 
@@ -541,7 +529,6 @@ function setTheme(t) {
   localStorage.setItem(THEME_KEY, t);
   document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#000000' : '#f5f5f7';
   
-  // Update icon
   const icon = $('#theme-icon');
   if (t === 'dark') {
     icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -564,15 +551,33 @@ async function fetchData(force = false) {
 
   try {
     const res = await fetch(GAS_API_URL + (force ? '?action=refresh' : ''));
-    const json = await res.json();
-    if (json.status === 'ok' || json.data) {
-      S.data = json.data;
-      localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
-      render();
+    const text = await res.text();
+    let json;
+    try {
+        json = JSON.parse(text);
+    } catch (err) {
+        throw new Error("Respon API bukan JSON. Pastikan Web App GAS di-deploy dengan akses 'Anyone'.");
     }
+    
+    const fetchedData = json.data || json;
+    if (!fetchedData.profil) {
+        throw new Error("Format data tidak sesuai (profil tidak ditemukan).");
+    }
+
+    S.data = fetchedData;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
+    render();
   } catch (e) {
     console.error('Fetch error:', e);
-    if (!S.data) alert('Gagal memuat data. Periksa koneksi internet.');
+    if (!S.data) {
+        $('#app').innerHTML = `
+            <div class="glass-panel" style="padding:24px; margin-top:20px; border-color:var(--danger); text-align:center;">
+                <h3 style="color:var(--danger); margin-bottom:8px;">Gagal Memuat Data</h3>
+                <p class="text-muted" style="margin-bottom:16px;">${esc(e.message)}</p>
+                <button class="chip-btn" style="background:var(--primary); color:white;" onclick="location.reload()">Muat Ulang</button>
+            </div>
+        `;
+    }
   }
 }
 
@@ -581,17 +586,41 @@ async function fetchData(force = false) {
    ========================================================== */
 function render() {
   const app = $('#app');
-  app.innerHTML = '';
   
-  // Update Nav active states
   $('.nav-item, .nav-link').forEach(el => {
     el.classList.toggle('active', el.dataset.go === S.route);
   });
 
-  // Reset scroll
+  if (S.route === 'alquran') {
+     viewAlQuran();
+     return;
+  }
+
+  if (S.route === 'surat') {
+     viewSurat();
+     return;
+  }
+
+  if (!S.data) {
+     if (app.innerHTML === '') {
+         app.innerHTML = `
+            <div class="fade-in" style="padding-top:20px;">
+                <div class="skeleton" style="height:200px; margin-bottom:24px; border-radius:24px;"></div>
+                <div class="bento-grid">
+                  <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+                  <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+                  <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+                  <div class="skeleton" style="height:120px; border-radius:24px;"></div>
+                </div>
+            </div>
+         `;
+     }
+     return;
+  }
+
+  app.innerHTML = '';
   window.scrollTo(0, 0);
 
-  // Route matching
   switch (S.route) {
     case 'beranda': viewBeranda(); break;
     case 'profil': viewProfil(); break;
@@ -599,8 +628,6 @@ function render() {
     case 'kua': viewKUA(); break;
     case 'kegiatan': viewKegiatan(); break;
     case 'unduhan': viewUnduhan(); break;
-    case 'alquran': viewAlQuran(); break;
-    case 'surat': viewSurat(); break;
     default: viewBeranda();
   }
 }
@@ -609,7 +636,6 @@ function render() {
    VIEWS (PAGES)
    ========================================================== */
 function viewBeranda() {
-  if (!S.data) return;
   const p = S.data.profil || {};
   const stats = S.data.stats || { anggota: 0, kua: 0, kegiatan: 0 };
   const maskot = p['Maskot'] || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
@@ -627,7 +653,6 @@ function viewBeranda() {
       </div>
 
       <div class="bento-grid">
-        <!-- Row 1 -->
         <div class="bento-card card-blue span-2" data-go="alquran">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h9a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/><path d="M20 4h-4a3 3 0 0 0-3 3v14h4a3 3 0 0 0 3-3z"/></svg></div>
           <div>
@@ -650,7 +675,6 @@ function viewBeranda() {
           </div>
         </div>
 
-        <!-- Row 2 -->
         <div class="bento-card card-orange" data-go="kegiatan">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
           <div>
@@ -702,7 +726,6 @@ function viewBeranda() {
 }
 
 function viewPengurus() {
-  if (!S.data) return;
   const p = S.data.pengurus || [];
   const b = S.data.bidang || [];
   const inti = p.filter(x => x.bidang === 'INTI');
@@ -756,7 +779,6 @@ function viewPengurus() {
 }
 
 function viewKUA() {
-  if (!S.data) return;
   const k = S.data.kua || [];
   $('#app').innerHTML = `
     <div class="fade-in">
@@ -777,7 +799,6 @@ function viewKUA() {
 }
 
 function viewProfil() {
-  if (!S.data) return;
   const p = S.data.profil || {};
   const misi = [1,2,3,4,5].map(i=>p['Misi '+i]).filter(Boolean);
   
@@ -815,7 +836,6 @@ function viewProfil() {
 }
 
 function viewKegiatan() {
-  if (!S.data) return;
   const k = S.data.kegiatan || [];
   $('#app').innerHTML = `
     <div class="fade-in">
@@ -840,7 +860,6 @@ function viewKegiatan() {
 }
 
 function viewUnduhan() {
-  if (!S.data) return;
   const u = S.data.unduhan || [];
   $('#app').innerHTML = `
     <div class="fade-in">
@@ -880,7 +899,6 @@ function viewSurat() {
    AL-QUR'AN LOGIC (ASYNC FIXED)
    ========================================================== */
 function viewAlQuran() {
-  // 1. Render Shell (Sync) - Prevent [object Promise]
   $('#app').innerHTML = `
     <div class="fade-in">
       <div class="quran-header">
@@ -902,7 +920,6 @@ function viewAlQuran() {
     </div>
   `;
 
-  // Bind Tabs
   $('#q-tabs button').forEach(b => {
     b.onclick = () => {
       S.quran.listMode = b.dataset.qtab;
@@ -911,7 +928,6 @@ function viewAlQuran() {
     };
   });
 
-  // 2. Load Data (Async)
   loadQuranContent();
 }
 
@@ -933,7 +949,6 @@ async function loadQuranContent() {
     return;
   }
 
-  // Surah Mode
   if (!S.quran.surahList) {
     try {
       const res = await fetch('https://equran.id/api/v2/surat');
@@ -967,7 +982,6 @@ async function loadQuranContent() {
     </div>
   `;
 
-  // Live Search
   $('#q-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
     $('.surah-card').forEach(c => {
@@ -978,7 +992,7 @@ async function loadQuranContent() {
 
 async function openSurah(nomor) {
   const container = $('#q-content');
-  container.innerHTML = '<div class="skeleton" style="height:400px;"></div>';
+  container.innerHTML = '<div class="skeleton" style="height:400px; border-radius:24px;"></div>';
   
   try {
     const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
@@ -995,7 +1009,7 @@ async function openSurah(nomor) {
 
 async function openJuz(nomor) {
   const container = $('#q-content');
-  container.innerHTML = '<div class="skeleton" style="height:400px;"></div>';
+  container.innerHTML = '<div class="skeleton" style="height:400px; border-radius:24px;"></div>';
   
   const start = JUZ_START[nomor-1];
   const end = nomor < 30 ? JUZ_START[nomor] : [114, 6];
@@ -1003,9 +1017,7 @@ async function openJuz(nomor) {
   try {
     let ayahs = [];
     for (let i = start[0]; i <= end[0]; i++) {
-      if (!S.quran.surahList) await loadQuranContent(); // ensure loaded
-      let surahData = S.quran.surahList[i-1]; // API list order same as index
-      // Fetch specific surah data if not loaded
+      if (!S.quran.surahList) await loadQuranContent();
       const res = await fetch(`https://equran.id/api/v2/surat/${i}`);
       const json = await res.json();
       if (json.code === 200) {
@@ -1073,7 +1085,6 @@ function renderQuranReader(isJuz = false) {
       `).join('')}
     </div>
 
-    <!-- Floating Controls for Font Size -->
     <div style="position:fixed; bottom:100px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:90;">
       <button class="icon-btn glass" onclick="changeFontSize(2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1);">A+</button>
       <button class="icon-btn glass" onclick="changeFontSize(-2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1);">A-</button>
