@@ -277,7 +277,7 @@ const S = {
 };
 
 const $ = s => document.querySelector(s);
-const $ = s => [...document.querySelectorAll(s)];
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatRp = num => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
 
@@ -379,7 +379,7 @@ async function fetchData(force = false) {
 function render() {
   try {
     const app = $('#app');
-    $('.nav-item, .nav-link').forEach(el => {
+    $$('.nav-item, .nav-link').forEach(el => {
       el.classList.toggle('active', el.dataset.go === S.route);
     });
     if (S.route === 'alquran') { viewAlQuran(); return; }
@@ -547,7 +547,7 @@ function viewBeranda() {
 
   $('#sidebar-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $('#sidebar-members .sidebar-member').forEach(el => {
+    $$('#sidebar-members .sidebar-member').forEach(el => {
       el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -847,10 +847,10 @@ function viewAlQuran() {
     </div>
   `;
 
-  $('#q-tabs button').forEach(b => {
+  $$('#q-tabs button').forEach(b => {
     b.onclick = () => {
       S.quran.listMode = b.dataset.qtab;
-      $('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
       loadQuranContent();
     };
   });
@@ -911,7 +911,7 @@ async function loadQuranContent() {
 
   $('#q-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $('.surah-card').forEach(c => {
+    $$('.surah-card').forEach(c => {
       c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -1002,7 +1002,7 @@ function renderQuranReader(isJuz = false) {
 }
 
 function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
-function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
+function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $$('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
 let audioPlayer = null;
 function playAudio(url) { if (audioPlayer) audioPlayer.pause(); audioPlayer = new Audio(url); audioPlayer.play(); }
 function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
