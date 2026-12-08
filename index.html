@@ -1011,3 +1011,26 @@ init();
 </script>
 </body>
 </html>
+
+function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
+
+init();
+
+    <script>
+    // Daftarkan Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('ServiceWorker berhasil didaftarkan');
+          })
+          .catch(err => {
+            console.log('ServiceWorker gagal didaftarkan', err);
+          });
+      });
+    }
+  </script>
+</body>
+</script>
+</body>
+</html>
