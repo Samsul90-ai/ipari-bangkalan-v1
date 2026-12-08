@@ -8,15 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Ikon Tab Browser & Apple -->
-  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
-  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
+
 <!-- ================= PWA CONFIG ================= -->
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="IPARI BKL">
 <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
+<link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
 <!-- ============================================== -->
 
 <style>
@@ -698,6 +697,76 @@ function openKUA(id) {
   `);
 }
 
+function viewPengurus() {
+  const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
+  const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
+  
+  let intiHtml = '';
+  let dewanHtml = '';
+  let bidangHtml = '';
+
+  const inti = pengurus.filter(x => x && x.bidang === 'INTI');
+  const dewan = pengurus.filter(x => x && x.bidang === 'DEWAN');
+
+  if (dewan.length > 0) {
+    dewanHtml += `<h2 class="section-title" style="margin-bottom:16px;">Dewan & Pelindung</h2><div class="list-grid" style="margin-bottom:32px;">`;
+    dewan.forEach(x => {
+      const nama = x.nama || 'Belum Ditetapkan';
+      dewanHtml += `
+        <div class="list-item">
+          <div class="avatar-lg" style="background:var(--slate); color:white;">${esc(nama.substring(0,2).toUpperCase())}</div>
+          <div class="item-info">
+            <div class="item-title">${esc(nama)}</div>
+            <div class="item-sub" style="font-weight:700;">${esc(x.jabatan || '-')}</div>
+          </div>
+        </div>`;
+    });
+    dewanHtml += `</div>`;
+  }
+
+  if (inti.length > 0) {
+    intiHtml += `<h2 class="section-title" style="margin-bottom:16px;">Pengurus Inti</h2><div class="list-grid" style="margin-bottom:32px;">`;
+    inti.forEach(x => {
+      const nama = x.nama || '-';
+      intiHtml += `
+        <div class="list-item" onclick="${x.idAnggota ? `openMember('${esc(x.idAnggota)}')` : ''}">
+          <div class="avatar-lg" style="background:var(--primary); color:white;">${esc(nama.substring(0,2).toUpperCase())}</div>
+          <div class="item-info">
+            <div class="item-title">${esc(nama)}</div>
+            <div class="item-sub" style="color:var(--primary); font-weight:700;">${esc(x.jabatan || '-')}</div>
+          </div>
+        </div>`;
+    });
+    intiHtml += `</div>`;
+  }
+
+  bidangHtml += `<h2 class="section-title" style="margin-bottom:16px;">Bidang & Seksi <span style="font-size:12px; font-weight:500; color:var(--txt-muted); margin-left:8px;">(Klik untuk detail)</span></h2><div class="list-grid">`;
+  if (bidang.length > 0) {
+    bidang.forEach(x => {
+      bidangHtml += `
+        <div class="list-item" style="cursor:pointer;" onclick="openBidang('${esc(x.id)}')">
+          <div class="avatar-lg" style="background:var(--purple); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="item-info">
+            <div class="item-title">${esc(x.nama || x.id)}</div>
+            <div class="item-sub">${x.jumlah || 0} Anggota</div>
+          </div>
+        </div>`;
+    });
+  } else {
+    bidangHtml += `<div class="text-muted glass-panel" style="padding:20px; text-align:center;">Data Bidang belum tersedia.</div>`;
+  }
+  bidangHtml += `</div>`;
+
+  $('#app').innerHTML = `
+    <div class="fade-in" style="max-width:900px; margin:0 auto;">
+      <h1 style="margin-bottom:24px;">Struktur Pengurus</h1>
+      ${dewanHtml}
+      ${intiHtml}
+      ${bidangHtml}
+    </div>
+  `;
+}
+
 function openBidang(id) {
   const bidangData = Array.isArray(S.data.bidang) ? S.data.bidang : [];
   const pengurusData = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
@@ -705,7 +774,6 @@ function openBidang(id) {
   const b = bidangData.find(x => x.id === id);
   if (!b) return;
   
-  // Ambil semua orang yang terdaftar di bidang ini
   const members = pengurusData.filter(p => p.bidang === id);
   
   openModal(`
@@ -738,7 +806,7 @@ function openBidang(id) {
     </div>
   `);
 }
-  
+
 function viewKUA() {
   const kua = Array.isArray(S.data.kua) ? S.data.kua : [];
   $('#app').innerHTML = `
