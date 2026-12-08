@@ -9,57 +9,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ DESIGN TOKENS ============ */
 :root{
-  --bg-app: #f5f5f7;
-  --bg-mesh-1: #e0e7ff;
-  --bg-mesh-2: #dcfce7;
-  --bg-mesh-3: #fef3c7;
-  
-  --txt-main: #1c1c1e;
-  --txt-muted: #8e8e93;
-  
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.9);
-  --glass-hover: rgba(255, 255, 255, 0.9);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-  
-  --primary: #007aff;
-  --success: #34c759;
-  --warning: #ff9f0a;
-  --danger: #ff3b30;
-  --purple: #af52de;
-  --teal: #30b0c7;
-  --slate: #64748b;
-  
-  --radius-lg: 24px;
-  --radius-md: 16px;
-  --radius-sm: 12px;
-  --radius-pill: 999px;
-  
+  --bg-app: #f5f5f7; --bg-mesh-1: #e0e7ff; --bg-mesh-2: #dcfce7; --bg-mesh-3: #fef3c7;
+  --txt-main: #1c1c1e; --txt-muted: #8e8e93;
+  --glass-bg: rgba(255, 255, 255, 0.65); --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-hover: rgba(255, 255, 255, 0.9); --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --primary: #007aff; --success: #34c759; --warning: #ff9f0a; --danger: #ff3b30;
+  --purple: #af52de; --teal: #30b0c7;
+  --radius-lg: 24px; --radius-md: 16px; --radius-sm: 12px; --radius-pill: 999px;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-ar: 'Amiri', serif;
-  
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
-
 [data-theme="dark"] {
-  --bg-app: #000000;
-  --bg-mesh-1: #1c1c2e;
-  --bg-mesh-2: #0f291e;
-  --bg-mesh-3: #2c1e11;
-  
-  --txt-main: #f2f2f7;
-  --txt-muted: #8e8e93;
-  
-  --glass-bg: rgba(30, 30, 30, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-hover: rgba(50, 50, 50, 0.9);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --bg-app: #000000; --bg-mesh-1: #1c1c2e; --bg-mesh-2: #0f291e; --bg-mesh-3: #2c1e11;
+  --txt-main: #f2f2f7; --txt-muted: #8e8e93;
+  --glass-bg: rgba(30, 30, 30, 0.65); --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-hover: rgba(50, 50, 50, 0.9); --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
-
-/* ============ RESET & BASE ============ */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
@@ -71,23 +38,14 @@ img { max-width: 100%; display: block; }
 a { text-decoration: none; color: var(--primary); }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, select { font-family: inherit; font-size: 16px; outline: none; }
-
-/* ============ BACKGROUND MESH ============ */
 .bg-mesh {
   position: fixed; inset: 0; z-index: -1;
-  background:
-    radial-gradient(circle at 15% 10%, var(--bg-mesh-1) 0%, transparent 40%),
-    radial-gradient(circle at 85% 20%, var(--bg-mesh-2) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 50%);
+  background: radial-gradient(circle at 15% 10%, var(--bg-mesh-1) 0%, transparent 40%), radial-gradient(circle at 85% 20%, var(--bg-mesh-2) 0%, transparent 40%), radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 50%);
   opacity: 0.8; transition: background 0.6s var(--ease);
 }
-
-/* ============ UTILS ============ */
 .glass-panel {
-  background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-radius: var(--radius-lg); border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
 }
 h1 { font-size: clamp(24px, 5vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
 h2 { font-size: clamp(20px, 4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
@@ -95,127 +53,66 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .text-muted { font-size: 13px; color: var(--txt-muted); font-weight: 500; }
 .fade-in { animation: fadeIn 0.4s var(--ease); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ============ LAYOUT ============ */
 .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 1024px) {
-  .desktop-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
-}
-
-/* ============ HEADER ============ */
+@media (min-width: 1024px) { .desktop-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; } }
 .top-header {
-  position: sticky; top: 0; z-index: 50; padding: 12px 20px;
-  display: flex; align-items: center; justify-content: space-between;
-  background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-border);
+  position: sticky; top: 0; z-index: 50; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border);
 }
 .brand-wrap { display: flex; align-items: center; gap: 12px; }
 .brand-logo { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; background: white; padding: 4px; }
 .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
 .brand-sub { font-size: 11px; color: var(--txt-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-
 .header-actions { display: flex; gap: 8px; }
-.icon-btn {
-  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s var(--spring);
-}
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s var(--spring); }
 .icon-btn:active { transform: scale(0.9); }
-
-/* Desktop Nav */
 .desktop-nav { display: none; gap: 4px; }
 @media (min-width: 1024px) {
   .desktop-nav { display: flex; }
   .nav-link { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--txt-muted); transition: all 0.2s; }
   .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); }
 }
-
-/* ============ HERO BANNER ============ */
-.hero {
-  padding: clamp(24px, 5vw, 48px); border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #4f6bed, #8b5cf6);
-  color: white; position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;
-  min-height: 250px;
-}
-.hero::after {
-  content: ''; position: absolute; right: -10%; top: -20%; width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); border-radius: 50%;
-}
+.hero { padding: clamp(24px, 5vw, 48px); border-radius: var(--radius-lg); background: linear-gradient(135deg, #4f6bed, #8b5cf6); color: white; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; min-height: 250px; }
+.hero::after { content: ''; position: absolute; right: -10%; top: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); border-radius: 50%; }
 .hero h1 { position: relative; z-index: 2; max-width: 60%; }
 .hero p { position: relative; z-index: 2; color: rgba(255,255,255,0.9); font-size: 15px; max-width: 50%; margin-bottom: 12px; }
-
-/* Mascot Positioning Fix (Dikecilkan & Sejajar Bawah) */
-.hero-mascot {
-  position: absolute; right: 20px; bottom: 0; height: 85%;
-  z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); object-fit: contain;
-  pointer-events: none;
-}
+.hero-mascot { position: absolute; right: 20px; bottom: 0; height: 85%; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); object-fit: contain; pointer-events: none; }
 @media (max-width: 768px) {
   .hero h1 { max-width: 100%; font-size: 26px; }
   .hero p { max-width: 70%; font-size: 13px; }
   .hero-mascot { top: auto; bottom: 0; height: 110px; right: 10px; opacity: 0.9; }
 }
-
-/* ============ BENTO GRID ============ */
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; margin-top: 32px; }
 .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-
 .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
 @media (min-width: 768px) { .bento-grid { grid-template-columns: repeat(4, 1fr); } }
-
-.bento-card {
-  border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
-  cursor: pointer; transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease);
-  position: relative; overflow: hidden; min-height: 130px;
-}
+.bento-card { border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease); position: relative; overflow: hidden; min-height: 130px; }
 .bento-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
 .bento-card:active { transform: scale(0.97); }
 .bento-card.span-2 { grid-column: span 2; }
-
 .card-blue { background: linear-gradient(135deg, #007aff, #00c6ff); color: white; }
 .card-orange { background: linear-gradient(135deg, #ff9500, #ff5e00); color: white; }
 .card-purple { background: linear-gradient(135deg, #af52de, #5e5ce6); color: white; }
 .card-emerald { background: linear-gradient(135deg, #10b981, #059669); color: white; }
 .card-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); color: white; }
 .card-gray { background: var(--glass-bg); color: var(--txt-main); border: 1px solid var(--glass-border); }
-
-.bento-icon {
-  width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.25);
-  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-  backdrop-filter: blur(10px);
-}
+.bento-icon { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; backdrop-filter: blur(10px); }
 .bento-icon svg { width: 24px; height: 24px; color: white; }
 .card-gray .bento-icon { background: rgba(0,0,0,0.05); }
 .card-gray .bento-icon svg { color: var(--txt-main); }
-
 .bento-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
 .bento-desc { font-size: 13px; opacity: 0.9; font-weight: 500; }
-
-/* ============ SIDEBAR WIDGETS ============ */
 .sidebar { display: flex; flex-direction: column; gap: 20px; }
 .widget { padding: 20px; border-radius: var(--radius-lg); }
 .widget-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-
-/* Search Bar Widget */
 .search-box { position: relative; width: 100%; }
-.search-box input {
-  width: 100%; padding: 12px 16px 12px 40px; border-radius: var(--radius-sm);
-  background: var(--glass-border); border: 1px solid transparent; color: var(--txt-main); transition: all 0.2s;
-}
+.search-box input { width: 100%; padding: 12px 16px 12px 40px; border-radius: var(--radius-sm); background: var(--glass-border); border: 1px solid transparent; color: var(--txt-main); transition: all 0.2s; }
 .search-box input:focus { background: var(--bg-app); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,122,255,0.1); }
 .search-box svg { position: absolute; left: 14px; top: 14px; color: var(--txt-muted); width: 18px; height: 18px; }
-
-/* Calendar Widget */
 .calendar-strip { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 12px; }
-.cal-day {
-  flex: 1; text-align: center; padding: 8px 0; border-radius: var(--radius-sm);
-  background: var(--glass-border); font-size: 11px; font-weight: 600; color: var(--txt-muted);
-  transition: all 0.2s;
-}
+.cal-day { flex: 1; text-align: center; padding: 8px 0; border-radius: var(--radius-sm); background: var(--glass-border); font-size: 11px; font-weight: 600; color: var(--txt-muted); transition: all 0.2s; }
 .cal-day.active { background: var(--primary); color: white; }
 .cal-day .date { font-size: 16px; font-weight: 800; display: block; margin-top: 2px; }
-
-/* List Penyuluh Widget */
 .member-list { display: flex; flex-direction: column; gap: 12px; max-height: 380px; overflow-y: auto; padding-right: 4px; }
 .member-list::-webkit-scrollbar { width: 4px; }
 .member-list::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 4px; }
@@ -226,12 +123,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .sidebar-member .role { font-size: 11px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-icon-sm { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(52, 199, 89, 0.15); color: var(--success); transition: all 0.2s; }
 .btn-icon-sm:hover { background: var(--success); color: white; }
-
-/* ============ FOOTER ============ */
-.bottom-footer {
-  background: #0f172a; color: #e2e8f0; border-radius: var(--radius-lg);
-  padding: 32px; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center;
-}
+.bottom-footer { background: #0f172a; color: #e2e8f0; border-radius: var(--radius-lg); padding: 32px; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
 .footer-left { display: flex; align-items: center; gap: 16px; }
 .footer-logo { width: 60px; height: 60px; background: white; border-radius: 50%; padding: 8px; object-fit: contain; }
 .footer-text h4 { font-size: 15px; font-weight: 700; color: #94a3b8; margin-bottom: 4px; }
@@ -243,22 +135,14 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .social-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
 .social-tt { background: #000000; border: 1px solid #333; }
 @media (max-width: 768px) { .bottom-footer { flex-direction: column; text-align: center; padding: 24px; } .footer-left { flex-direction: column; } }
-
-/* ============ LIST ITEMS & MODALS ============ */
 .list-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 600px) { .list-grid { grid-template-columns: repeat(2, 1fr); } }
-.list-item {
-  display: flex; align-items: center; gap: 16px; padding: 16px;
-  border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border);
-  cursor: pointer; transition: all 0.2s;
-}
+.list-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: var(--radius-md); background: var(--glass-bg); border: 1px solid var(--glass-border); cursor: pointer; transition: all 0.2s; }
 .list-item:hover { background: var(--glass-hover); transform: translateY(-2px); }
 .avatar-lg { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--glass-border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--txt-muted); font-size: 16px; flex-shrink: 0; }
 .item-info { flex: 1; min-width: 0; }
 .item-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item-sub { font-size: 12px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-
-/* Modal */
 .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .modal-overlay.active { opacity: 1; pointer-events: auto; }
 @media (min-width: 768px) { .modal-overlay { align-items: center; } }
@@ -267,8 +151,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
 .chip-btn { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; background: var(--glass-border); transition: all 0.2s; display: inline-block; text-align: center; }
 .chip-btn.active { background: var(--primary); color: white; }
-
-/* ============ BOTTOM NAV (MOBILE) ============ */
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-around; padding: 10px 10px 20px 10px; background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-top: 1px solid var(--glass-border); transform: translateY(100%); transition: transform 0.4s var(--spring); }
 .bottom-nav.show { transform: translateY(0); }
 .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--txt-muted); font-size: 10px; font-weight: 600; transition: color 0.2s; }
@@ -276,18 +158,13 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .nav-item svg { width: 24px; height: 24px; transition: transform 0.3s var(--spring); }
 .nav-item.active svg { transform: scale(1.1); }
 @media (min-width: 1024px) { .bottom-nav { display: none !important; } }
-
-/* ============ AL-QUR'AN ============ */
 .quran-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
 @media (min-width: 768px) { .quran-header { flex-direction: row; align-items: center; justify-content: space-between; } }
-
 .segmented-control { display: flex; background: rgba(118, 118, 128, 0.12); padding: 4px; border-radius: 12px; width: fit-content; flex-wrap: wrap; }
 .segmented-control button { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--txt-main); transition: all 0.2s; }
 .segmented-control button.active { background: var(--bg-app); box-shadow: 0 2px 8px rgba(0,0,0,0.1); color: var(--primary); }
-
 .search-bar { width: 100%; padding: 12px 16px 12px 40px; border-radius: var(--radius-sm); background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--txt-main); outline: none; transition: border-color 0.2s; }
 .search-bar:focus { border-color: var(--primary); }
-
 .surah-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 600px) { .surah-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .surah-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -295,23 +172,16 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .surah-card:hover { background: var(--glass-hover); transform: translateY(-2px); }
 .surah-num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--teal), var(--primary)); color: white; border-radius: 12px; font-weight: 800; font-size: 15px; flex-shrink: 0; }
 .surah-arab { font-family: var(--font-ar); font-size: 26px; color: var(--primary); line-height: 1; margin-left: auto; }
-
-/* Reader */
 .reader-topbar { position: sticky; top: 64px; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--glass-border); }
 .reader-actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
-
 .ayah-block { padding: 24px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 16px; box-shadow: var(--glass-shadow); }
 .ayah-text { font-family: var(--font-ar); font-size: 28px; line-height: 2.2; text-align: right; direction: rtl; margin-bottom: 16px; transition: font-size 0.2s; color: var(--txt-main); }
 .ayah-latin { font-size: 14px; font-style: italic; color: var(--primary); margin-bottom: 8px; line-height: 1.5; }
 .ayah-trans { font-size: 15px; color: var(--txt-main); line-height: 1.6; }
-
-/* Arab Only Mode */
 .arab-only-mode .ayah-block { padding: 12px 16px; background: transparent; border: none; border-bottom: 1px dashed var(--glass-border); border-radius: 0; margin-bottom: 0; box-shadow: none; }
 .arab-only-mode .ayah-latin, .arab-only-mode .ayah-trans, .arab-only-mode .ayah-tools { display: none; }
 .arab-only-mode .ayah-text { font-size: 32px; line-height: 2; text-align: justify; text-align-last: center; margin-bottom: 0; }
 .arab-only-mode .ayah-text::after { content: "﴿" attr(data-ayah) "﴾"; font-family: var(--font-ar); font-size: 0.7em; color: var(--primary); margin: 0 8px; }
-
-/* Skeleton */
 .skeleton { background: linear-gradient(90deg, var(--glass-border) 25%, var(--glass-hover) 50%, var(--glass-border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 </style>
@@ -322,7 +192,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <header class="top-header">
   <div class="brand-wrap">
-    <!-- LOGO BARU -->
     <img id="nav-logo" class="brand-logo" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w400" alt="IPARI" referrerpolicy="no-referrer">
     <div>
       <div class="brand-title">PD IPARI</div>
@@ -352,7 +221,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
   <div id="app"></div>
 </main>
 
-<!-- Sticky Bottom Nav for Mobile -->
 <nav class="bottom-nav" id="bottom-nav">
   <button class="nav-item active" data-go="beranda">
     <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -381,9 +249,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 </div>
 
 <script>
-/* ==========================================================
-   CONFIG & STATE
-   ========================================================== */
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
 const CACHE_KEY = 'ipari_data_v5';
 const QURAN_CACHE = 'ipari_quran_v4';
@@ -412,11 +277,10 @@ const S = {
 };
 
 const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $ = s => [...document.querySelectorAll(s)];
 const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatRp = num => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
 
-// Helper cerdas untuk mencari kunci kolom di JSON (Aman dari error jika data null)
 const getKValue = (obj, keywords) => {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return '';
   const keys = Object.keys(obj);
@@ -427,15 +291,9 @@ const getKValue = (obj, keywords) => {
   return '';
 };
 
-/* ==========================================================
-   INITIALIZATION & ROUTING
-   ========================================================== */
 function init() {
   setTheme(S.theme);
-  
-  if (window.innerWidth < 1024) {
-    $('#bottom-nav').classList.add('show');
-  }
+  if (window.innerWidth < 1024) $('#bottom-nav').classList.add('show');
 
   document.body.addEventListener('click', e => {
     const btn = e.target.closest('[data-go]');
@@ -475,20 +333,16 @@ function init() {
       </div>
     </div>
   `;
-
   fetchData(false);
 }
 
-function navigate(route) {
-  location.hash = route;
-}
+function navigate(route) { location.hash = route; }
 
 function setTheme(t) {
   S.theme = t;
   document.documentElement.setAttribute('data-theme', t);
   localStorage.setItem(THEME_KEY, t);
   document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#000000' : '#f5f5f7';
-  
   const icon = $('#theme-icon');
   if (t === 'dark') {
     icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -497,29 +351,20 @@ function setTheme(t) {
   }
 }
 
-/* ==========================================================
-   DATA FETCHING (SWR)
-   ========================================================== */
 async function fetchData(force = false) {
   if (!force) {
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached) {
-      try {
-        S.data = JSON.parse(cached);
-        render();
-      } catch(e) {}
+      try { S.data = JSON.parse(cached); render(); } catch(e) {}
     }
   }
-
   try {
     const res = await fetch(GAS_API_URL + (force ? '?action=refresh' : ''));
     const text = await res.text();
     let json;
     try { json = JSON.parse(text); } catch (err) { throw new Error("API GAS tidak mengembalikan JSON. Pastikan deploy benar."); }
-    
     const fetchedData = json.data || json;
     if (!fetchedData.profil) throw new Error("Format data profil tidak ditemukan.");
-
     S.data = fetchedData;
     localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
     render();
@@ -531,23 +376,16 @@ async function fetchData(force = false) {
   }
 }
 
-/* ==========================================================
-   RENDER ROUTER (Dilindungi Try-Catch)
-   ========================================================== */
 function render() {
   try {
     const app = $('#app');
-    
-    $$('.nav-item, .nav-link').forEach(el => {
+    $('.nav-item, .nav-link').forEach(el => {
       el.classList.toggle('active', el.dataset.go === S.route);
     });
-
     if (S.route === 'alquran') { viewAlQuran(); return; }
     if (S.route === 'surat') { viewSurat(); return; }
-
     if (!S.data) return; 
     window.scrollTo(0, 0);
-
     switch (S.route) {
       case 'beranda': viewBeranda(); break;
       case 'profil': viewProfil(); break;
@@ -563,16 +401,12 @@ function render() {
   }
 }
 
-/* ==========================================================
-   VIEWS (PAGES)
-   ========================================================== */
 function viewBeranda() {
   const p = S.data.profil || {};
   const stats = S.data.stats || { anggota: 0, kua: 0, kegiatan: 0 };
   const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
   const maskot = p['Maskot'] || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
 
-  // Hitung Keuangan Berdasarkan Kolom Baru Spreadsheet (Aman dari crash)
   let saldo = 0, masuk = 0, keluar = 0;
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
   
@@ -580,19 +414,11 @@ function viewBeranda() {
     let rawNominal = getKValue(k, ['jumlah', 'nominal', 'jumlah (rp)']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
-    
     const jenis = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
-    
-    if (jenis.includes('pemasukan')) { 
-        saldo += nominal; 
-        masuk += nominal; 
-    } else if (jenis.includes('pengeluaran')) { 
-        saldo -= nominal; 
-        keluar += nominal; 
-    }
+    if (jenis.includes('pemasukan')) { saldo += nominal; masuk += nominal; }
+    else if (jenis.includes('pengeluaran')) { saldo -= nominal; keluar += nominal; }
   });
 
-  // Render Sidebar (Kanan)
   const sidebarHTML = `
     <div class="sidebar">
       <div class="glass-panel widget">
@@ -602,13 +428,11 @@ function viewBeranda() {
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
       </div>
-
       <div class="glass-panel widget">
         <div class="widget-title">Kalender <span style="font-size:12px; font-weight:600; color:var(--primary);" id="cal-month"></span></div>
         <div class="calendar-strip" id="sidebar-cal"></div>
         <div class="text-muted" style="font-size:12px; text-align:center; margin-top:8px;">Pekan ini</div>
       </div>
-
       <div class="glass-panel widget">
         <div class="widget-title">Daftar Penyuluh <button class="chip-btn" data-go="kua" style="font-size:11px; padding:4px 10px;">Lihat Semua</button></div>
         <div class="member-list" id="sidebar-members">
@@ -629,7 +453,6 @@ function viewBeranda() {
     </div>
   `;
 
-  // Render Konten Utama (Kiri)
   const mainHTML = `
     <div>
       <div class="hero">
@@ -641,7 +464,6 @@ function viewBeranda() {
           <button class="chip-btn" style="background:rgba(255,255,255,0.2); color:white; border:none;" data-go="alquran">Baca Al-Qur'an</button>
         </div>
       </div>
-
       <div class="bento-grid">
         <div class="bento-card card-blue span-2" data-go="alquran">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h9a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/><path d="M20 4h-4a3 3 0 0 0-3 3v14h4a3 3 0 0 0 3-3z"/></svg></div>
@@ -671,8 +493,6 @@ function viewBeranda() {
             <div class="bento-desc">Agenda & Rapat</div>
           </div>
         </div>
-        
-        <!-- CARD KEUANGAN (Memicu Modal Detail) -->
         <div class="bento-card card-emerald" onclick="openKeuangan()">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
           <div>
@@ -681,7 +501,6 @@ function viewBeranda() {
             <button style="margin-top:8px; background:rgba(255,255,255,0.2); padding:6px 12px; border-radius:12px; font-size:11px; font-weight:bold; color:white; border:none; cursor:pointer;">Lihat Detail</button>
           </div>
         </div>
-
         <div class="bento-card card-teal" data-go="unduhan">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
           <div>
@@ -700,7 +519,6 @@ function viewBeranda() {
     </div>
   `;
 
-  // Render Footer
   const footerHTML = `
     <div class="bottom-footer">
       <div class="footer-left">
@@ -727,15 +545,13 @@ function viewBeranda() {
     ${footerHTML}
   `;
 
-  // Logika Pencarian Sidebar
   $('#sidebar-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $$('#sidebar-members .sidebar-member').forEach(el => {
+    $('#sidebar-members .sidebar-member').forEach(el => {
       el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
 
-  // Logika Kalender Mini
   const calEl = $('#sidebar-cal');
   const monthEl = $('#cal-month');
   const today = new Date();
@@ -744,24 +560,15 @@ function viewBeranda() {
   
   monthEl.textContent = `${months[today.getMonth()]} ${today.getFullYear()}`;
   let calHTML = '';
-  
   for (let i = -3; i <= 3; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
     const isToday = i === 0;
-    calHTML += `
-      <div class="cal-day ${isToday ? 'active' : ''}">
-        <span>${days[d.getDay()]}</span>
-        <span class="date">${d.getDate()}</span>
-      </div>
-    `;
+    calHTML += `<div class="cal-day ${isToday ? 'active' : ''}"><span>${days[d.getDay()]}</span><span class="date">${d.getDate()}</span></div>`;
   }
   calEl.innerHTML = calHTML;
 }
 
-/* ==========================================================
-   MODALS (Detail, KUA, Keuangan)
-   ========================================================== */
 function openModal(html) {
   $('#modal-content').innerHTML = html;
   $('#modal-overlay').classList.add('active');
@@ -774,12 +581,9 @@ function openKeuangan() {
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
   let runningSaldo = 0;
   
-  // Urutkan data berdasarkan tanggal (terlama ke terbaru)
   const sortedData = [...keuangan].sort((a, b) => {
-    const d1Str = getKValue(a, ['tanggal']);
-    const d2Str = getKValue(b, ['tanggal']);
-    const d1 = d1Str ? new Date(d1Str) : 0;
-    const d2 = d2Str ? new Date(d2Str) : 0;
+    const d1Str = getKValue(a, ['tanggal']); const d2Str = getKValue(b, ['tanggal']);
+    const d1 = d1Str ? new Date(d1Str) : 0; const d2 = d2Str ? new Date(d2Str) : 0;
     return d1 - d2;
   });
 
@@ -787,7 +591,6 @@ function openKeuangan() {
     let rawNominal = getKValue(k, ['jumlah', 'nominal', 'jumlah (rp)']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
-    
     const jenisStr = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
     const isMasuk = jenisStr.includes('pemasukan');
     
@@ -818,7 +621,6 @@ function openKeuangan() {
       </div>
       <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
     </div>
-    
     <div style="overflow-x: auto; max-height: 60vh; border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-top: 16px;">
       <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         <thead style="background: var(--glass-border); position: sticky; top: 0; z-index: 10;">
@@ -885,15 +687,10 @@ function openKUA(id) {
   `);
 }
 
-/* ==========================================================
-   VIEWS LAINNYA
-   ========================================================== */
 function viewPengurus() {
   const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
   const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
   const inti = pengurus.filter(x => x.bidang === 'INTI');
-  const dewan = pengurus.filter(x => x.bidang === 'DEWAN');
-
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:900px; margin:0 auto;">
       <h1 style="margin-bottom:24px;">Struktur Pengurus</h1>
@@ -1029,9 +826,6 @@ function viewSurat() {
   `;
 }
 
-/* ==========================================================
-   AL-QUR'AN
-   ========================================================== */
 function viewAlQuran() {
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:900px; margin:0 auto;">
@@ -1053,21 +847,19 @@ function viewAlQuran() {
     </div>
   `;
 
-  $$('#q-tabs button').forEach(b => {
+  $('#q-tabs button').forEach(b => {
     b.onclick = () => {
       S.quran.listMode = b.dataset.qtab;
-      $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      $('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
       loadQuranContent();
     };
   });
-
   loadQuranContent();
 }
 
 async function loadQuranContent() {
   const container = $('#q-content');
   if (!container) return;
-
   container.innerHTML = '<div class="skeleton" style="height:60px; margin-bottom:16px;"></div><div class="skeleton" style="height:80px;"></div>';
 
   if (S.quran.listMode === 'juz') {
@@ -1119,7 +911,7 @@ async function loadQuranContent() {
 
   $('#q-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $$('.surah-card').forEach(c => {
+    $('.surah-card').forEach(c => {
       c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -1132,8 +924,7 @@ async function openSurah(nomor) {
     const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
     const json = await res.json();
     if (json.code === 200) {
-      S.quran.activeSurah = json.data;
-      S.quran.activeJuz = null;
+      S.quran.activeSurah = json.data; S.quran.activeJuz = null;
       renderQuranReader();
     }
   } catch (e) { container.innerHTML = `<div style="color:var(--danger); padding:20px;">Gagal memuat surat.</div>`; }
@@ -1172,7 +963,6 @@ function renderQuranReader(isJuz = false) {
     <div class="reader-topbar">
       <button class="icon-btn" onclick="loadQuranContent()" style="background:transparent; flex-shrink:0;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
       <div style="font-weight:800; font-size:16px; flex-shrink:0;">${esc(title)}</div>
-      
       <div class="reader-actions">
         <div class="segmented-control" style="padding:2px;">
           <button class="${q.mode === 'lengkap' ? 'active' : ''}" onclick="setQuranMode('lengkap')">Lengkap</button>
@@ -1187,7 +977,6 @@ function renderQuranReader(isJuz = false) {
         </select>
       </div>
     </div>
-    
     <div class="${q.mode === 'arab' ? 'arab-only-mode' : ''}" id="ayah-container">
       ${data.map(a => `
         <div class="ayah-block">
@@ -1203,11 +992,22 @@ function renderQuranReader(isJuz = false) {
         </div>
       `).join('')}
     </div>
-    
     <div style="position:fixed; bottom:100px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:90;">
       <button class="icon-btn glass" onclick="changeFontSize(2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-weight:bold;">A+</button>
       <button class="icon-btn glass" onclick="changeFontSize(-2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-weight:bold;">A-</button>
     </div>
   `;
   
-  $('#qari-select').onchange = (e) => { q.qari = e.target
+  $('#qari-select').onchange = (e) => { q.qari = e.target.value; renderQuranReader(isJuz); };
+}
+
+function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
+function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
+let audioPlayer = null;
+function playAudio(url) { if (audioPlayer) audioPlayer.pause(); audioPlayer = new Audio(url); audioPlayer.play(); }
+function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
+
+init();
+</script>
+</body>
+</html>
