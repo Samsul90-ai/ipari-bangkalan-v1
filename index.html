@@ -702,57 +702,76 @@ function viewPengurus() {
   const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
   const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
   
-  // Pisahkan pengurus berdasarkan kategori
-  const inti = pengurus.filter(x => x.bidang === 'INTI');
-  const dewan = pengurus.filter(x => x.bidang === 'DEWAN');
+  let intiHtml = '';
+  let dewanHtml = '';
+  let bidangHtml = '';
+
+  // Filter data dengan aman
+  const inti = pengurus.filter(x => x && x.bidang === 'INTI');
+  const dewan = pengurus.filter(x => x && x.bidang === 'DEWAN');
+
+  // 1. Render Dewan
+  if (dewan.length > 0) {
+    dewanHtml += `<h2 class="section-title" style="margin-bottom:16px;">Dewan & Pelindung</h2><div class="list-grid" style="margin-bottom:32px;">`;
+    dewan.forEach(x => {
+      const nama = x.nama || 'Belum Ditetapkan';
+      dewanHtml += `
+        <div class="list-item">
+          <div class="avatar-lg" style="background:var(--slate); color:white;">${esc(nama.substring(0,2).toUpperCase())}</div>
+          <div class="item-info">
+            <div class="item-title">${esc(nama)}</div>
+            <div class="item-sub" style="font-weight:700;">${esc(x.jabatan || '-')}</div>
+          </div>
+        </div>`;
+    });
+    dewanHtml += `</div>`;
+  }
+
+  // 2. Render Pengurus Inti
+  if (inti.length > 0) {
+    intiHtml += `<h2 class="section-title" style="margin-bottom:16px;">Pengurus Inti</h2><div class="list-grid" style="margin-bottom:32px;">`;
+    inti.forEach(x => {
+      const nama = x.nama || '-';
+      intiHtml += `
+        <div class="list-item" onclick="${x.idAnggota ? `openMember('${esc(x.idAnggota)}')` : ''}">
+          <div class="avatar-lg" style="background:var(--primary); color:white;">${esc(nama.substring(0,2).toUpperCase())}</div>
+          <div class="item-info">
+            <div class="item-title">${esc(nama)}</div>
+            <div class="item-sub" style="color:var(--primary); font-weight:700;">${esc(x.jabatan || '-')}</div>
+          </div>
+        </div>`;
+    });
+    intiHtml += `</div>`;
+  }
+
+  // 3. Render Bidang & Seksi
+  bidangHtml += `<h2 class="section-title" style="margin-bottom:16px;">Bidang & Seksi</h2><div class="list-grid">`;
+  if (bidang.length > 0) {
+    bidang.forEach(x => {
+      bidangHtml += `
+        <div class="list-item">
+          <div class="avatar-lg" style="background:var(--purple); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="item-info">
+            <div class="item-title">${esc(x.nama || x.id)}</div>
+            <div class="item-sub">${x.jumlah || 0} Anggota</div>
+          </div>
+        </div>`;
+    });
+  } else {
+    bidangHtml += `<div class="text-muted glass-panel" style="padding:20px; text-align:center;">Data Bidang belum tersedia. Klik tombol Refresh di pojok kanan atas.</div>`;
+  }
+  bidangHtml += `</div>`;
 
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:900px; margin:0 auto;">
       <h1 style="margin-bottom:24px;">Struktur Pengurus</h1>
-      
-      <!-- DEWAN & PELINDUNG -->
-      ${dewan.length ? `
-      <h2 class="section-title" style="margin-bottom:16px;">Dewan & Pelindung</h2>
-      <div class="list-grid" style="margin-bottom:32px;">
-        ${dewan.map(x => `
-          <div class="list-item">
-            <div class="avatar-lg" style="background:var(--slate); color:white;">${esc((x.nama||'?').substring(0,2).toUpperCase())}</div>
-            <div class="item-info">
-              <div class="item-title">${esc(x.nama || 'Belum Ditetapkan')}</div>
-              <div class="item-sub" style="font-weight:700;">${esc(x.jabatan)}</div>
-            </div>
-          </div>
-        `).join('')}
-      </div>` : ''}
-
-      <!-- PENGURUS INTI -->
-      <h2 class="section-title" style="margin-bottom:16px;">Pengurus Inti</h2>
-      <div class="list-grid" style="margin-bottom:32px;">
-        ${inti.map(x => `
-          <div class="list-item" onclick="${x.idAnggota ? `openMember('${esc(x.idAnggota)}')` : ''}">
-            <div class="avatar-lg" style="background:var(--primary); color:white;">${esc((x.nama||'?').substring(0,2).toUpperCase())}</div>
-            <div class="item-info"><div class="item-title">${esc(x.nama)}</div><div class="item-sub" style="color:var(--primary); font-weight:700;">${esc(x.jabatan)}</div></div>
-          </div>
-        `).join('')}
-      </div>
-
-      <!-- BIDANG & SEKSI -->
-      <h2 class="section-title" style="margin-bottom:16px;">Bidang & Seksi</h2>
-      <div class="list-grid">
-        ${bidang.length ? bidang.map(x => `
-          <div class="list-item">
-            <div class="avatar-lg" style="background:var(--purple); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-            <div class="item-info">
-              <div class="item-title">${esc(x.nama)}</div>
-              <div class="item-sub">${x.jumlah || 0} Anggota</div>
-            </div>
-          </div>
-        `).join('') : '<div class="text-muted glass-panel" style="padding:20px; text-align:center;">Data Bidang belum tersedia. Klik tombol Refresh di pojok kanan atas.</div>'}
-      </div>
+      ${dewanHtml}
+      ${intiHtml}
+      ${bidangHtml}
     </div>
   `;
 }
-
+  
 function viewKUA() {
   const kua = Array.isArray(S.data.kua) ? S.data.kua : [];
   $('#app').innerHTML = `
