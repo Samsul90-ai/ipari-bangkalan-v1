@@ -34,7 +34,7 @@
 [data-theme="dark"] {
   --bg-app: #000000; --bg-mesh-1: #1c1c2e; --bg-mesh-2: #0f291e; --bg-mesh-3: #2c1e11;
   --txt-main: #f2f2f7; --txt-muted: #8e8e93;
-  --glass-bg: rgba(30, 30, 30, 0.65); --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-bg: rgba(30, 30, 30, 0.75); --glass-border: rgba(255, 255, 255, 0.15);
   --glass-hover: rgba(50, 50, 50, 0.9); --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -194,6 +194,29 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .arab-only-mode .ayah-text::after { content: "﴿" attr(data-ayah) "﴾"; font-family: var(--font-ar); font-size: 0.7em; color: var(--primary); margin: 0 8px; }
 .skeleton { background: linear-gradient(90deg, var(--glass-border) 25%, var(--glass-hover) 50%, var(--glass-border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ============ MINI AUDIO PLAYER ============ */
+.floating-audio {
+  position: fixed; bottom: 80px; left: 20px; right: 20px; z-index: 150;
+  max-width: 500px; margin: 0 auto;
+  background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15); padding: 12px 16px;
+  display: none; align-items: center; gap: 16px;
+  transform: translateY(20px); opacity: 0; transition: all 0.3s var(--spring);
+}
+.floating-audio.show { display: flex; transform: translateY(0); opacity: 1; }
+@media (min-width: 1024px) { .floating-audio { bottom: 24px; right: 24px; left: auto; width: 380px; } }
+.audio-info { flex: 1; min-width: 0; }
+.audio-info h4 { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.audio-info p { font-size: 11px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.audio-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.audio-controls button { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s; }
+.audio-controls button:hover { background: var(--primary); color: white; }
+.audio-controls button:active { transform: scale(0.9); }
+.audio-controls .btn-play { width: 44px; height: 44px; background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(0,122,255,0.3); }
+.audio-controls .btn-close { background: rgba(255, 59, 48, 0.1); color: var(--danger); }
+.audio-controls .btn-close:hover { background: var(--danger); color: white; }
 </style>
 </head>
 <body>
@@ -258,6 +281,22 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
   <div class="modal-content" id="modal-content"></div>
 </div>
 
+<!-- MINI AUDIO PLAYER UI -->
+<div class="floating-audio" id="audio-player">
+  <div class="audio-info">
+    <h4 id="audio-title">Memuat...</h4>
+    <p id="audio-subtitle">Ayat 1</p>
+  </div>
+  <div class="audio-controls">
+    <button onclick="audioPrev()" title="Sebelumnya"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="btn-play" id="btn-audio-play" onclick="audioToggle()"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path id="audio-play-icon" d="M8 5v14l11-7z"/></svg></button>
+    <button onclick="audioNext()" title="Selanjutnya"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="btn-close" onclick="audioStop()" title="Tutup"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+</div>
+
+<audio id="global-audio"></audio>
+
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
 const CACHE_KEY = 'ipari_data_v5';
@@ -283,6 +322,12 @@ const S = {
     qari: '05',
     mode: 'lengkap',
     fontSize: 28
+  },
+  audio: {
+    playlist: [],
+    currentIndex: 0,
+    isPlaying: false,
+    title: ''
   }
 };
 
@@ -917,6 +962,9 @@ function viewSurat() {
   `;
 }
 
+/* ==========================================================
+   AL-QUR'AN & AUDIO PLAYER
+   ========================================================== */
 function viewAlQuran() {
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:900px; margin:0 auto;">
@@ -1050,6 +1098,12 @@ function renderQuranReader(isJuz = false) {
   const data = isJuz ? q.juzAyahs : q.activeSurah.ayat;
   const title = isJuz ? `Juz ${q.activeJuz}` : q.activeSurah.namaLatin;
   
+  // Persiapkan Playlist Audio
+  S.audio.playlist = data.map(a => ({
+    url: a.audio ? a.audio[q.qari] : null,
+    ayah: a.nomorAyat
+  })).filter(a => a.url); // Hanya ambil yang punya URL audio
+
   container.innerHTML = `
     <div class="reader-topbar">
       <button class="icon-btn" onclick="loadQuranContent()" style="background:transparent; flex-shrink:0;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -1069,14 +1123,14 @@ function renderQuranReader(isJuz = false) {
       </div>
     </div>
     <div class="${q.mode === 'arab' ? 'arab-only-mode' : ''}" id="ayah-container">
-      ${data.map(a => `
-        <div class="ayah-block">
+      ${data.map((a, index) => `
+        <div class="ayah-block" id="ayah-${a.nomorAyat}">
           <div class="ayah-text" data-ayah="${a.nomorAyat}" style="font-size:${q.fontSize}px">${esc(a.teksArab)}</div>
           ${q.mode === 'lengkap' ? `
             <div class="ayah-latin">${esc(a.teksLatin)}</div>
             <div class="ayah-trans">${esc(a.teksIndonesia)}</div>
             <div class="ayah-tools" style="margin-top:16px; display:flex; gap:8px;">
-              ${a.audio && a.audio[q.qari] ? `<button class="chip-btn" onclick="playAudio('${esc(a.audio[q.qari])}')" style="padding:6px 12px; font-size:12px;">▶ Putar</button>` : ''}
+              ${a.audio && a.audio[q.qari] ? `<button class="chip-btn" onclick="playAudio(${index}, '${esc(title)}')" style="padding:6px 12px; font-size:12px;">▶ Putar</button>` : ''}
               <button class="chip-btn" onclick="copyAyah('${esc(a.teksArab)}', '${esc(a.teksIndonesia)}', '${esc(isJuz ? a.surahName : q.activeSurah.namaLatin)}', ${a.nomorAyat})" style="padding:6px 12px; font-size:12px;">Salin</button>
             </div>
           ` : ''}
@@ -1089,14 +1143,95 @@ function renderQuranReader(isJuz = false) {
     </div>
   `;
   
-  $('#qari-select').onchange = (e) => { q.qari = e.target.value; renderQuranReader(isJuz); };
+  $('#qari-select').onchange = (e) => { 
+    q.qari = e.target.value; 
+    audioStop(); // Hentikan audio yang sedang berjalan jika ganti qari
+    renderQuranReader(isJuz); 
+  };
 }
 
 function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
 function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $$('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
-let audioPlayer = null;
-function playAudio(url) { if (audioPlayer) audioPlayer.pause(); audioPlayer = new Audio(url); audioPlayer.play(); }
 function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
+
+/* ==========================================================
+   CUSTOM AUDIO PLAYER LOGIC
+   ========================================================== */
+const audioEl = $('#global-audio');
+const playerUI = $('#audio-player');
+
+function playAudio(index, title) {
+  S.audio.title = title;
+  S.audio.currentIndex = index;
+  playFromIndex(index);
+}
+
+function playFromIndex(index) {
+  const track = S.audio.playlist[index];
+  if (!track || !track.url) return audioNext(); // Skip jika tidak ada audio
+
+  audioEl.src = track.url;
+  audioEl.play().then(() => {
+    S.audio.isPlaying = true;
+    updatePlayerUI();
+    playerUI.classList.add('show');
+  }).catch(e => console.log('Playback failed:', e));
+}
+
+function audioToggle() {
+  if (!audioEl.src) return;
+  if (S.audio.isPlaying) {
+    audioEl.pause();
+  } else {
+    audioEl.play();
+  }
+  S.audio.isPlaying = !S.audio.isPlaying;
+  updatePlayerUI();
+}
+
+function audioNext() {
+  let nextIdx = S.audio.currentIndex + 1;
+  if (nextIdx >= S.audio.playlist.length) {
+    audioStop(); // Selesai semua ayat
+    return;
+  }
+  S.audio.currentIndex = nextIdx;
+  playFromIndex(nextIdx);
+}
+
+function audioPrev() {
+  let prevIdx = S.audio.currentIndex - 1;
+  if (prevIdx < 0) return;
+  S.audio.currentIndex = prevIdx;
+  playFromIndex(prevIdx);
+}
+
+function audioStop() {
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioEl.src = '';
+  S.audio.isPlaying = false;
+  playerUI.classList.remove('show');
+}
+
+function updatePlayerUI() {
+  const track = S.audio.playlist[S.audio.currentIndex];
+  if (!track) return;
+  
+  $('#audio-title').textContent = S.audio.title;
+  $('#audio-subtitle').textContent = `Ayat ${track.ayah}`;
+  
+  const playIcon = $('#audio-play-icon');
+  if (S.audio.isPlaying) {
+    playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; // Pause Icon
+  } else {
+    playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; // Play Icon
+  }
+}
+
+audioEl.addEventListener('ended', () => {
+  audioNext();
+});
 
 // Menjalankan Aplikasi Utama
 init();
@@ -1107,12 +1242,8 @@ init();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js')
-        .then(registration => {
-          console.log('ServiceWorker berhasil didaftarkan');
-        })
-        .catch(err => {
-          console.log('ServiceWorker gagal didaftarkan', err);
-        });
+        .then(registration => { console.log('SW Registered'); })
+        .catch(err => { console.log('SW Failed', err); });
     });
   }
 </script>
