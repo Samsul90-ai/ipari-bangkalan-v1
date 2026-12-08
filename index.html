@@ -8,6 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ================= PWA CONFIG ================= -->
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IPARI BKL">
+<link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
+<!-- ============================================== -->
+
 <style>
 :root{
   --bg-app: #f5f5f7; --bg-mesh-1: #e0e7ff; --bg-mesh-2: #dcfce7; --bg-mesh-3: #fef3c7;
@@ -277,7 +286,7 @@ const S = {
 };
 
 const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $ = s => [...document.querySelectorAll(s)];
 const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatRp = num => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
 
@@ -379,7 +388,7 @@ async function fetchData(force = false) {
 function render() {
   try {
     const app = $('#app');
-    $$('.nav-item, .nav-link').forEach(el => {
+    $('.nav-item, .nav-link').forEach(el => {
       el.classList.toggle('active', el.dataset.go === S.route);
     });
     if (S.route === 'alquran') { viewAlQuran(); return; }
@@ -547,7 +556,7 @@ function viewBeranda() {
 
   $('#sidebar-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $$('#sidebar-members .sidebar-member').forEach(el => {
+    $('#sidebar-members .sidebar-member').forEach(el => {
       el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -847,10 +856,10 @@ function viewAlQuran() {
     </div>
   `;
 
-  $$('#q-tabs button').forEach(b => {
+  $('#q-tabs button').forEach(b => {
     b.onclick = () => {
       S.quran.listMode = b.dataset.qtab;
-      $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      $('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
       loadQuranContent();
     };
   });
@@ -911,7 +920,7 @@ async function loadQuranContent() {
 
   $('#q-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $$('.surah-card').forEach(c => {
+    $('.surah-card').forEach(c => {
       c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -1002,35 +1011,29 @@ function renderQuranReader(isJuz = false) {
 }
 
 function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
-function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $$('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
+function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
 let audioPlayer = null;
 function playAudio(url) { if (audioPlayer) audioPlayer.pause(); audioPlayer = new Audio(url); audioPlayer.play(); }
 function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
 
+// Menjalankan Aplikasi Utama
 init();
 </script>
-</body>
-</html>
 
-function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
-
-init();
-
-    <script>
-    // Daftarkan Service Worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
-          .then(registration => {
-            console.log('ServiceWorker berhasil didaftarkan');
-          })
-          .catch(err => {
-            console.log('ServiceWorker gagal didaftarkan', err);
-          });
-      });
-    }
-  </script>
-</body>
+<!-- SCRIPT UNTUK MENDAFTARKAN PWA / SERVICE WORKER -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .then(registration => {
+          console.log('ServiceWorker berhasil didaftarkan');
+        })
+        .catch(err => {
+          console.log('ServiceWorker gagal didaftarkan', err);
+        });
+    });
+  }
 </script>
+
 </body>
 </html>
