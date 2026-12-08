@@ -144,9 +144,9 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .hero h1 { position: relative; z-index: 2; max-width: 60%; }
 .hero p { position: relative; z-index: 2; color: rgba(255,255,255,0.9); font-size: 15px; max-width: 50%; margin-bottom: 12px; }
 
-/* Mascot Positioning Fix */
+/* Mascot Positioning Fix (Dikecilkan & Sejajar Bawah) */
 .hero-mascot {
-  position: absolute; right: 20px; top: 0; height: 100%; /* Dikecilkan agar tidak kepotong */
+  position: absolute; right: 20px; bottom: 0; height: 85%;
   z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); object-fit: contain;
   pointer-events: none;
 }
@@ -293,11 +293,11 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 @media (min-width: 1000px) { .surah-grid { grid-template-columns: repeat(3, 1fr); } }
 .surah-card { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; }
 .surah-card:hover { background: var(--glass-hover); transform: translateY(-2px); }
-.surah-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--teal), var(--primary)); color: white; border-radius: 12px; font-weight: 800; font-size: 14px; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); flex-shrink: 0; }
-.surah-arab { font-family: var(--font-ar); font-size: 24px; color: var(--primary); line-height: 1; }
+.surah-num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--teal), var(--primary)); color: white; border-radius: 12px; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+.surah-arab { font-family: var(--font-ar); font-size: 26px; color: var(--primary); line-height: 1; margin-left: auto; }
 
 /* Reader */
-.reader-topbar { position: sticky; top: 64px; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--glass-border); }
+.reader-topbar { position: sticky; top: 64px; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--glass-border); }
 .reader-actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 
 .ayah-block { padding: 24px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 16px; box-shadow: var(--glass-shadow); }
@@ -322,7 +322,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <header class="top-header">
   <div class="brand-wrap">
-    <!-- LOGO BARU DARI USER -->
+    <!-- LOGO BARU -->
     <img id="nav-logo" class="brand-logo" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w400" alt="IPARI" referrerpolicy="no-referrer">
     <div>
       <div class="brand-title">PD IPARI</div>
@@ -385,7 +385,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
    CONFIG & STATE
    ========================================================== */
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
-const CACHE_KEY = 'ipari_data_v4';
+const CACHE_KEY = 'ipari_data_v5';
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 
@@ -412,16 +412,17 @@ const S = {
 };
 
 const $ = s => document.querySelector(s);
-const $ = s => [...document.querySelectorAll(s)];
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatRp = num => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
 
-// Helper untuk mencari kunci kolom secara fleksibel
+// Helper cerdas untuk mencari kunci kolom di JSON (Aman dari error jika data null)
 const getKValue = (obj, keywords) => {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return '';
   const keys = Object.keys(obj);
   for (let k of keywords) {
     const found = keys.find(key => key.toLowerCase().includes(k.toLowerCase()));
-    if (found && obj[found] !== undefined && obj[found] !== '') return obj[found];
+    if (found && obj[found] !== undefined && obj[found] !== null && obj[found] !== '') return obj[found];
   }
   return '';
 };
@@ -503,8 +504,10 @@ async function fetchData(force = false) {
   if (!force) {
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached) {
-      S.data = JSON.parse(cached);
-      render();
+      try {
+        S.data = JSON.parse(cached);
+        render();
+      } catch(e) {}
     }
   }
 
@@ -529,29 +532,34 @@ async function fetchData(force = false) {
 }
 
 /* ==========================================================
-   RENDER ROUTER
+   RENDER ROUTER (Dilindungi Try-Catch)
    ========================================================== */
 function render() {
-  const app = $('#app');
-  
-  $('.nav-item, .nav-link').forEach(el => {
-    el.classList.toggle('active', el.dataset.go === S.route);
-  });
+  try {
+    const app = $('#app');
+    
+    $$('.nav-item, .nav-link').forEach(el => {
+      el.classList.toggle('active', el.dataset.go === S.route);
+    });
 
-  if (S.route === 'alquran') { viewAlQuran(); return; }
-  if (S.route === 'surat') { viewSurat(); return; }
+    if (S.route === 'alquran') { viewAlQuran(); return; }
+    if (S.route === 'surat') { viewSurat(); return; }
 
-  if (!S.data) return; 
-  window.scrollTo(0, 0);
+    if (!S.data) return; 
+    window.scrollTo(0, 0);
 
-  switch (S.route) {
-    case 'beranda': viewBeranda(); break;
-    case 'profil': viewProfil(); break;
-    case 'pengurus': viewPengurus(); break;
-    case 'kua': viewKUA(); break;
-    case 'kegiatan': viewKegiatan(); break;
-    case 'unduhan': viewUnduhan(); break;
-    default: viewBeranda();
+    switch (S.route) {
+      case 'beranda': viewBeranda(); break;
+      case 'profil': viewProfil(); break;
+      case 'pengurus': viewPengurus(); break;
+      case 'kua': viewKUA(); break;
+      case 'kegiatan': viewKegiatan(); break;
+      case 'unduhan': viewUnduhan(); break;
+      default: viewBeranda();
+    }
+  } catch (err) {
+    console.error("Render Error:", err);
+    $('#app').innerHTML = `<div class="glass-panel" style="padding:24px; text-align:center; margin-top:20px;"><h3 style="color:var(--danger); margin-bottom:8px;">Terjadi Kesalahan Tampilan</h3><p class="text-muted">${esc(err.message)}</p><button class="chip-btn" style="background:var(--primary); color:white; margin-top:16px;" onclick="location.reload()">Muat Ulang</button></div>`;
   }
 }
 
@@ -561,18 +569,19 @@ function render() {
 function viewBeranda() {
   const p = S.data.profil || {};
   const stats = S.data.stats || { anggota: 0, kua: 0, kegiatan: 0 };
+  const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
   const maskot = p['Maskot'] || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
 
-  // Hitung Keuangan Berdasarkan Kolom Baru Spreadsheet
+  // Hitung Keuangan Berdasarkan Kolom Baru Spreadsheet (Aman dari crash)
   let saldo = 0, masuk = 0, keluar = 0;
-  const keuangan = S.data.keuangan || [];
+  const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
   
   keuangan.forEach(k => {
-    let rawNominal = getKValue(k, ['jumlah', 'nominal']) || 0;
+    let rawNominal = getKValue(k, ['jumlah', 'nominal', 'jumlah (rp)']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
     
-    const jenis = (getKValue(k, ['jenis']) || '').toLowerCase();
+    const jenis = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
     
     if (jenis.includes('pemasukan')) { 
         saldo += nominal; 
@@ -603,9 +612,9 @@ function viewBeranda() {
       <div class="glass-panel widget">
         <div class="widget-title">Daftar Penyuluh <button class="chip-btn" data-go="kua" style="font-size:11px; padding:4px 10px;">Lihat Semua</button></div>
         <div class="member-list" id="sidebar-members">
-          ${(S.data.anggota || []).slice(0, 7).map(m => `
+          ${anggota.slice(0, 7).map(m => `
             <div class="sidebar-member">
-              ${m.foto ? `<img src="${esc(m.foto)}" class="avatar" referrerpolicy="no-referrer">` : `<div class="avatar">${esc(m.nama.substring(0,2).toUpperCase())}</div>`}
+              ${m.foto ? `<img src="${esc(m.foto)}" class="avatar" referrerpolicy="no-referrer">` : `<div class="avatar">${esc((m.nama||'?').substring(0,2).toUpperCase())}</div>`}
               <div class="info" onclick="openMember('${esc(m.id)}')" style="cursor:pointer;">
                 <div class="name">${esc(m.nama)}</div>
                 <div class="role">${esc(m.jabatan || '-')}</div>
@@ -721,7 +730,7 @@ function viewBeranda() {
   // Logika Pencarian Sidebar
   $('#sidebar-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $('#sidebar-members .sidebar-member').forEach(el => {
+    $$('#sidebar-members .sidebar-member').forEach(el => {
       el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -762,22 +771,24 @@ $('#modal-overlay').onclick = (e) => {
 };
 
 function openKeuangan() {
-  const keuangan = S.data.keuangan || [];
+  const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
   let runningSaldo = 0;
   
   // Urutkan data berdasarkan tanggal (terlama ke terbaru)
   const sortedData = [...keuangan].sort((a, b) => {
-    const d1 = new Date(getKValue(a, ['tanggal']) || 0);
-    const d2 = new Date(getKValue(b, ['tanggal']) || 0);
+    const d1Str = getKValue(a, ['tanggal']);
+    const d2Str = getKValue(b, ['tanggal']);
+    const d1 = d1Str ? new Date(d1Str) : 0;
+    const d2 = d2Str ? new Date(d2Str) : 0;
     return d1 - d2;
   });
 
   const rows = sortedData.map((k, index) => {
-    let rawNominal = getKValue(k, ['jumlah', 'nominal']) || 0;
+    let rawNominal = getKValue(k, ['jumlah', 'nominal', 'jumlah (rp)']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
     
-    const jenisStr = (getKValue(k, ['jenis']) || '').toLowerCase();
+    const jenisStr = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
     const isMasuk = jenisStr.includes('pemasukan');
     
     if (isMasuk) runningSaldo += nominal;
@@ -808,7 +819,7 @@ function openKeuangan() {
       <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
     </div>
     
-    <div style="overflow-x: auto; max-height: 60vh; border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+    <div style="overflow-x: auto; max-height: 60vh; border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-top: 16px;">
       <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         <thead style="background: var(--glass-border); position: sticky; top: 0; z-index: 10;">
           <tr>
@@ -828,11 +839,12 @@ function openKeuangan() {
 }
 
 function openMember(id) {
-  const m = (S.data?.anggota || []).find(x => x.id === id);
+  const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
+  const m = anggota.find(x => x.id === id);
   if (!m) return;
   openModal(`
     <div style="text-align:center; margin-bottom:24px;">
-      ${m.foto ? `<img src="${esc(m.foto)}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin:0 auto 12px;">` : `<div style="width:80px; height:80px; border-radius:50%; background:var(--primary); color:white; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">${esc(m.nama.substring(0,2).toUpperCase())}</div>`}
+      ${m.foto ? `<img src="${esc(m.foto)}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin:0 auto 12px;">` : `<div style="width:80px; height:80px; border-radius:50%; background:var(--primary); color:white; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">${esc((m.nama||'?').substring(0,2).toUpperCase())}</div>`}
       <h2 style="font-size:20px;">${esc(m.nama)}</h2>
       <p class="text-muted">${esc(m.pengurusJabatan || m.jabatan || '-')}</p>
     </div>
@@ -850,9 +862,11 @@ function openMember(id) {
 }
 
 function openKUA(id) {
-  const k = (S.data?.kua || []).find(x => x.id === id);
+  const kua = Array.isArray(S.data.kua) ? S.data.kua : [];
+  const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
+  const k = kua.find(x => x.id === id);
   if (!k) return;
-  const members = (S.data?.anggota || []).filter(a => a.kua === k.nama);
+  const members = anggota.filter(a => a.kua === k.nama);
   openModal(`
     <h2 style="font-size:20px; margin-bottom:4px;">${esc(k.nama)}</h2>
     <p class="text-muted" style="margin-bottom:16px;">${esc(k.alamat || 'Kabupaten Bangkalan')}</p>
@@ -860,7 +874,7 @@ function openKUA(id) {
     <div style="display:flex; flex-direction:column; gap:8px;">
       ${members.map(m => `
         <div class="list-item" style="padding:12px;" onclick="openMember('${esc(m.id)}')">
-          <div class="avatar-lg" style="width:36px; height:36px; font-size:12px;">${esc(m.nama.substring(0,2).toUpperCase())}</div>
+          <div class="avatar-lg" style="width:36px; height:36px; font-size:12px;">${esc((m.nama||'?').substring(0,2).toUpperCase())}</div>
           <div class="item-info">
             <div class="item-title" style="font-size:14px;">${esc(m.nama)}</div>
             <div class="item-sub">${esc(m.jabatan || '-')}</div>
@@ -872,13 +886,13 @@ function openKUA(id) {
 }
 
 /* ==========================================================
-   VIEWS LAINNYA (Sederhana)
+   VIEWS LAINNYA
    ========================================================== */
 function viewPengurus() {
-  const p = S.data.pengurus || [];
-  const inti = p.filter(x => x.bidang === 'INTI');
-  const dewan = p.filter(x => x.bidang === 'DEWAN');
-  const b = S.data.bidang || [];
+  const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
+  const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
+  const inti = pengurus.filter(x => x.bidang === 'INTI');
+  const dewan = pengurus.filter(x => x.bidang === 'DEWAN');
 
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:900px; margin:0 auto;">
@@ -887,14 +901,14 @@ function viewPengurus() {
       <div class="list-grid" style="margin-bottom:32px;">
         ${inti.map(x => `
           <div class="list-item" onclick="${x.idAnggota ? `openMember('${esc(x.idAnggota)}')` : ''}">
-            <div class="avatar-lg" style="background:var(--primary); color:white;">${esc(x.nama.substring(0,2).toUpperCase())}</div>
+            <div class="avatar-lg" style="background:var(--primary); color:white;">${esc((x.nama||'?').substring(0,2).toUpperCase())}</div>
             <div class="item-info"><div class="item-title">${esc(x.nama)}</div><div class="item-sub" style="color:var(--primary); font-weight:700;">${esc(x.jabatan)}</div></div>
           </div>
         `).join('')}
       </div>
       <h2 class="section-title" style="margin-bottom:16px;">Bidang & Seksi</h2>
       <div class="list-grid">
-        ${b.map(x => `
+        ${bidang.map(x => `
           <div class="list-item">
             <div class="avatar-lg" style="background:var(--purple); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
             <div class="item-info"><div class="item-title">${esc(x.nama)}</div><div class="item-sub">${x.jumlah || 0} Anggota</div></div>
@@ -906,12 +920,12 @@ function viewPengurus() {
 }
 
 function viewKUA() {
-  const k = S.data.kua || [];
+  const kua = Array.isArray(S.data.kua) ? S.data.kua : [];
   $('#app').innerHTML = `
     <div class="fade-in">
       <h1 style="margin-bottom:24px;">Tempat Tugas</h1>
       <div class="list-grid">
-        ${k.map(x => `
+        ${kua.map(x => `
           <div class="list-item" onclick="openKUA('${esc(x.id)}')">
             <div class="avatar-lg" style="background:var(--teal); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
             <div class="item-info"><div class="item-title">${esc(x.nama)}</div><div class="item-sub">${x.jumlah || 0} Penyuluh</div></div>
@@ -923,12 +937,12 @@ function viewKUA() {
 }
 
 function viewKegiatan() {
-  const k = S.data.kegiatan || [];
+  const kegiatan = Array.isArray(S.data.kegiatan) ? S.data.kegiatan : [];
   $('#app').innerHTML = `
     <div class="fade-in">
       <h1 style="margin-bottom:24px;">Jadwal Kegiatan</h1>
       <div class="list-grid">
-        ${k.map(x => `
+        ${kegiatan.map(x => `
           <div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:start;">
               <span class="chip-btn" style="background:var(--primary); color:white;">${esc(x.kategori || 'Umum')}</span>
@@ -980,12 +994,12 @@ function viewProfil() {
 }
 
 function viewUnduhan() {
-  const u = S.data.unduhan || [];
+  const unduhan = Array.isArray(S.data.unduhan) ? S.data.unduhan : [];
   $('#app').innerHTML = `
     <div class="fade-in">
       <h1 style="margin-bottom:24px;">Pusat Unduhan</h1>
       <div class="list-grid">
-        ${u.map(x => `
+        ${unduhan.map(x => `
           <div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
               <span class="text-muted" style="font-weight:700;">${esc(x.kategori)}</span>
@@ -1020,7 +1034,7 @@ function viewSurat() {
    ========================================================== */
 function viewAlQuran() {
   $('#app').innerHTML = `
-    <div class="fade-in" style="max-width:1000px; margin:0 auto;">
+    <div class="fade-in" style="max-width:900px; margin:0 auto;">
       <div class="quran-header">
         <div>
           <h1>Al-Qur'an Digital</h1>
@@ -1039,10 +1053,10 @@ function viewAlQuran() {
     </div>
   `;
 
-  $('#q-tabs button').forEach(b => {
+  $$('#q-tabs button').forEach(b => {
     b.onclick = () => {
       S.quran.listMode = b.dataset.qtab;
-      $('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b));
       loadQuranContent();
     };
   });
@@ -1079,7 +1093,7 @@ async function loadQuranContent() {
         localStorage.setItem(QURAN_CACHE, JSON.stringify(json.data));
       } else throw new Error('API Error');
     } catch (e) {
-      container.innerHTML = `<div class="glass-panel" style="padding:20px; color:var(--danger);">Gagal memuat daftar surat.</div>`;
+      container.innerHTML = `<div class="glass-panel" style="padding:20px; color:var(--danger);">Gagal memuat daftar surat. Periksa koneksi.</div>`;
       return;
     }
   }
@@ -1105,7 +1119,7 @@ async function loadQuranContent() {
 
   $('#q-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $('.surah-card').forEach(c => {
+    $$('.surah-card').forEach(c => {
       c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -1196,16 +1210,4 @@ function renderQuranReader(isJuz = false) {
     </div>
   `;
   
-  $('#qari-select').onchange = (e) => { q.qari = e.target.value; renderQuranReader(isJuz); };
-}
-
-function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
-function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
-let audioPlayer = null;
-function playAudio(url) { if (audioPlayer) audioPlayer.pause(); audioPlayer = new Audio(url); audioPlayer.play(); }
-function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
-
-init();
-</script>
-</body>
-</html>
+  $('#qari-select').onchange = (e) => { q.qari = e.target
