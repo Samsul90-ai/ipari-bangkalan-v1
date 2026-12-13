@@ -133,18 +133,44 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .sidebar-member .role { font-size: 11px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-icon-sm { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(52, 199, 89, 0.15); color: var(--success); transition: all 0.2s; }
 .btn-icon-sm:hover { background: var(--success); color: white; }
+
+/* FOOTER & TIM */
 .bottom-footer { background: #0f172a; color: #e2e8f0; border-radius: var(--radius-lg); padding: 32px; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
 .footer-left { display: flex; align-items: center; gap: 16px; }
 .footer-logo { width: 60px; height: 60px; background: white; border-radius: 50%; padding: 8px; object-fit: contain; }
 .footer-text h4 { font-size: 15px; font-weight: 700; color: #94a3b8; margin-bottom: 4px; }
 .footer-text p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
-.footer-social { display: flex; gap: 12px; }
+.footer-social { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .social-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; transition: transform 0.2s; }
 .social-icon:hover { transform: translateY(-3px); }
 .social-fb { background: #1877f2; }
 .social-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
 .social-tt { background: #000000; border: 1px solid #333; }
-@media (max-width: 768px) { .bottom-footer { flex-direction: column; text-align: center; padding: 24px; } .footer-left { flex-direction: column; } }
+.social-yt { background: #ff0000; }
+.social-tw { background: #000000; border: 1px solid #333; }
+.social-wa { background: #25D366; }
+.social-web { background: #64748b; }
+
+@media (max-width: 768px) { .bottom-footer { flex-direction: column; text-align: center; padding: 24px; } .footer-left { flex-direction: column; } .footer-social { justify-content: center; } }
+
+/* ADMIN ORB BUTTON (Di samping medsos) */
+.admin-orb-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: var(--radius-pill);
+  background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed, #4c1d95);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+  color: white; font-weight: 800; font-size: 13px;
+  cursor: pointer; transition: all 0.3s ease;
+  animation: pulseOrb 2s infinite alternate;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.admin-orb-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(124, 58, 237, 0.8); }
+.admin-orb-btn svg { width: 16px; height: 16px; }
+@keyframes pulseOrb {
+  0% { transform: scale(0.98); box-shadow: 0 0 10px rgba(124, 58, 237, 0.4); }
+  100% { transform: scale(1.02); box-shadow: 0 0 20px rgba(124, 58, 237, 0.8); }
+}
+
 .marquee-wrapper { overflow: hidden; width: 100%; padding: 16px 0; position: relative; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: scrollLeft 35s linear infinite; gap: 16px; }
 .marquee-track:hover { animation-play-state: paused; }
@@ -297,7 +323,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
-const CACHE_KEY = 'ipari_data_v9'; // Naikkan versi cache lagi
+const CACHE_KEY = 'ipari_data_v11'; // Naikkan versi cache
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 
@@ -395,11 +421,10 @@ async function fetchData(force = false) {
     const fetchedData = json.data || json;
     if (!fetchedData.profil) throw new Error("Format data profil tidak ditemukan.");
     
-    // Paksa hapus cache jika data pengumuman berubah
     const oldAnnCount = S.data?.pengumuman?.length || 0;
     const newAnnCount = fetchedData.pengumuman?.length || 0;
     if (newAnnCount > oldAnnCount) {
-      localStorage.removeItem('dismissed_ann'); // Tampilkan lagi pop-up jika ada pengumuman baru
+      localStorage.removeItem('dismissed_ann'); 
     }
 
     S.data = fetchedData;
@@ -437,6 +462,30 @@ function render() {
     console.error("Render Error:", err);
     $('#app').innerHTML = `<div class="glass-panel" style="padding:24px; text-align:center; margin-top:20px;"><h3 style="color:var(--danger); margin-bottom:8px;">Terjadi Kesalahan Tampilan</h3><p class="text-muted">${esc(err.message)}</p><button class="chip-btn" style="background:var(--primary); color:white; margin-top:16px;" onclick="location.reload()">Muat Ulang</button></div>`;
   }
+}
+
+// FUNGSI BARU UNTUK MEDSOS DINAMIS
+function renderSocials(p) {
+  const socials = {
+    'Facebook': { icon: '<path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>', color: 'social-fb', name: 'Facebook' },
+    'Instagram': { icon: '<path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2M7.6 4C5.6 4 4 5.6 4 7.6V16.4C4 18.4 5.6 20 7.6 20H16.4C18.4 20 20 18.4 20 16.4V7.6C20 5.6 18.4 4 16.4 4H7.6M17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5M12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7M12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z"/>', color: 'social-ig', name: 'Instagram' },
+    'TikTok': { icon: '<path d="M12.5 2H15.5V6.5C16.8 5.8 18.3 5.8 20 6.5V9.5C19 9 17.8 8.8 16.5 9.2V15.5C16.5 19 14 21 10.5 21C7.5 21 5 18.8 5 15.5C5 12 8 10.5 11 11V14C10 13.5 8.5 14 8.5 15.5C8.5 17 9.5 18 11 18C12.5 18 13.5 17 13.5 15.5V2Z"/>', color: 'social-tt', name: 'TikTok' },
+    'YouTube': { icon: '<path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/>', color: 'social-yt', name: 'YouTube' },
+    'Twitter': { icon: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>', color: 'social-tw', name: 'Twitter' },
+    'WhatsApp': { icon: '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>', color: 'social-wa', name: 'WhatsApp' },
+    'Website': { icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>', color: 'social-web', name: 'Website' }
+  };
+
+  let html = '';
+  for (const key in socials) {
+    if (p[key] && p[key].startsWith('http')) {
+      const s = socials[key];
+      html += `<a href="${esc(p[key])}" target="_blank" rel="noopener" class="social-icon ${s.color}" title="${s.name}">
+                 <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">${s.icon}</svg>
+               </a>`;
+    }
+  }
+  return html;
 }
 
 function viewBeranda() {
@@ -601,13 +650,14 @@ function viewBeranda() {
         </div>
       </div>
       <div class="footer-social">
-        ${p['Facebook'] ? `<a href="${esc(p['Facebook'])}" class="social-icon social-fb"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg></a>` : ''}
-        ${p['Instagram'] ? `<a href="${esc(p['Instagram'])}" class="social-icon social-ig"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2M7.6 4C5.6 4 4 5.6 4 7.6V16.4C4 18.4 5.6 20 7.6 20H16.4C18.4 20 20 18.4 20 16.4V7.6C20 5.6 18.4 4 16.4 4H7.6M17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5M12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7M12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z"/></svg></a>` : ''}
-        ${p['TikTok'] ? `<a href="${esc(p['TikTok'])}" class="social-icon social-tt"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12.5 2H15.5V6.5C16.8 5.8 18.3 5.8 20 6.5V9.5C19 9 17.8 8.8 16.5 9.2V15.5C16.5 19 14 21 10.5 21C7.5 21 5 18.8 5 15.5C5 12 8 10.5 11 11V14C10 13.5 8.5 14 8.5 15.5C8.5 17 9.5 18 11 18C12.5 18 13.5 17 13.5 15.5V2Z"/></svg></a>` : ''}
+        ${renderSocials(p)}
+        
+        <!-- TOMBOL ADMIN -->
+        <button class="admin-orb-btn" onclick="promptAdmin()" title="Login Admin">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Admin
+        </button>
       </div>
-    </div>
-    <div style="text-align:center; padding: 20px 0 40px 0;">
-      <button onclick="promptAdmin()" style="font-size:11px; color:var(--txt-muted); opacity:0.6; text-decoration:underline;">Admin Portal</button>
     </div>
   `;
 
