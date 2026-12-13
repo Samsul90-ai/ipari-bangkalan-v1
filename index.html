@@ -8,12 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- PWA CONFIG -->
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="MyIPARI">
 <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
 <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
 
@@ -38,24 +34,13 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-ui); background-color: var(--bg-app); color: var(--txt-main);
-  line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased;
-  overflow-x: hidden; transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
-}
+body { font-family: var(--font-ui); background-color: var(--bg-app); color: var(--txt-main); line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color 0.4s var(--ease), color 0.4s var(--ease); }
 img { max-width: 100%; display: block; }
 a { text-decoration: none; color: var(--primary); }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, select { font-family: inherit; font-size: 16px; outline: none; }
-.bg-mesh {
-  position: fixed; inset: 0; z-index: -1;
-  background: radial-gradient(circle at 15% 10%, var(--bg-mesh-1) 0%, transparent 40%), radial-gradient(circle at 85% 20%, var(--bg-mesh-2) 0%, transparent 40%), radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 50%);
-  opacity: 0.8; transition: background 0.6s var(--ease);
-}
-.glass-panel {
-  background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-}
+.bg-mesh { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 15% 10%, var(--bg-mesh-1) 0%, transparent 40%), radial-gradient(circle at 85% 20%, var(--bg-mesh-2) 0%, transparent 40%), radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 50%); opacity: 0.8; transition: background 0.6s var(--ease); }
+.glass-panel { background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
 h1 { font-size: clamp(24px, 5vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
 h2 { font-size: clamp(20px, 4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01em; }
@@ -64,10 +49,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 1024px) { .desktop-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; } }
-.top-header {
-  position: sticky; top: 0; z-index: 50; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
-  background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border);
-}
+.top-header { position: sticky; top: 0; z-index: 50; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
 .brand-wrap { display: flex; align-items: center; gap: 12px; }
 .brand-logo { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; background: white; padding: 4px; }
 .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
@@ -76,21 +58,13 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s var(--spring); }
 .icon-btn:active { transform: scale(0.9); }
 .desktop-nav { display: none; gap: 4px; }
-@media (min-width: 1024px) {
-  .desktop-nav { display: flex; }
-  .nav-link { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--txt-muted); transition: all 0.2s; }
-  .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); }
-}
+@media (min-width: 1024px) { .desktop-nav { display: flex; } .nav-link { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--txt-muted); transition: all 0.2s; } .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); } }
 .hero { padding: clamp(24px, 5vw, 48px); border-radius: var(--radius-lg); background: linear-gradient(135deg, #4f6bed, #8b5cf6); color: white; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; min-height: 250px; }
 .hero::after { content: ''; position: absolute; right: -10%; top: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); border-radius: 50%; }
 .hero h1 { position: relative; z-index: 2; max-width: 60%; }
 .hero p { position: relative; z-index: 2; color: rgba(255,255,255,0.9); font-size: 15px; max-width: 50%; margin-bottom: 12px; }
 .hero-mascot { position: absolute; right: 20px; bottom: 0; height: 85%; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); object-fit: contain; pointer-events: none; }
-@media (max-width: 768px) {
-  .hero h1 { max-width: 100%; font-size: 26px; }
-  .hero p { max-width: 70%; font-size: 13px; }
-  .hero-mascot { top: auto; bottom: 0; height: 110px; right: 10px; opacity: 0.9; }
-}
+@media (max-width: 768px) { .hero h1 { max-width: 100%; font-size: 26px; } .hero p { max-width: 70%; font-size: 13px; } .hero-mascot { top: auto; bottom: 0; height: 110px; right: 10px; opacity: 0.9; } }
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; margin-top: 32px; }
 .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
@@ -133,8 +107,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .sidebar-member .role { font-size: 11px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-icon-sm { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(52, 199, 89, 0.15); color: var(--success); transition: all 0.2s; }
 .btn-icon-sm:hover { background: var(--success); color: white; }
-
-/* FOOTER & TIM */
 .bottom-footer { background: #0f172a; color: #e2e8f0; border-radius: var(--radius-lg); padding: 32px; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
 .footer-left { display: flex; align-items: center; gap: 16px; }
 .footer-logo { width: 60px; height: 60px; background: white; border-radius: 50%; padding: 8px; object-fit: contain; }
@@ -150,27 +122,11 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .social-tw { background: #000000; border: 1px solid #333; }
 .social-wa { background: #25D366; }
 .social-web { background: #64748b; }
-
 @media (max-width: 768px) { .bottom-footer { flex-direction: column; text-align: center; padding: 24px; } .footer-left { flex-direction: column; } .footer-social { justify-content: center; } }
-
-/* ADMIN ORB BUTTON (Di samping medsos) */
-.admin-orb-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 16px; border-radius: var(--radius-pill);
-  background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed, #4c1d95);
-  box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
-  color: white; font-weight: 800; font-size: 13px;
-  cursor: pointer; transition: all 0.3s ease;
-  animation: pulseOrb 2s infinite alternate;
-  border: 1px solid rgba(255,255,255,0.3);
-}
+.admin-orb-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-pill); background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed, #4c1d95); box-shadow: 0 0 15px rgba(124, 58, 237, 0.5); color: white; font-weight: 800; font-size: 13px; cursor: pointer; transition: all 0.3s ease; animation: pulseOrb 2s infinite alternate; border: 1px solid rgba(255,255,255,0.3); }
 .admin-orb-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(124, 58, 237, 0.8); }
 .admin-orb-btn svg { width: 16px; height: 16px; }
-@keyframes pulseOrb {
-  0% { transform: scale(0.98); box-shadow: 0 0 10px rgba(124, 58, 237, 0.4); }
-  100% { transform: scale(1.02); box-shadow: 0 0 20px rgba(124, 58, 237, 0.8); }
-}
-
+@keyframes pulseOrb { 0% { transform: scale(0.98); box-shadow: 0 0 10px rgba(124, 58, 237, 0.4); } 100% { transform: scale(1.02); box-shadow: 0 0 20px rgba(124, 58, 237, 0.8); } }
 .marquee-wrapper { overflow: hidden; width: 100%; padding: 16px 0; position: relative; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: scrollLeft 35s linear infinite; gap: 16px; }
 .marquee-track:hover { animation-play-state: paused; }
@@ -242,6 +198,10 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .audio-controls .btn-play { width: 44px; height: 44px; background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(0,122,255,0.3); }
 .audio-controls .btn-close { background: rgba(255, 59, 48, 0.1); color: var(--danger); }
 .audio-controls .btn-close:hover { background: var(--danger); color: white; }
+/* Tabel Admin */
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
+.admin-table th, .admin-table td { padding: 12px 8px; border-bottom: 1px solid var(--glass-border); text-align: left; }
+.admin-table th { background: var(--glass-border); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -323,7 +283,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
-const CACHE_KEY = 'ipari_data_v11'; // Naikkan versi cache
+const CACHE_KEY = 'ipari_data_v12'; // Naikkan versi cache
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 
@@ -464,7 +424,6 @@ function render() {
   }
 }
 
-// FUNGSI BARU UNTUK MEDSOS DINAMIS
 function renderSocials(p) {
   const socials = {
     'Facebook': { icon: '<path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>', color: 'social-fb', name: 'Facebook' },
@@ -492,7 +451,8 @@ function viewBeranda() {
   const p = S.data.profil || {};
   const stats = S.data.stats || { anggota: 0, kua: 0, kegiatan: 0 };
   const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
-  const pengumuman = Array.isArray(S.data.pengumuman) ? S.data.pengumuman : [];
+  const allAnn = Array.isArray(S.data.pengumuman) ? S.data.pengumuman : [];
+  const pengumuman = allAnn.filter(a => String(a.Status || '').toLowerCase() === 'aktif');
   const maskot = p['Maskot'] || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
 
   let saldo = 0, masuk = 0, keluar = 0;
@@ -651,8 +611,6 @@ function viewBeranda() {
       </div>
       <div class="footer-social">
         ${renderSocials(p)}
-        
-        <!-- TOMBOL ADMIN -->
         <button class="admin-orb-btn" onclick="promptAdmin()" title="Login Admin">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           Admin
@@ -693,11 +651,9 @@ function viewBeranda() {
   calEl.innerHTML = calHTML;
 }
 
-/* ==========================================================
-   SISTEM PENGUMUMAN & ADMIN
-   ========================================================== */
 function checkAnnouncements() {
-  const pengumuman = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
+  const allAnn = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
+  const pengumuman = allAnn.filter(a => String(a.Status || '').toLowerCase() === 'aktif');
   if (pengumuman.length === 0) return;
   const latestAnn = pengumuman[pengumuman.length - 1];
   const annId = latestAnn.ID || latestAnn.Judul;
@@ -707,8 +663,8 @@ function checkAnnouncements() {
 }
 
 function showAnnouncementById(id) {
-  const pengumuman = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
-  const ann = pengumuman.find(p => (p.ID || p.Judul) === id);
+  const allAnn = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
+  const ann = allAnn.find(p => (p.ID || p.Judul) === id);
   if (ann) showAnnouncement(ann.Judul, ann.Isi, id);
 }
 
@@ -746,13 +702,14 @@ function promptAdmin() {
 }
 
 /* ==========================================================
-   DASHBOARD ADMIN (TABS: PENGUMUMAN & KEUANGAN)
+   DASHBOARD ADMIN (CRUD LENGKAP)
    ========================================================== */
 let adminTab = 'pengumuman';
+let adminEditId = null; // Jika null, form kosong (Tambah). Jika ada isinya, form Edit.
 
 function viewAdmin() {
   $('#app').innerHTML = `
-    <div class="fade-in" style="max-width:600px; margin:0 auto; padding-top:20px;">
+    <div class="fade-in" style="max-width:900px; margin:0 auto; padding-top:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
         <h1 style="font-size:24px; color:var(--primary);">Dashboard Admin</h1>
         <button class="chip-btn" style="background:var(--danger); color:white;" data-go="beranda">Keluar</button>
@@ -764,55 +721,126 @@ function viewAdmin() {
       </div>
       
       <div class="glass-panel" style="padding:24px;" id="admin-form-container"></div>
+      <div class="glass-panel" style="padding:24px; margin-top:24px; overflow-x:auto;" id="admin-list-container"></div>
     </div>
   `;
   renderAdminForm();
+  renderAdminList();
 }
 
 function switchAdminTab(tab) {
   adminTab = tab;
+  adminEditId = null; // Reset form
   $$('.segmented-control button').forEach(b => b.classList.remove('active'));
   event.currentTarget.classList.add('active');
   renderAdminForm();
+  renderAdminList();
+}
+
+function renderAdminList() {
+  const listContainer = $('#admin-list-container');
+  
+  if (adminTab === 'pengumuman') {
+    const data = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
+    listContainer.innerHTML = `
+      <h2 style="font-size:16px; margin-bottom:12px;">Daftar Pengumuman (${data.length})</h2>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Tanggal</th><th>Judul</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${data.map(x => `
+            <tr>
+              <td>${esc(x.ID || '-')}</td>
+              <td>${esc(x.Tanggal || '-')}</td>
+              <td><b>${esc(x.Judul || '-')}</b></td>
+              <td><span class="chip-btn" style="padding:2px 8px; font-size:10px; ${x.Status==='Aktif'?'background:var(--success);color:white;':''}">${esc(x.Status)}</span></td>
+              <td>
+                <button onclick="editPengumuman('${esc(x.ID)}')" style="color:var(--primary); font-weight:bold; margin-right:8px;">Edit</button>
+                <button onclick="deletePengumuman('${esc(x.ID)}')" style="color:var(--danger); font-weight:bold;">Hapus</button>
+              </td>
+            </tr>
+          `).join('') || '<tr><td colspan="5" style="text-align:center;">Belum ada data.</td></tr>'}
+        </tbody>
+      </table>
+    `;
+  } else {
+    const data = Array.isArray(S.data?.keuangan) ? S.data.keuangan : [];
+    listContainer.innerHTML = `
+      <h2 style="font-size:16px; margin-bottom:12px;">Daftar Transaksi (${data.length})</h2>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Tanggal</th><th>Uraian</th><th>Jenis</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${data.map(x => {
+            const id = getKValue(x, ['id transaksi', 'id']);
+            const tgl = getKValue(x, ['tanggal']);
+            const ket = getKValue(x, ['uraian', 'keterangan']);
+            const jenis = getKValue(x, ['jenis']);
+            const jml = getKValue(x, ['jumlah', 'nominal']);
+            return `
+              <tr>
+                <td>${esc(id || '-')}</td>
+                <td>${esc(tgl || '-')}</td>
+                <td><b>${esc(ket || '-')}</b></td>
+                <td>${esc(jenis || '-')}</td>
+                <td style="font-weight:bold;">${formatRp(Number(jml))}</td>
+                <td>
+                  <button onclick="editKeuangan('${esc(id)}')" style="color:var(--primary); font-weight:bold; margin-right:8px;">Edit</button>
+                  <button onclick="deleteKeuangan('${esc(id)}')" style="color:var(--danger); font-weight:bold;">Hapus</button>
+                </td>
+              </tr>
+            `;
+          }).join('') || '<tr><td colspan="6" style="text-align:center;">Belum ada data.</td></tr>'}
+        </tbody>
+      </table>
+    `;
+  }
 }
 
 function renderAdminForm() {
   const container = $('#admin-form-container');
   
   if (adminTab === 'pengumuman') {
+    let formData = { Tanggal: '', Judul: '', Isi: '', Status: 'Aktif' };
+    if (adminEditId) {
+      const all = S.data.pengumuman || [];
+      const found = all.find(x => String(x.ID) === String(adminEditId));
+      if (found) formData = found;
+    }
+
     container.innerHTML = `
-      <h2 style="font-size:18px; margin-bottom:16px;">Tambah Pengumuman Baru</h2>
+      <h2 style="font-size:18px; margin-bottom:16px;">${adminEditId ? 'Edit Pengumuman' : 'Tambah Pengumuman Baru'}</h2>
       <form id="form-pengumuman">
         <div style="margin-bottom:12px;">
           <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
-          <input type="date" id="adm-tgl" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <input type="date" id="adm-tgl" required value="${esc(formData.Tanggal)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
         <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Judul Pengumuman</label>
-          <input type="text" id="adm-judul" required placeholder="Contoh: Rapat Koordinasi" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Judul</label>
+          <input type="text" id="adm-judul" required value="${esc(formData.Judul)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
         <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Isi Pengumuman</label>
-          <textarea id="adm-isi" required rows="4" placeholder="Tulis detail di sini..." style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main); font-family:inherit;"></textarea>
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Isi</label>
+          <textarea id="adm-isi" required rows="3" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main); font-family:inherit;">${esc(formData.Isi)}</textarea>
         </div>
         <div style="margin-bottom:20px;">
           <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Status</label>
           <select id="adm-status" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-            <option value="Aktif">Aktif (Muncul di Web)</option>
-            <option value="Tidak">Tidak Aktif (Draft)</option>
+            <option value="Aktif" ${formData.Status === 'Aktif' ? 'selected' : ''}>Aktif</option>
+            <option value="Tidak" ${formData.Status === 'Tidak' ? 'selected' : ''}>Tidak Aktif</option>
           </select>
         </div>
-        <button type="submit" id="btn-simpan" style="width:100%; padding:14px; border-radius:12px; background:var(--primary); color:white; font-weight:800; font-size:15px; cursor:pointer;">Simpan Pengumuman</button>
+        <div style="display:flex; gap:8px;">
+          ${adminEditId ? `<button type="button" onclick="cancelEdit()" style="flex:1; padding:14px; border-radius:12px; background:var(--glass-border); color:var(--txt-main); font-weight:bold;">Batal</button>` : ''}
+          <button type="submit" id="btn-simpan" style="flex:2; padding:14px; border-radius:12px; background:var(--primary); color:white; font-weight:800; font-size:15px; cursor:pointer;">${adminEditId ? 'Simpan Perubahan' : 'Simpan Pengumuman'}</button>
+        </div>
       </form>
     `;
 
     $('#form-pengumuman').onsubmit = async (e) => {
       e.preventDefault();
-      const btn = $('#btn-simpan');
-      btn.textContent = 'Menyimpan...'; btn.disabled = true;
-
+      const btn = $('#btn-simpan'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
+      const action = adminEditId ? 'edit_pengumuman' : 'add_pengumuman';
       const payload = {
-        action: 'add_pengumuman', pin: 'IPARI2026',
+        action: action, pin: 'IPARI2026', id: adminEditId,
         tanggal: $('#adm-tgl').value, judul: $('#adm-judul').value, isi: $('#adm-isi').value, status: $('#adm-status').value
       };
 
@@ -820,58 +848,75 @@ function renderAdminForm() {
         const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.ok) {
-          alert('Pengumuman berhasil disimpan!');
-          $('#form-pengumuman').reset();
+          alert(json.message);
+          adminEditId = null;
           fetchData(true); 
+          setTimeout(() => { renderAdminForm(); renderAdminList(); }, 1000);
         } else { alert('Gagal: ' + (json.message || json.error)); }
       } catch (err) { alert('Error: ' + err.message); } 
-      finally { btn.textContent = 'Simpan Pengumuman'; btn.disabled = false; }
+      finally { btn.textContent = 'Simpan'; btn.disabled = false; }
     };
   } 
   
   else if (adminTab === 'keuangan') {
+    let formData = { Tanggal: '', Jenis: 'Pengeluaran', Kategori: '', Uraian: '', Jumlah: '', PJ: '' };
+    if (adminEditId) {
+      const all = S.data.keuangan || [];
+      const found = all.find(x => String(getKValue(x, ['id transaksi', 'id'])) === String(adminEditId));
+      if (found) {
+        formData.Tanggal = getKValue(found, ['tanggal']);
+        formData.Jenis = getKValue(found, ['jenis']);
+        formData.Kategori = getKValue(found, ['kategori']);
+        formData.Uraian = getKValue(found, ['uraian', 'keterangan']);
+        formData.Jumlah = getKValue(found, ['jumlah', 'nominal']);
+        formData.PJ = getKValue(found, ['pj', 'admin']);
+      }
+    }
+
     container.innerHTML = `
-      <h2 style="font-size:18px; margin-bottom:16px;">Catat Transaksi Kas</h2>
+      <h2 style="font-size:18px; margin-bottom:16px;">${adminEditId ? 'Edit Transaksi Kas' : 'Catat Transaksi Kas'}</h2>
       <form id="form-keuangan">
         <div style="margin-bottom:12px;">
           <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
-          <input type="date" id="fin-tgl" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <input type="date" id="fin-tgl" required value="${esc(formData.Tanggal)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
         <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jenis Transaksi</label>
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jenis</label>
           <select id="fin-jenis" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-            <option value="Pemasukan Iuran">Pemasukan Iuran</option>
-            <option value="Pemasukan Lain">Pemasukan Lain</option>
-            <option value="Pengeluaran">Pengeluaran</option>
+            <option value="Pemasukan Iuran" ${formData.Jenis === 'Pemasukan Iuran' ? 'selected' : ''}>Pemasukan Iuran</option>
+            <option value="Pemasukan Lain" ${formData.Jenis === 'Pemasukan Lain' ? 'selected' : ''}>Pemasukan Lain</option>
+            <option value="Pengeluaran" ${formData.Jenis === 'Pengeluaran' ? 'selected' : ''}>Pengeluaran</option>
           </select>
         </div>
         <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Kategori (Opsional)</label>
-          <input type="text" id="fin-kategori" placeholder="Misal: Konsumsi / ATK / Iuran Bulanan" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Kategori</label>
+          <input type="text" id="fin-kategori" value="${esc(formData.Kategori)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
         <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Uraian / Keterangan</label>
-          <input type="text" id="fin-uraian" required placeholder="Contoh: Beli kertas HVS 5 rim" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Uraian</label>
+          <input type="text" id="fin-uraian" required value="${esc(formData.Uraian)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
         <div style="margin-bottom:12px;">
           <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jumlah (Rp)</label>
-          <input type="number" id="fin-jumlah" required placeholder="Contoh: 150000" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <input type="number" id="fin-jumlah" required value="${esc(formData.Jumlah)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
         <div style="margin-bottom:20px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">PJ / Admin</label>
-          <input type="text" id="fin-pj" placeholder="Nama Anda" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">PJ</label>
+          <input type="text" id="fin-pj" value="${esc(formData.PJ)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
         </div>
-        <button type="submit" id="btn-simpan-kas" style="width:100%; padding:14px; border-radius:12px; background:var(--success); color:white; font-weight:800; font-size:15px; cursor:pointer;">Simpan Transaksi Kas</button>
+        <div style="display:flex; gap:8px;">
+          ${adminEditId ? `<button type="button" onclick="cancelEdit()" style="flex:1; padding:14px; border-radius:12px; background:var(--glass-border); color:var(--txt-main); font-weight:bold;">Batal</button>` : ''}
+          <button type="submit" id="btn-simpan-kas" style="flex:2; padding:14px; border-radius:12px; background:var(--success); color:white; font-weight:800; font-size:15px; cursor:pointer;">${adminEditId ? 'Simpan Perubahan' : 'Simpan Transaksi'}</button>
+        </div>
       </form>
     `;
 
     $('#form-keuangan').onsubmit = async (e) => {
       e.preventDefault();
-      const btn = $('#btn-simpan-kas');
-      btn.textContent = 'Menyimpan...'; btn.disabled = true;
-
+      const btn = $('#btn-simpan-kas'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
+      const action = adminEditId ? 'edit_keuangan' : 'add_keuangan';
       const payload = {
-        action: 'add_keuangan', pin: 'IPARI2026',
+        action: action, pin: 'IPARI2026', id: adminEditId,
         tanggal: $('#fin-tgl').value, jenis: $('#fin-jenis').value, kategori: $('#fin-kategori').value,
         uraian: $('#fin-uraian').value, jumlah: $('#fin-jumlah').value, pj: $('#fin-pj').value
       };
@@ -880,26 +925,46 @@ function renderAdminForm() {
         const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.ok) {
-          alert('Transaksi Keuangan berhasil dicatat!');
-          $('#form-keuangan').reset();
+          alert(json.message);
+          adminEditId = null;
           fetchData(true); 
+          setTimeout(() => { renderAdminForm(); renderAdminList(); }, 1000);
         } else { alert('Gagal: ' + (json.message || json.error)); }
       } catch (err) { alert('Error: ' + err.message); } 
-      finally { btn.textContent = 'Simpan Transaksi Kas'; btn.disabled = false; }
+      finally { btn.textContent = 'Simpan'; btn.disabled = false; }
     };
   }
+}
+
+function editPengumuman(id) { adminEditId = id; renderAdminForm(); }
+function editKeuangan(id) { adminEditId = id; renderAdminForm(); }
+function cancelEdit() { adminEditId = null; renderAdminForm(); }
+
+async function deletePengumuman(id) {
+  if (!confirm('Yakin ingin menghapus pengumuman ini?')) return;
+  try {
+    const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete_pengumuman', pin: 'IPARI2026', id: id }) });
+    const json = await res.json();
+    if (json.ok) { alert('Berhasil dihapus!'); fetchData(true); setTimeout(renderAdminList, 1000); }
+    else alert('Gagal: ' + json.message);
+  } catch (e) { alert('Error: ' + e.message); }
+}
+
+async function deleteKeuangan(id) {
+  if (!confirm('Yakin ingin menghapus transaksi ini?')) return;
+  try {
+    const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete_keuangan', pin: 'IPARI2026', id: id }) });
+    const json = await res.json();
+    if (json.ok) { alert('Berhasil dihapus!'); fetchData(true); setTimeout(renderAdminList, 1000); }
+    else alert('Gagal: ' + json.message);
+  } catch (e) { alert('Error: ' + e.message); }
 }
 
 /* ==========================================================
    MODAL & KONTEN LAINNYA
    ========================================================== */
-function openModal(html) {
-  $('#modal-content').innerHTML = html;
-  $('#modal-overlay').classList.add('active');
-}
-$('#modal-overlay').onclick = (e) => {
-  if (e.target.id === 'modal-overlay') $('#modal-overlay').classList.remove('active');
-};
+function openModal(html) { $('#modal-content').innerHTML = html; $('#modal-overlay').classList.add('active'); }
+$('#modal-overlay').onclick = (e) => { if (e.target.id === 'modal-overlay') $('#modal-overlay').classList.remove('active'); };
 
 function openKeuangan() {
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
@@ -917,10 +982,8 @@ function openKeuangan() {
     const nominal = Number(rawNominal) || 0;
     const jenisStr = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
     const isMasuk = jenisStr.includes('pemasukan');
-    
     if (isMasuk) runningSaldo += nominal;
     else runningSaldo -= nominal;
-
     const tgl = getKValue(k, ['tanggal']) || '-';
     const ket = getKValue(k, ['uraian', 'keterangan']) || '-';
 
@@ -939,10 +1002,7 @@ function openKeuangan() {
 
   openModal(`
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-      <div>
-        <h2 style="font-size:20px; font-weight:800; margin-bottom:4px;">Buku Kas Keuangan</h2>
-        <p class="text-muted">Detail pemasukan & pengeluaran PD IPARI</p>
-      </div>
+      <div><h2 style="font-size:20px; font-weight:800; margin-bottom:4px;">Buku Kas Keuangan</h2><p class="text-muted">Detail pemasukan & pengeluaran PD IPARI</p></div>
       <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
     </div>
     <div style="overflow-x: auto; max-height: 60vh; border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-top: 16px;">
@@ -968,222 +1028,4 @@ function openMember(id) {
   if (!m) return;
   openModal(`
     <div style="text-align:center; margin-bottom:24px;">
-      ${m.foto ? `<img src="${esc(m.foto)}" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin:0 auto 12px;">` : `<div style="width:80px; height:80px; border-radius:50%; background:var(--primary); color:white; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">${esc((m.nama||'?').substring(0,2).toUpperCase())}</div>`}
-      <h2 style="font-size:20px;">${esc(m.nama)}</h2>
-      <p class="text-muted">${esc(m.pengurusJabatan || m.jabatan || '-')}</p>
-    </div>
-    <div style="display:grid; gap:12px; font-size:14px;">
-      <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--glass-border); padding-bottom:8px;"><span class="text-muted">NIP</span> <span style="font-weight:600;">${esc(m.nip || '-')}</span></div>
-      <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--glass-border); padding-bottom:8px;"><span class="text-muted">Pangkat/Gol</span> <span style="font-weight:600;">${esc(m.pangkat || '-')} (${esc(m.golongan || '-')})</span></div>
-      <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--glass-border); padding-bottom:8px;"><span class="text-muted">Tempat Tugas</span> <span style="font-weight:600;">${esc(m.kua || '-')}</span></div>
-      <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--glass-border); padding-bottom:8px;"><span class="text-muted">Status</span> <span style="font-weight:600;">${esc(m.status || '-')}</span></div>
-    </div>
-    <div style="display:flex; gap:12px; margin-top:24px;">
-      ${m.waLink ? `<a href="${esc(m.waLink)}" target="_blank" style="flex:1; padding:12px; border-radius:12px; background:var(--success); color:white; text-align:center; font-weight:700; text-decoration:none;">WhatsApp</a>` : ''}
-      ${m.telLink ? `<a href="${esc(m.telLink)}" style="flex:1; padding:12px; border-radius:12px; background:var(--glass-border); color:var(--txt-main); text-align:center; font-weight:700; text-decoration:none;">Telepon</a>` : ''}
-    </div>
-  `);
-}
-
-function openKUA(id) {
-  const kua = Array.isArray(S.data.kua) ? S.data.kua : [];
-  const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
-  const k = kua.find(x => x.id === id);
-  if (!k) return;
-  const members = anggota.filter(a => a.kua === k.nama);
-  openModal(`
-    <h2 style="font-size:20px; margin-bottom:4px;">${esc(k.nama)}</h2>
-    <p class="text-muted" style="margin-bottom:16px;">${esc(k.alamat || 'Kabupaten Bangkalan')}</p>
-    <div style="font-weight:700; margin-bottom:12px;">Daftar Penyuluh (${members.length})</div>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      ${members.map(m => `
-        <div class="list-item" style="padding:12px;" onclick="openMember('${esc(m.id)}')">
-          <div class="avatar-lg" style="width:36px; height:36px; font-size:12px;">${esc((m.nama||'?').substring(0,2).toUpperCase())}</div>
-          <div class="item-info">
-            <div class="item-title" style="font-size:14px;">${esc(m.nama)}</div>
-            <div class="item-sub">${esc(m.jabatan || '-')}</div>
-          </div>
-        </div>
-      `).join('') || '<div class="text-muted">Belum ada data penyuluh.</div>'}
-    </div>
-  `);
-}
-
-function viewPengurus() {
-  const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
-  const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
-  let intiHtml = ''; let dewanHtml = ''; let bidangHtml = '';
-  const inti = pengurus.filter(x => x && x.bidang === 'INTI');
-  const dewan = pengurus.filter(x => x && x.bidang === 'DEWAN');
-
-  if (dewan.length > 0) {
-    dewanHtml += `<h2 class="section-title" style="margin-bottom:16px;">Dewan & Pelindung</h2><div class="list-grid" style="margin-bottom:32px;">`;
-    dewan.forEach(x => {
-      const nama = x.nama || 'Belum Ditetapkan';
-      dewanHtml += `<div class="list-item"><div class="avatar-lg" style="background:var(--slate); color:white;">${esc(nama.substring(0,2).toUpperCase())}</div><div class="item-info"><div class="item-title">${esc(nama)}</div><div class="item-sub" style="font-weight:700;">${esc(x.jabatan || '-')}</div></div></div>`;
-    });
-    dewanHtml += `</div>`;
-  }
-  if (inti.length > 0) {
-    intiHtml += `<h2 class="section-title" style="margin-bottom:16px;">Pengurus Inti</h2><div class="list-grid" style="margin-bottom:32px;">`;
-    inti.forEach(x => {
-      const nama = x.nama || '-';
-      intiHtml += `<div class="list-item" onclick="${x.idAnggota ? `openMember('${esc(x.idAnggota)}')` : ''}"><div class="avatar-lg" style="background:var(--primary); color:white;">${esc(nama.substring(0,2).toUpperCase())}</div><div class="item-info"><div class="item-title">${esc(nama)}</div><div class="item-sub" style="color:var(--primary); font-weight:700;">${esc(x.jabatan || '-')}</div></div></div>`;
-    });
-    intiHtml += `</div>`;
-  }
-  bidangHtml += `<h2 class="section-title" style="margin-bottom:16px;">Bidang & Seksi <span style="font-size:12px; font-weight:500; color:var(--txt-muted); margin-left:8px;">(Klik untuk detail)</span></h2><div class="list-grid">`;
-  if (bidang.length > 0) {
-    bidang.forEach(x => {
-      bidangHtml += `<div class="list-item" style="cursor:pointer;" onclick="openBidang('${esc(x.id)}')"><div class="avatar-lg" style="background:var(--purple); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="item-info"><div class="item-title">${esc(x.nama || x.id)}</div><div class="item-sub">${x.jumlah || 0} Anggota</div></div></div>`;
-    });
-  } else {
-    bidangHtml += `<div class="text-muted glass-panel" style="padding:20px; text-align:center;">Data Bidang belum tersedia.</div>`;
-  }
-  bidangHtml += `</div>`;
-
-  $('#app').innerHTML = `<div class="fade-in" style="max-width:900px; margin:0 auto;"><h1 style="margin-bottom:24px;">Struktur Pengurus</h1>${dewanHtml}${intiHtml}${bidangHtml}</div>`;
-}
-
-function openBidang(id) {
-  const bidangData = Array.isArray(S.data.bidang) ? S.data.bidang : [];
-  const pengurusData = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
-  const b = bidangData.find(x => x.id === id);
-  if (!b) return;
-  const members = pengurusData.filter(p => p.bidang === id);
-  openModal(`
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
-      <div><span style="font-size:11px; font-weight:800; background:var(--purple); color:white; padding:4px 8px; border-radius:6px;">${esc(b.id)}</span><h2 style="font-size:20px; margin-top:8px; line-height:1.2;">${esc(b.nama)}</h2></div>
-      <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer; flex-shrink:0;">✕</button>
-    </div>
-    <p class="text-muted" style="margin-bottom:20px; font-size:13px; line-height:1.5;">${esc(b.tupoksi || 'Tugas pokok dan fungsi bidang belum diisi.')}</p>
-    <div style="font-weight:800; font-size:15px; margin-bottom:12px; border-bottom:1px solid var(--glass-border); padding-bottom:8px;">Daftar Anggota (${members.length})</div>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      ${members.map(m => `<div class="list-item" style="padding:12px; ${m.idAnggota ? 'cursor:pointer;' : ''}" onclick="${m.idAnggota ? `openMember('${esc(m.idAnggota)}')` : ''}"><div class="avatar-lg" style="width:36px; height:36px; font-size:12px; background:var(--primary); color:white;">${esc((m.nama || '?').substring(0,2).toUpperCase())}</div><div class="item-info"><div class="item-title" style="font-size:14px;">${esc(m.nama || '-')}</div><div class="item-sub" style="color:var(--primary); font-weight:700;">${esc(m.jabatan || '-')}</div></div></div>`).join('') || '<div class="text-muted" style="text-align:center; padding:20px;">Belum ada data anggota.</div>'}
-    </div>
-  `);
-}
-
-function viewKUA() {
-  const kua = Array.isArray(S.data.kua) ? S.data.kua : [];
-  $('#app').innerHTML = `<div class="fade-in"><h1 style="margin-bottom:24px;">Tempat Tugas</h1><div class="list-grid">${kua.map(x => `<div class="list-item" onclick="openKUA('${esc(x.id)}')"><div class="avatar-lg" style="background:var(--teal); color:white;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div class="item-info"><div class="item-title">${esc(x.nama)}</div><div class="item-sub">${x.jumlah || 0} Penyuluh</div></div></div>`).join('')}</div></div>`;
-}
-
-function viewKegiatan() {
-  const kegiatan = Array.isArray(S.data.kegiatan) ? S.data.kegiatan : [];
-  $('#app').innerHTML = `<div class="fade-in"><h1 style="margin-bottom:24px;">Jadwal Kegiatan</h1><div class="list-grid">${kegiatan.map(x => `<div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;"><div style="display:flex; justify-content:space-between; align-items:start;"><span class="chip-btn" style="background:var(--primary); color:white;">${esc(x.kategori || 'Umum')}</span><span class="text-muted" style="font-weight:700;">${esc(x.status || 'Rencana')}</span></div><div><h3 style="font-size:16px; margin-bottom:4px;">${esc(x.nama)}</h3><div class="text-muted">📅 ${esc(x.tanggal)} ${x.waktu ? `• ${esc(x.waktu)}` : ''}</div><div class="text-muted">📍 ${esc(x.lokasi)}</div></div></div>`).join('')}</div></div>`;
-}
-
-function viewProfil() {
-  const p = S.data.profil || {};
-  const misi = [1,2,3,4,5].map(i=>p['Misi '+i]).filter(Boolean);
-  $('#app').innerHTML = `<div class="fade-in" style="max-width:800px; margin:0 auto;"><h1 style="margin-bottom:24px;">Profil Organisasi</h1><div class="glass-panel" style="padding:32px; margin-bottom:24px; background:linear-gradient(135deg, var(--primary), var(--purple)); color:white;"><div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; opacity:0.8;">Visi</div><p style="font-size:20px; font-weight:700; line-height:1.4;">${esc(p['Visi'] || '-')}</p></div><div class="glass-panel" style="padding:32px; margin-bottom:24px;"><h2 class="section-title" style="margin-bottom:16px;">Misi</h2><ul style="list-style:none; display:flex; flex-direction:column; gap:12px;">${misi.map((m,i)=>`<li style="display:flex; gap:12px; font-size:15px; line-height:1.5;"><span style="width:24px; height:24px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0;">${i+1}</span><span>${esc(m)}</span></li>`).join('')}</ul></div><div class="glass-panel" style="padding:32px;"><h2 class="section-title" style="margin-bottom:16px;">Kontak & Sekretariat</h2><div style="display:grid; gap:16px;"><div><div class="text-muted">Alamat</div><div style="font-weight:600;">${esc(p['Alamat Sekretariat'] || '-')}</div></div><div><div class="text-muted">Email / Telepon</div><div style="font-weight:600;">${esc(p['Email'] || '-')} / ${esc(p['Telepon'] || '-')}</div></div><div><div class="text-muted">Masa Bakti</div><div style="font-weight:600;">${esc(p['Masa Bakti Pengurus'] || '-')}</div></div></div></div></div>`;
-}
-
-function viewUnduhan() {
-  const unduhan = Array.isArray(S.data.unduhan) ? S.data.unduhan : [];
-  $('#app').innerHTML = `<div class="fade-in"><h1 style="margin-bottom:24px;">Pusat Unduhan</h1><div class="list-grid">${unduhan.map(x => `<div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;"><div><span class="text-muted" style="font-weight:700;">${esc(x.kategori)}</span><h3 style="font-size:16px; margin:4px 0 8px 0;">${esc(x.judul)}</h3><p class="text-muted" style="margin-bottom:16px;">${esc(x.deskripsi)}</p></div><div style="display:flex; gap:8px;">${x.siap && x.unduh ? `<a href="${esc(x.unduh)}" target="_blank" class="chip-btn" style="flex:1; text-align:center; background:var(--primary); color:white; text-decoration:none;">Unduh</a>` : `<span class="chip-btn" style="flex:1; text-align:center; opacity:0.5;">Segera</span>`}</div></div>`).join('')}</div></div>`;
-}
-
-function viewSurat() {
-  $('#app').innerHTML = `<div class="fade-in" style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh; text-align:center;"><div style="width:80px; height:80px; border-radius:24px; background:var(--glass-bg); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; margin-bottom:24px;"><svg width="40" height="40" fill="none" stroke="var(--warning)" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h2 style="margin-bottom:12px;">Modul Surat Otomatis</h2><p class="text-muted" style="max-width:400px; margin-bottom:24px;">Layanan sedang dalam tahap pemeliharaan.</p><button class="chip-btn" style="background:var(--primary); color:white; padding:12px 24px;" data-go="beranda">Kembali ke Beranda</button></div>`;
-}
-
-function viewAlQuran() {
-  $('#app').innerHTML = `<div class="fade-in" style="max-width:900px; margin:0 auto;"><div class="quran-header"><div><h1>Al-Qur'an Digital</h1><p class="text-muted">Terjemahan Kemenag & Audio Murottal</p></div><div class="segmented-control" id="q-tabs"><button class="${S.quran.listMode === 'surah' ? 'active' : ''}" data-qtab="surah">Per Surat</button><button class="${S.quran.listMode === 'juz' ? 'active' : ''}" data-qtab="juz">Per Juz</button></div></div><div id="q-content"><div class="skeleton" style="height:60px; margin-bottom:16px;"></div><div class="skeleton" style="height:80px; margin-bottom:12px;"></div><div class="skeleton" style="height:80px;"></div></div></div>`;
-  $$('#q-tabs button').forEach(b => { b.onclick = () => { S.quran.listMode = b.dataset.qtab; $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b)); loadQuranContent(); }; });
-  loadQuranContent();
-}
-
-async function loadQuranContent() {
-  const container = $('#q-content');
-  if (!container) return;
-  container.innerHTML = '<div class="skeleton" style="height:60px; margin-bottom:16px;"></div><div class="skeleton" style="height:80px;"></div>';
-  if (S.quran.listMode === 'juz') {
-    container.innerHTML = `<div class="list-grid">${Array.from({length: 30}, (_, i) => `<div class="list-item" onclick="openJuz(${i+1})"><div class="avatar-lg" style="background:var(--primary); color:white;">${i+1}</div><div class="item-info"><div class="item-title">Juz ${i+1}</div></div></div>`).join('')}</div>`;
-    return;
-  }
-  if (!S.quran.surahList) {
-    try {
-      const res = await fetch('https://equran.id/api/v2/surat');
-      const json = await res.json();
-      if (json.code === 200) { S.quran.surahList = json.data; localStorage.setItem(QURAN_CACHE, JSON.stringify(json.data)); } else throw new Error('API Error');
-    } catch (e) { container.innerHTML = `<div class="glass-panel" style="padding:20px; color:var(--danger);">Gagal memuat daftar surat.</div>`; return; }
-  }
-  container.innerHTML = `<div style="margin-bottom:20px; position:relative;"><input type="search" id="q-search" class="search-bar" placeholder="Cari surat..."><svg style="position:absolute; left:12px; top:14px; color:var(--txt-muted);" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div class="surah-grid" id="surah-grid">${S.quran.surahList.map(s => `<div class="surah-card" onclick="openSurah(${s.nomor})"><div class="surah-num">${s.nomor}</div><div class="item-info"><div class="item-title">${esc(s.namaLatin)}</div><div class="item-sub">${esc(s.arti)} • ${s.jumlahAyat} Ayat</div></div><div class="surah-arab">${esc(s.nama)}</div></div>`).join('')}</div>`;
-  $('#q-search').oninput = (e) => { const q = e.target.value.toLowerCase(); $$('.surah-card').forEach(c => { c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); };
-}
-
-async function openSurah(nomor) {
-  const container = $('#q-content');
-  container.innerHTML = '<div class="skeleton" style="height:400px; border-radius:24px;"></div>';
-  try {
-    const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
-    const json = await res.json();
-    if (json.code === 200) { S.quran.activeSurah = json.data; S.quran.activeJuz = null; renderQuranReader(); }
-  } catch (e) { container.innerHTML = `<div style="color:var(--danger); padding:20px;">Gagal memuat surat.</div>`; }
-}
-
-async function openJuz(nomor) {
-  const container = $('#q-content');
-  container.innerHTML = '<div class="skeleton" style="height:400px; border-radius:24px;"></div>';
-  const start = JUZ_START[nomor-1]; const end = nomor < 30 ? JUZ_START[nomor] : [114, 6];
-  try {
-    let ayahs = [];
-    for (let i = start[0]; i <= end[0]; i++) {
-      if (!S.quran.surahList) await loadQuranContent();
-      const res = await fetch(`https://equran.id/api/v2/surat/${i}`);
-      const json = await res.json();
-      if (json.code === 200) {
-        let s = json.data; let from = (i === start[0]) ? start[1] : 1; let to = (i === end[0]) ? end[1] : s.ayat.length;
-        s.ayat.forEach(a => { if (a.nomorAyat >= from && a.nomorAyat <= to) ayahs.push({ ...a, surahName: s.namaLatin }); });
-      }
-    }
-    S.quran.activeJuz = nomor; S.quran.juzAyahs = ayahs; S.quran.activeSurah = null;
-    renderQuranReader(true);
-  } catch (e) { container.innerHTML = `<div style="color:var(--danger); padding:20px;">Gagal memuat Juz.</div>`; }
-}
-
-function renderQuranReader(isJuz = false) {
-  const q = S.quran;
-  const container = $('#q-content');
-  const data = isJuz ? q.juzAyahs : q.activeSurah.ayat;
-  const title = isJuz ? `Juz ${q.activeJuz}` : q.activeSurah.namaLatin;
-  S.audio.playlist = data.map(a => ({ url: a.audio ? a.audio[q.qari] : null, ayah: a.nomorAyat })).filter(a => a.url);
-
-  container.innerHTML = `<div class="reader-topbar"><button class="icon-btn" onclick="loadQuranContent()" style="background:transparent; flex-shrink:0;"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div style="font-weight:800; font-size:16px; flex-shrink:0;">${esc(title)}</div><div class="reader-actions"><div class="segmented-control" style="padding:2px;"><button class="${q.mode === 'lengkap' ? 'active' : ''}" onclick="setQuranMode('lengkap')">Lengkap</button><button class="${q.mode === 'arab' ? 'active' : ''}" onclick="setQuranMode('arab')">Arab Saja</button></div><select id="qari-select" class="chip-btn" style="outline:none; padding:6px 12px;"><option value="01" ${q.qari==='01'?'selected':''}>Al-Juhany</option><option value="02" ${q.qari==='02'?'selected':''}>Al-Qasim</option><option value="03" ${q.qari==='03'?'selected':''}>As-Sudais</option><option value="04" ${q.qari==='04'?'selected':''}>Al-Dossari</option><option value="05" ${q.qari==='05'?'selected':''}>Misyari Rasyid</option></select></div></div><div class="${q.mode === 'arab' ? 'arab-only-mode' : ''}" id="ayah-container">${data.map((a, index) => `<div class="ayah-block" id="ayah-${a.nomorAyat}"><div class="ayah-text" data-ayah="${a.nomorAyat}" style="font-size:${q.fontSize}px">${esc(a.teksArab)}</div>${q.mode === 'lengkap' ? `<div class="ayah-latin">${esc(a.teksLatin)}</div><div class="ayah-trans">${esc(a.teksIndonesia)}</div><div class="ayah-tools" style="margin-top:16px; display:flex; gap:8px;">${a.audio && a.audio[q.qari] ? `<button class="chip-btn" onclick="playAudio(${index}, '${esc(title)}')" style="padding:6px 12px; font-size:12px;">▶ Putar</button>` : ''}<button class="chip-btn" onclick="copyAyah('${esc(a.teksArab)}', '${esc(a.teksIndonesia)}', '${esc(isJuz ? a.surahName : q.activeSurah.namaLatin)}', ${a.nomorAyat})" style="padding:6px 12px; font-size:12px;">Salin</button></div>` : ''}</div>`).join('')}</div><div style="position:fixed; bottom:100px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:90;"><button class="icon-btn glass" onclick="changeFontSize(2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-weight:bold;">A+</button><button class="icon-btn glass" onclick="changeFontSize(-2)" style="width:44px; height:44px; border-radius:50%; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-weight:bold;">A-</button></div>`;
-  $('#qari-select').onchange = (e) => { q.qari = e.target.value; audioStop(); renderQuranReader(isJuz); };
-}
-
-function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
-function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $$('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
-function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
-
-const audioEl = $('#global-audio');
-const playerUI = $('#audio-player');
-
-function playAudio(index, title) { S.audio.title = title; S.audio.currentIndex = index; playFromIndex(index); }
-function playFromIndex(index) {
-  const track = S.audio.playlist[index];
-  if (!track || !track.url) { toast('Audio tidak tersedia, lanjut...'); return audioNext(); }
-  audioEl.src = track.url;
-  audioEl.play().then(() => { S.audio.isPlaying = true; updatePlayerUI(); playerUI.classList.add('show'); }).catch(e => { toast('Gagal memutar audio.'); S.audio.isPlaying = false; updatePlayerUI(); });
-}
-function audioToggle() { if (!audioEl.src) return; if (S.audio.isPlaying) { audioEl.pause(); } else { audioEl.play(); } S.audio.isPlaying = !S.audio.isPlaying; updatePlayerUI(); }
-function audioNext() { let nextIdx = S.audio.currentIndex + 1; if (nextIdx >= S.audio.playlist.length) { audioStop(); return; } S.audio.currentIndex = nextIdx; playFromIndex(nextIdx); }
-function audioPrev() { let prevIdx = S.audio.currentIndex - 1; if (prevIdx < 0) return; S.audio.currentIndex = prevIdx; playFromIndex(prevIdx); }
-function audioStop() { audioEl.pause(); audioEl.currentTime = 0; audioEl.src = ''; S.audio.isPlaying = false; playerUI.classList.remove('show'); }
-function updatePlayerUI() { const track = S.audio.playlist[S.audio.currentIndex]; if (!track) return; $('#audio-title').textContent = S.audio.title; $('#audio-subtitle').textContent = `Ayat ${track.ayah}`; const playIcon = $('#audio-play-icon'); if (S.audio.isPlaying) { playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; } else { playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; } }
-audioEl.addEventListener('ended', () => { audioNext(); });
-audioEl.addEventListener('error', () => { if (S.audio.isPlaying) { toast('File audio rusak, lanjut...'); audioNext(); } });
-function toast(msg) { const t = document.createElement('div'); t.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.8); color:white; padding:10px 20px; border-radius:20px; font-size:13px; z-index:9999;'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
-
-init();
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').then(r => console.log('SW Registered')).catch(e => console.log('SW Failed')); });
-  }
-</script>
-</body>
-</html>
+      ${m.foto ?
