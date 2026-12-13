@@ -297,7 +297,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
-const CACHE_KEY = 'ipari_data_v8'; // Naikkan versi cache
+const CACHE_KEY = 'ipari_data_v9'; // Naikkan versi cache lagi
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 
@@ -394,6 +394,14 @@ async function fetchData(force = false) {
     try { json = JSON.parse(text); } catch (err) { throw new Error("API GAS tidak mengembalikan JSON."); }
     const fetchedData = json.data || json;
     if (!fetchedData.profil) throw new Error("Format data profil tidak ditemukan.");
+    
+    // Paksa hapus cache jika data pengumuman berubah
+    const oldAnnCount = S.data?.pengumuman?.length || 0;
+    const newAnnCount = fetchedData.pengumuman?.length || 0;
+    if (newAnnCount > oldAnnCount) {
+      localStorage.removeItem('dismissed_ann'); // Tampilkan lagi pop-up jika ada pengumuman baru
+    }
+
     S.data = fetchedData;
     localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
     render();
@@ -449,7 +457,6 @@ function viewBeranda() {
     else if (jenis.includes('pengeluaran')) { saldo -= nominal; keluar += nominal; }
   });
 
-  // Card Pengumuman (Menggunakan ID aman tanpa karakter khusus)
   const latestAnn = pengumuman.length > 0 ? pengumuman[pengumuman.length - 1] : null;
   const annCardHTML = latestAnn ? `
     <div class="bento-card card-yellow span-2" onclick="showAnnouncementById('${esc(latestAnn.ID || latestAnn.Judul)}')">
@@ -573,7 +580,7 @@ function viewBeranda() {
               ${m.foto ? `<img src="${esc(m.foto)}" referrerpolicy="no-referrer">` : `<div style="width:42px; height:42px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">${esc((m.nama||'?').substring(0,2).toUpperCase())}</div>`}
               <div class="info">
                 <h5>${esc(m.nama.split(',')[0])}</h5>
-                <p>${esc(m.pengurusJabatan || m.jabatan || 'Tim IT')}</p>
+                <p>${esc(m.id === 'IPARI-BKL-074' ? 'Ketua Tim IT' : 'Anggota Tim IT')}</p>
               </div>
             </div>
           `).join('')}
@@ -599,7 +606,6 @@ function viewBeranda() {
         ${p['TikTok'] ? `<a href="${esc(p['TikTok'])}" class="social-icon social-tt"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12.5 2H15.5V6.5C16.8 5.8 18.3 5.8 20 6.5V9.5C19 9 17.8 8.8 16.5 9.2V15.5C16.5 19 14 21 10.5 21C7.5 21 5 18.8 5 15.5C5 12 8 10.5 11 11V14C10 13.5 8.5 14 8.5 15.5C8.5 17 9.5 18 11 18C12.5 18 13.5 17 13.5 15.5V2Z"/></svg></a>` : ''}
       </div>
     </div>
-    <!-- TOMBOL ADMIN RAHASIA -->
     <div style="text-align:center; padding: 20px 0 40px 0;">
       <button onclick="promptAdmin()" style="font-size:11px; color:var(--txt-muted); opacity:0.6; text-decoration:underline;">Admin Portal</button>
     </div>
@@ -689,6 +695,11 @@ function promptAdmin() {
   }
 }
 
+/* ==========================================================
+   DASHBOARD ADMIN (TABS: PENGUMUMAN & KEUANGAN)
+   ========================================================== */
+let adminTab = 'pengumuman';
+
 function viewAdmin() {
   $('#app').innerHTML = `
     <div class="fade-in" style="max-width:600px; margin:0 auto; padding-top:20px;">
@@ -696,64 +707,137 @@ function viewAdmin() {
         <h1 style="font-size:24px; color:var(--primary);">Dashboard Admin</h1>
         <button class="chip-btn" style="background:var(--danger); color:white;" data-go="beranda">Keluar</button>
       </div>
-      <div class="glass-panel" style="padding:24px;">
-        <h2 style="font-size:18px; margin-bottom:16px;">Tambah Pengumuman Baru</h2>
-        <form id="form-pengumuman">
-          <div style="margin-bottom:12px;">
-            <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
-            <input type="date" id="adm-tgl" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-          </div>
-          <div style="margin-bottom:12px;">
-            <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Judul Pengumuman</label>
-            <input type="text" id="adm-judul" required placeholder="Contoh: Rapat Koordinasi" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-          </div>
-          <div style="margin-bottom:12px;">
-            <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Isi Pengumuman</label>
-            <textarea id="adm-isi" required rows="4" placeholder="Tulis detail di sini..." style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main); font-family:inherit;"></textarea>
-          </div>
-          <div style="margin-bottom:20px;">
-            <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Status</label>
-            <select id="adm-status" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-              <option value="Aktif">Aktif (Muncul di Web)</option>
-              <option value="Tidak">Tidak Aktif (Draft)</option>
-            </select>
-          </div>
-          <button type="submit" id="btn-simpan" style="width:100%; padding:14px; border-radius:12px; background:var(--primary); color:white; font-weight:800; font-size:15px; cursor:pointer;">Simpan Pengumuman</button>
-        </form>
+
+      <div class="segmented-control" style="margin-bottom: 24px; width: 100%;">
+        <button class="${adminTab === 'pengumuman' ? 'active' : ''}" onclick="switchAdminTab('pengumuman')" style="flex:1; padding:12px;">Pengumuman</button>
+        <button class="${adminTab === 'keuangan' ? 'active' : ''}" onclick="switchAdminTab('keuangan')" style="flex:1; padding:12px;">Kas Keuangan</button>
       </div>
+      
+      <div class="glass-panel" style="padding:24px;" id="admin-form-container"></div>
     </div>
   `;
+  renderAdminForm();
+}
 
-  $('#form-pengumuman').onsubmit = async (e) => {
-    e.preventDefault();
-    const btn = $('#btn-simpan');
-    btn.textContent = 'Menyimpan...'; btn.disabled = true;
+function switchAdminTab(tab) {
+  adminTab = tab;
+  $$('.segmented-control button').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  renderAdminForm();
+}
 
-    const payload = {
-      action: 'add_pengumuman',
-      pin: 'IPARI2026',
-      tanggal: $('#adm-tgl').value,
-      judul: $('#adm-judul').value,
-      isi: $('#adm-isi').value,
-      status: $('#adm-status').value
+function renderAdminForm() {
+  const container = $('#admin-form-container');
+  
+  if (adminTab === 'pengumuman') {
+    container.innerHTML = `
+      <h2 style="font-size:18px; margin-bottom:16px;">Tambah Pengumuman Baru</h2>
+      <form id="form-pengumuman">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
+          <input type="date" id="adm-tgl" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Judul Pengumuman</label>
+          <input type="text" id="adm-judul" required placeholder="Contoh: Rapat Koordinasi" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Isi Pengumuman</label>
+          <textarea id="adm-isi" required rows="4" placeholder="Tulis detail di sini..." style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main); font-family:inherit;"></textarea>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Status</label>
+          <select id="adm-status" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+            <option value="Aktif">Aktif (Muncul di Web)</option>
+            <option value="Tidak">Tidak Aktif (Draft)</option>
+          </select>
+        </div>
+        <button type="submit" id="btn-simpan" style="width:100%; padding:14px; border-radius:12px; background:var(--primary); color:white; font-weight:800; font-size:15px; cursor:pointer;">Simpan Pengumuman</button>
+      </form>
+    `;
+
+    $('#form-pengumuman').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = $('#btn-simpan');
+      btn.textContent = 'Menyimpan...'; btn.disabled = true;
+
+      const payload = {
+        action: 'add_pengumuman', pin: 'IPARI2026',
+        tanggal: $('#adm-tgl').value, judul: $('#adm-judul').value, isi: $('#adm-isi').value, status: $('#adm-status').value
+      };
+
+      try {
+        const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json.ok) {
+          alert('Pengumuman berhasil disimpan!');
+          $('#form-pengumuman').reset();
+          fetchData(true); 
+        } else { alert('Gagal: ' + (json.message || json.error)); }
+      } catch (err) { alert('Error: ' + err.message); } 
+      finally { btn.textContent = 'Simpan Pengumuman'; btn.disabled = false; }
     };
+  } 
+  
+  else if (adminTab === 'keuangan') {
+    container.innerHTML = `
+      <h2 style="font-size:18px; margin-bottom:16px;">Catat Transaksi Kas</h2>
+      <form id="form-keuangan">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
+          <input type="date" id="fin-tgl" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jenis Transaksi</label>
+          <select id="fin-jenis" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+            <option value="Pemasukan Iuran">Pemasukan Iuran</option>
+            <option value="Pemasukan Lain">Pemasukan Lain</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Kategori (Opsional)</label>
+          <input type="text" id="fin-kategori" placeholder="Misal: Konsumsi / ATK / Iuran Bulanan" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Uraian / Keterangan</label>
+          <input type="text" id="fin-uraian" required placeholder="Contoh: Beli kertas HVS 5 rim" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jumlah (Rp)</label>
+          <input type="number" id="fin-jumlah" required placeholder="Contoh: 150000" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">PJ / Admin</label>
+          <input type="text" id="fin-pj" placeholder="Nama Anda" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
+        </div>
+        <button type="submit" id="btn-simpan-kas" style="width:100%; padding:14px; border-radius:12px; background:var(--success); color:white; font-weight:800; font-size:15px; cursor:pointer;">Simpan Transaksi Kas</button>
+      </form>
+    `;
 
-    try {
-      const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
-      const json = await res.json();
-      if (json.ok) {
-        alert('Pengumuman berhasil disimpan!');
-        $('#form-pengumuman').reset();
-        fetchData(true); 
-      } else {
-        alert('Gagal menyimpan: ' + (json.message || json.error));
-      }
-    } catch (err) {
-      alert('Error jaringan: ' + err.message);
-    } finally {
-      btn.textContent = 'Simpan Pengumuman'; btn.disabled = false;
-    }
-  };
+    $('#form-keuangan').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = $('#btn-simpan-kas');
+      btn.textContent = 'Menyimpan...'; btn.disabled = true;
+
+      const payload = {
+        action: 'add_keuangan', pin: 'IPARI2026',
+        tanggal: $('#fin-tgl').value, jenis: $('#fin-jenis').value, kategori: $('#fin-kategori').value,
+        uraian: $('#fin-uraian').value, jumlah: $('#fin-jumlah').value, pj: $('#fin-pj').value
+      };
+
+      try {
+        const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json.ok) {
+          alert('Transaksi Keuangan berhasil dicatat!');
+          $('#form-keuangan').reset();
+          fetchData(true); 
+        } else { alert('Gagal: ' + (json.message || json.error)); }
+      } catch (err) { alert('Error: ' + err.message); } 
+      finally { btn.textContent = 'Simpan Transaksi Kas'; btn.disabled = false; }
+    };
+  }
 }
 
 /* ==========================================================
