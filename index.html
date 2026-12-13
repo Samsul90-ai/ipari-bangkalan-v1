@@ -325,7 +325,7 @@ const S = {
 };
 
 const $ = s => document.querySelector(s);
-const $ = s => [...document.querySelectorAll(s)];
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const formatRp = num => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
 
@@ -408,7 +408,7 @@ async function fetchData(force = false) {
 
 function render() {
   try {
-    $('.nav-item, .nav-link').forEach(el => {
+    $$('.nav-item, .nav-link').forEach(el => {
       el.classList.toggle('active', el.dataset.go === S.route);
     });
     if (S.route === 'alquran') { viewAlQuran(); return; }
@@ -615,7 +615,7 @@ function viewBeranda() {
 
   $('#sidebar-search').oninput = (e) => {
     const q = e.target.value.toLowerCase();
-    $('#sidebar-members .sidebar-member').forEach(el => {
+    $$('#sidebar-members .sidebar-member').forEach(el => {
       el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   };
@@ -957,7 +957,7 @@ function viewSurat() {
 
 function viewAlQuran() {
   $('#app').innerHTML = `<div class="fade-in" style="max-width:900px; margin:0 auto;"><div class="quran-header"><div><h1>Al-Qur'an Digital</h1><p class="text-muted">Terjemahan Kemenag & Audio Murottal</p></div><div class="segmented-control" id="q-tabs"><button class="${S.quran.listMode === 'surah' ? 'active' : ''}" data-qtab="surah">Per Surat</button><button class="${S.quran.listMode === 'juz' ? 'active' : ''}" data-qtab="juz">Per Juz</button></div></div><div id="q-content"><div class="skeleton" style="height:60px; margin-bottom:16px;"></div><div class="skeleton" style="height:80px; margin-bottom:12px;"></div><div class="skeleton" style="height:80px;"></div></div></div>`;
-  $('#q-tabs button').forEach(b => { b.onclick = () => { S.quran.listMode = b.dataset.qtab; $('#q-tabs button').forEach(x => x.classList.toggle('active', x === b)); loadQuranContent(); }; });
+  $$('#q-tabs button').forEach(b => { b.onclick = () => { S.quran.listMode = b.dataset.qtab; $$('#q-tabs button').forEach(x => x.classList.toggle('active', x === b)); loadQuranContent(); }; });
   loadQuranContent();
 }
 
@@ -977,7 +977,7 @@ async function loadQuranContent() {
     } catch (e) { container.innerHTML = `<div class="glass-panel" style="padding:20px; color:var(--danger);">Gagal memuat daftar surat.</div>`; return; }
   }
   container.innerHTML = `<div style="margin-bottom:20px; position:relative;"><input type="search" id="q-search" class="search-bar" placeholder="Cari surat..."><svg style="position:absolute; left:12px; top:14px; color:var(--txt-muted);" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div class="surah-grid" id="surah-grid">${S.quran.surahList.map(s => `<div class="surah-card" onclick="openSurah(${s.nomor})"><div class="surah-num">${s.nomor}</div><div class="item-info"><div class="item-title">${esc(s.namaLatin)}</div><div class="item-sub">${esc(s.arti)} • ${s.jumlahAyat} Ayat</div></div><div class="surah-arab">${esc(s.nama)}</div></div>`).join('')}</div>`;
-  $('#q-search').oninput = (e) => { const q = e.target.value.toLowerCase(); $('.surah-card').forEach(c => { c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); };
+  $('#q-search').oninput = (e) => { const q = e.target.value.toLowerCase(); $$('.surah-card').forEach(c => { c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); };
 }
 
 async function openSurah(nomor) {
@@ -1022,7 +1022,7 @@ function renderQuranReader(isJuz = false) {
 }
 
 function setQuranMode(mode) { S.quran.mode = mode; renderQuranReader(S.quran.activeJuz !== null); }
-function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
+function changeFontSize(delta) { S.quran.fontSize = Math.max(20, Math.min(48, S.quran.fontSize + delta)); $$('.ayah-text').forEach(el => el.style.fontSize = S.quran.fontSize + 'px'); }
 function copyAyah(arab, trans, surah, ayah) { navigator.clipboard.writeText(`${arab}\n\n"${trans}"\n(QS. ${surah}: ${ayah})`).then(() => alert('Ayat berhasil disalin!')); }
 
 const audioEl = $('#global-audio');
