@@ -8,8 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- PWA CONFIG -->
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MyIPARI">
 <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
 <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192">
 
@@ -34,13 +38,24 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
-body { font-family: var(--font-ui); background-color: var(--bg-app); color: var(--txt-main); line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color 0.4s var(--ease), color 0.4s var(--ease); }
+body {
+  font-family: var(--font-ui); background-color: var(--bg-app); color: var(--txt-main);
+  line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+}
 img { max-width: 100%; display: block; }
 a { text-decoration: none; color: var(--primary); }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, select { font-family: inherit; font-size: 16px; outline: none; }
-.bg-mesh { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 15% 10%, var(--bg-mesh-1) 0%, transparent 40%), radial-gradient(circle at 85% 20%, var(--bg-mesh-2) 0%, transparent 40%), radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 50%); opacity: 0.8; transition: background 0.6s var(--ease); }
-.glass-panel { background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+.bg-mesh {
+  position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(circle at 15% 10%, var(--bg-mesh-1) 0%, transparent 40%), radial-gradient(circle at 85% 20%, var(--bg-mesh-2) 0%, transparent 40%), radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 50%);
+  opacity: 0.8; transition: background 0.6s var(--ease);
+}
+.glass-panel {
+  background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+}
 h1 { font-size: clamp(24px, 5vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
 h2 { font-size: clamp(20px, 4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01em; }
@@ -49,7 +64,10 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 1024px) { .desktop-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; } }
-.top-header { position: sticky; top: 0; z-index: 50; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
+.top-header {
+  position: sticky; top: 0; z-index: 50; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border);
+}
 .brand-wrap { display: flex; align-items: center; gap: 12px; }
 .brand-logo { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; background: white; padding: 4px; }
 .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
@@ -58,13 +76,21 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s var(--spring); }
 .icon-btn:active { transform: scale(0.9); }
 .desktop-nav { display: none; gap: 4px; }
-@media (min-width: 1024px) { .desktop-nav { display: flex; } .nav-link { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--txt-muted); transition: all 0.2s; } .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); } }
+@media (min-width: 1024px) {
+  .desktop-nav { display: flex; }
+  .nav-link { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--txt-muted); transition: all 0.2s; }
+  .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); }
+}
 .hero { padding: clamp(24px, 5vw, 48px); border-radius: var(--radius-lg); background: linear-gradient(135deg, #4f6bed, #8b5cf6); color: white; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; min-height: 250px; }
 .hero::after { content: ''; position: absolute; right: -10%; top: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); border-radius: 50%; }
 .hero h1 { position: relative; z-index: 2; max-width: 60%; }
 .hero p { position: relative; z-index: 2; color: rgba(255,255,255,0.9); font-size: 15px; max-width: 50%; margin-bottom: 12px; }
 .hero-mascot { position: absolute; right: 20px; bottom: 0; height: 85%; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); object-fit: contain; pointer-events: none; }
-@media (max-width: 768px) { .hero h1 { max-width: 100%; font-size: 26px; } .hero p { max-width: 70%; font-size: 13px; } .hero-mascot { top: auto; bottom: 0; height: 110px; right: 10px; opacity: 0.9; } }
+@media (max-width: 768px) {
+  .hero h1 { max-width: 100%; font-size: 26px; }
+  .hero p { max-width: 70%; font-size: 13px; }
+  .hero-mascot { top: auto; bottom: 0; height: 110px; right: 10px; opacity: 0.9; }
+}
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; margin-top: 32px; }
 .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
@@ -107,6 +133,8 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .sidebar-member .role { font-size: 11px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-icon-sm { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(52, 199, 89, 0.15); color: var(--success); transition: all 0.2s; }
 .btn-icon-sm:hover { background: var(--success); color: white; }
+
+/* FOOTER & TIM */
 .bottom-footer { background: #0f172a; color: #e2e8f0; border-radius: var(--radius-lg); padding: 32px; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
 .footer-left { display: flex; align-items: center; gap: 16px; }
 .footer-logo { width: 60px; height: 60px; background: white; border-radius: 50%; padding: 8px; object-fit: contain; }
@@ -122,11 +150,8 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .social-tw { background: #000000; border: 1px solid #333; }
 .social-wa { background: #25D366; }
 .social-web { background: #64748b; }
+
 @media (max-width: 768px) { .bottom-footer { flex-direction: column; text-align: center; padding: 24px; } .footer-left { flex-direction: column; } .footer-social { justify-content: center; } }
-.admin-orb-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-pill); background: radial-gradient(circle at 30% 30%, #a78bfa, #7c3aed, #4c1d95); box-shadow: 0 0 15px rgba(124, 58, 237, 0.5); color: white; font-weight: 800; font-size: 13px; cursor: pointer; transition: all 0.3s ease; animation: pulseOrb 2s infinite alternate; border: 1px solid rgba(255,255,255,0.3); }
-.admin-orb-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(124, 58, 237, 0.8); }
-.admin-orb-btn svg { width: 16px; height: 16px; }
-@keyframes pulseOrb { 0% { transform: scale(0.98); box-shadow: 0 0 10px rgba(124, 58, 237, 0.4); } 100% { transform: scale(1.02); box-shadow: 0 0 20px rgba(124, 58, 237, 0.8); } }
 .marquee-wrapper { overflow: hidden; width: 100%; padding: 16px 0; position: relative; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: scrollLeft 35s linear infinite; gap: 16px; }
 .marquee-track:hover { animation-play-state: paused; }
@@ -198,10 +223,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .audio-controls .btn-play { width: 44px; height: 44px; background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(0,122,255,0.3); }
 .audio-controls .btn-close { background: rgba(255, 59, 48, 0.1); color: var(--danger); }
 .audio-controls .btn-close:hover { background: var(--danger); color: white; }
-/* Tabel Admin */
-.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
-.admin-table th, .admin-table td { padding: 12px 8px; border-bottom: 1px solid var(--glass-border); text-align: left; }
-.admin-table th { background: var(--glass-border); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -283,7 +304,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
-const CACHE_KEY = 'ipari_data_v12'; // Naikkan versi cache
+const CACHE_KEY = 'ipari_data_v13'; // Naikkan versi cache
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 
@@ -406,7 +427,6 @@ function render() {
     });
     if (S.route === 'alquran') { viewAlQuran(); return; }
     if (S.route === 'surat') { viewSurat(); return; }
-    if (S.route === 'admin') { viewAdmin(); return; }
     if (!S.data) return; 
     window.scrollTo(0, 0);
     switch (S.route) {
@@ -424,6 +444,7 @@ function render() {
   }
 }
 
+// MEDSOS DINAMIS
 function renderSocials(p) {
   const socials = {
     'Facebook': { icon: '<path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>', color: 'social-fb', name: 'Facebook' },
@@ -611,10 +632,6 @@ function viewBeranda() {
       </div>
       <div class="footer-social">
         ${renderSocials(p)}
-        <button class="admin-orb-btn" onclick="promptAdmin()" title="Login Admin">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          Admin
-        </button>
       </div>
     </div>
   `;
@@ -692,277 +709,6 @@ function closeAnnouncement(id) {
   }
 }
 
-function promptAdmin() {
-  const pin = prompt("Masukkan PIN Admin MyIPARI:");
-  if (pin === 'IPARI2026') {
-    navigate('admin');
-  } else if (pin !== null) {
-    alert("PIN Salah! Akses Ditolak.");
-  }
-}
-
-/* ==========================================================
-   DASHBOARD ADMIN (CRUD LENGKAP)
-   ========================================================== */
-let adminTab = 'pengumuman';
-let adminEditId = null; // Jika null, form kosong (Tambah). Jika ada isinya, form Edit.
-
-function viewAdmin() {
-  $('#app').innerHTML = `
-    <div class="fade-in" style="max-width:900px; margin:0 auto; padding-top:20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-        <h1 style="font-size:24px; color:var(--primary);">Dashboard Admin</h1>
-        <button class="chip-btn" style="background:var(--danger); color:white;" data-go="beranda">Keluar</button>
-      </div>
-
-      <div class="segmented-control" style="margin-bottom: 24px; width: 100%;">
-        <button class="${adminTab === 'pengumuman' ? 'active' : ''}" onclick="switchAdminTab('pengumuman')" style="flex:1; padding:12px;">Pengumuman</button>
-        <button class="${adminTab === 'keuangan' ? 'active' : ''}" onclick="switchAdminTab('keuangan')" style="flex:1; padding:12px;">Kas Keuangan</button>
-      </div>
-      
-      <div class="glass-panel" style="padding:24px;" id="admin-form-container"></div>
-      <div class="glass-panel" style="padding:24px; margin-top:24px; overflow-x:auto;" id="admin-list-container"></div>
-    </div>
-  `;
-  renderAdminForm();
-  renderAdminList();
-}
-
-function switchAdminTab(tab) {
-  adminTab = tab;
-  adminEditId = null; // Reset form
-  $$('.segmented-control button').forEach(b => b.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-  renderAdminForm();
-  renderAdminList();
-}
-
-function renderAdminList() {
-  const listContainer = $('#admin-list-container');
-  
-  if (adminTab === 'pengumuman') {
-    const data = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
-    listContainer.innerHTML = `
-      <h2 style="font-size:16px; margin-bottom:12px;">Daftar Pengumuman (${data.length})</h2>
-      <table class="admin-table">
-        <thead><tr><th>ID</th><th>Tanggal</th><th>Judul</th><th>Status</th><th>Aksi</th></tr></thead>
-        <tbody>
-          ${data.map(x => `
-            <tr>
-              <td>${esc(x.ID || '-')}</td>
-              <td>${esc(x.Tanggal || '-')}</td>
-              <td><b>${esc(x.Judul || '-')}</b></td>
-              <td><span class="chip-btn" style="padding:2px 8px; font-size:10px; ${x.Status==='Aktif'?'background:var(--success);color:white;':''}">${esc(x.Status)}</span></td>
-              <td>
-                <button onclick="editPengumuman('${esc(x.ID)}')" style="color:var(--primary); font-weight:bold; margin-right:8px;">Edit</button>
-                <button onclick="deletePengumuman('${esc(x.ID)}')" style="color:var(--danger); font-weight:bold;">Hapus</button>
-              </td>
-            </tr>
-          `).join('') || '<tr><td colspan="5" style="text-align:center;">Belum ada data.</td></tr>'}
-        </tbody>
-      </table>
-    `;
-  } else {
-    const data = Array.isArray(S.data?.keuangan) ? S.data.keuangan : [];
-    listContainer.innerHTML = `
-      <h2 style="font-size:16px; margin-bottom:12px;">Daftar Transaksi (${data.length})</h2>
-      <table class="admin-table">
-        <thead><tr><th>ID</th><th>Tanggal</th><th>Uraian</th><th>Jenis</th><th>Jumlah</th><th>Aksi</th></tr></thead>
-        <tbody>
-          ${data.map(x => {
-            const id = getKValue(x, ['id transaksi', 'id']);
-            const tgl = getKValue(x, ['tanggal']);
-            const ket = getKValue(x, ['uraian', 'keterangan']);
-            const jenis = getKValue(x, ['jenis']);
-            const jml = getKValue(x, ['jumlah', 'nominal']);
-            return `
-              <tr>
-                <td>${esc(id || '-')}</td>
-                <td>${esc(tgl || '-')}</td>
-                <td><b>${esc(ket || '-')}</b></td>
-                <td>${esc(jenis || '-')}</td>
-                <td style="font-weight:bold;">${formatRp(Number(jml))}</td>
-                <td>
-                  <button onclick="editKeuangan('${esc(id)}')" style="color:var(--primary); font-weight:bold; margin-right:8px;">Edit</button>
-                  <button onclick="deleteKeuangan('${esc(id)}')" style="color:var(--danger); font-weight:bold;">Hapus</button>
-                </td>
-              </tr>
-            `;
-          }).join('') || '<tr><td colspan="6" style="text-align:center;">Belum ada data.</td></tr>'}
-        </tbody>
-      </table>
-    `;
-  }
-}
-
-function renderAdminForm() {
-  const container = $('#admin-form-container');
-  
-  if (adminTab === 'pengumuman') {
-    let formData = { Tanggal: '', Judul: '', Isi: '', Status: 'Aktif' };
-    if (adminEditId) {
-      const all = S.data.pengumuman || [];
-      const found = all.find(x => String(x.ID) === String(adminEditId));
-      if (found) formData = found;
-    }
-
-    container.innerHTML = `
-      <h2 style="font-size:18px; margin-bottom:16px;">${adminEditId ? 'Edit Pengumuman' : 'Tambah Pengumuman Baru'}</h2>
-      <form id="form-pengumuman">
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
-          <input type="date" id="adm-tgl" required value="${esc(formData.Tanggal)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Judul</label>
-          <input type="text" id="adm-judul" required value="${esc(formData.Judul)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Isi</label>
-          <textarea id="adm-isi" required rows="3" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main); font-family:inherit;">${esc(formData.Isi)}</textarea>
-        </div>
-        <div style="margin-bottom:20px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Status</label>
-          <select id="adm-status" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-            <option value="Aktif" ${formData.Status === 'Aktif' ? 'selected' : ''}>Aktif</option>
-            <option value="Tidak" ${formData.Status === 'Tidak' ? 'selected' : ''}>Tidak Aktif</option>
-          </select>
-        </div>
-        <div style="display:flex; gap:8px;">
-          ${adminEditId ? `<button type="button" onclick="cancelEdit()" style="flex:1; padding:14px; border-radius:12px; background:var(--glass-border); color:var(--txt-main); font-weight:bold;">Batal</button>` : ''}
-          <button type="submit" id="btn-simpan" style="flex:2; padding:14px; border-radius:12px; background:var(--primary); color:white; font-weight:800; font-size:15px; cursor:pointer;">${adminEditId ? 'Simpan Perubahan' : 'Simpan Pengumuman'}</button>
-        </div>
-      </form>
-    `;
-
-    $('#form-pengumuman').onsubmit = async (e) => {
-      e.preventDefault();
-      const btn = $('#btn-simpan'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
-      const action = adminEditId ? 'edit_pengumuman' : 'add_pengumuman';
-      const payload = {
-        action: action, pin: 'IPARI2026', id: adminEditId,
-        tanggal: $('#adm-tgl').value, judul: $('#adm-judul').value, isi: $('#adm-isi').value, status: $('#adm-status').value
-      };
-
-      try {
-        const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.ok) {
-          alert(json.message);
-          adminEditId = null;
-          fetchData(true); 
-          setTimeout(() => { renderAdminForm(); renderAdminList(); }, 1000);
-        } else { alert('Gagal: ' + (json.message || json.error)); }
-      } catch (err) { alert('Error: ' + err.message); } 
-      finally { btn.textContent = 'Simpan'; btn.disabled = false; }
-    };
-  } 
-  
-  else if (adminTab === 'keuangan') {
-    let formData = { Tanggal: '', Jenis: 'Pengeluaran', Kategori: '', Uraian: '', Jumlah: '', PJ: '' };
-    if (adminEditId) {
-      const all = S.data.keuangan || [];
-      const found = all.find(x => String(getKValue(x, ['id transaksi', 'id'])) === String(adminEditId));
-      if (found) {
-        formData.Tanggal = getKValue(found, ['tanggal']);
-        formData.Jenis = getKValue(found, ['jenis']);
-        formData.Kategori = getKValue(found, ['kategori']);
-        formData.Uraian = getKValue(found, ['uraian', 'keterangan']);
-        formData.Jumlah = getKValue(found, ['jumlah', 'nominal']);
-        formData.PJ = getKValue(found, ['pj', 'admin']);
-      }
-    }
-
-    container.innerHTML = `
-      <h2 style="font-size:18px; margin-bottom:16px;">${adminEditId ? 'Edit Transaksi Kas' : 'Catat Transaksi Kas'}</h2>
-      <form id="form-keuangan">
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Tanggal</label>
-          <input type="date" id="fin-tgl" required value="${esc(formData.Tanggal)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jenis</label>
-          <select id="fin-jenis" required style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-            <option value="Pemasukan Iuran" ${formData.Jenis === 'Pemasukan Iuran' ? 'selected' : ''}>Pemasukan Iuran</option>
-            <option value="Pemasukan Lain" ${formData.Jenis === 'Pemasukan Lain' ? 'selected' : ''}>Pemasukan Lain</option>
-            <option value="Pengeluaran" ${formData.Jenis === 'Pengeluaran' ? 'selected' : ''}>Pengeluaran</option>
-          </select>
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Kategori</label>
-          <input type="text" id="fin-kategori" value="${esc(formData.Kategori)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Uraian</label>
-          <input type="text" id="fin-uraian" required value="${esc(formData.Uraian)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="margin-bottom:12px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">Jumlah (Rp)</label>
-          <input type="number" id="fin-jumlah" required value="${esc(formData.Jumlah)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="margin-bottom:20px;">
-          <label style="font-size:12px; font-weight:700; color:var(--txt-muted); display:block; margin-bottom:4px;">PJ</label>
-          <input type="text" id="fin-pj" value="${esc(formData.PJ)}" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--txt-main);">
-        </div>
-        <div style="display:flex; gap:8px;">
-          ${adminEditId ? `<button type="button" onclick="cancelEdit()" style="flex:1; padding:14px; border-radius:12px; background:var(--glass-border); color:var(--txt-main); font-weight:bold;">Batal</button>` : ''}
-          <button type="submit" id="btn-simpan-kas" style="flex:2; padding:14px; border-radius:12px; background:var(--success); color:white; font-weight:800; font-size:15px; cursor:pointer;">${adminEditId ? 'Simpan Perubahan' : 'Simpan Transaksi'}</button>
-        </div>
-      </form>
-    `;
-
-    $('#form-keuangan').onsubmit = async (e) => {
-      e.preventDefault();
-      const btn = $('#btn-simpan-kas'); btn.textContent = 'Menyimpan...'; btn.disabled = true;
-      const action = adminEditId ? 'edit_keuangan' : 'add_keuangan';
-      const payload = {
-        action: action, pin: 'IPARI2026', id: adminEditId,
-        tanggal: $('#fin-tgl').value, jenis: $('#fin-jenis').value, kategori: $('#fin-kategori').value,
-        uraian: $('#fin-uraian').value, jumlah: $('#fin-jumlah').value, pj: $('#fin-pj').value
-      };
-
-      try {
-        const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.ok) {
-          alert(json.message);
-          adminEditId = null;
-          fetchData(true); 
-          setTimeout(() => { renderAdminForm(); renderAdminList(); }, 1000);
-        } else { alert('Gagal: ' + (json.message || json.error)); }
-      } catch (err) { alert('Error: ' + err.message); } 
-      finally { btn.textContent = 'Simpan'; btn.disabled = false; }
-    };
-  }
-}
-
-function editPengumuman(id) { adminEditId = id; renderAdminForm(); }
-function editKeuangan(id) { adminEditId = id; renderAdminForm(); }
-function cancelEdit() { adminEditId = null; renderAdminForm(); }
-
-async function deletePengumuman(id) {
-  if (!confirm('Yakin ingin menghapus pengumuman ini?')) return;
-  try {
-    const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete_pengumuman', pin: 'IPARI2026', id: id }) });
-    const json = await res.json();
-    if (json.ok) { alert('Berhasil dihapus!'); fetchData(true); setTimeout(renderAdminList, 1000); }
-    else alert('Gagal: ' + json.message);
-  } catch (e) { alert('Error: ' + e.message); }
-}
-
-async function deleteKeuangan(id) {
-  if (!confirm('Yakin ingin menghapus transaksi ini?')) return;
-  try {
-    const res = await fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete_keuangan', pin: 'IPARI2026', id: id }) });
-    const json = await res.json();
-    if (json.ok) { alert('Berhasil dihapus!'); fetchData(true); setTimeout(renderAdminList, 1000); }
-    else alert('Gagal: ' + json.message);
-  } catch (e) { alert('Error: ' + e.message); }
-}
-
-/* ==========================================================
-   MODAL & KONTEN LAINNYA
-   ========================================================== */
 function openModal(html) { $('#modal-content').innerHTML = html; $('#modal-overlay').classList.add('active'); }
 $('#modal-overlay').onclick = (e) => { if (e.target.id === 'modal-overlay') $('#modal-overlay').classList.remove('active'); };
 
