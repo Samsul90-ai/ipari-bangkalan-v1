@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#ffffff" />
-<title>MyIPARI — Social Portal (PD IPARI Kab. Bangkalan)</title>
+<title>MyIPARI — @iparibangkalan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,10 +19,10 @@
 
 <style>
 :root{
-  --bg-app: #f7f8fb;
+  --bg-app: #f6f7fb;
   --surface: #ffffff;
-  --surface-soft: #f1f3f8;
-  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-soft: #f1f4f9;
+  --surface-glass: rgba(255, 255, 255, 0.84);
   --border-hair: rgba(15, 23, 42, 0.08);
   --txt-main: #0f172a;
   --txt-muted: #64748b;
@@ -34,8 +34,8 @@
   --purple: #7c3aed;
   --teal: #0d9488;
   --slate: #475569;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
-  --shadow-float: 0 12px 32px rgba(37, 99, 235, 0.28);
+  --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 12px 32px rgba(37, 99, 235, 0.30);
   --radius-xl: 24px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -46,16 +46,16 @@
   --ios-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 [data-theme="dark"] {
-  --bg-app: #090b10;
-  --surface: #12151e;
-  --surface-soft: #1a1e2a;
-  --surface-glass: rgba(18, 21, 30, 0.84);
+  --bg-app: #080a0f;
+  --surface: #121620;
+  --surface-soft: #1a1f2d;
+  --surface-glass: rgba(18, 22, 32, 0.86);
   --border-hair: rgba(255, 255, 255, 0.09);
   --txt-main: #f8fafc;
   --txt-muted: #94a3b8;
   --accent: #3b82f6;
   --accent-soft: rgba(59, 130, 246, 0.16);
-  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.36);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.38);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -78,19 +78,17 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 @keyframes iosFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 1024px) {
   .container { padding: 0 24px; }
-  .social-desktop-grid { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 24px; align-items: start; }
+  .social-desktop-grid { display: grid; grid-template-columns: minmax(0, 1fr) 355px; gap: 24px; align-items: start; }
 }
 
-/* TOP HEADER (Ala Loop / iOS) */
+/* HEADER */
 .top-header {
-  position: sticky; top: 0; z-index: 50;
-  padding: 10px 16px;
+  position: sticky; top: 0; z-index: 50; padding: 10px 16px;
   display: flex; align-items: center; justify-content: space-between;
-  background: var(--surface-glass);
-  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: var(--surface-glass); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--border-hair);
 }
 .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -116,12 +114,8 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 }
 .icon-btn:active { transform: scale(0.9); }
 .icon-btn.bgm-on { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32); }
-.badge-dot {
-  position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); border: 2px solid var(--surface);
-}
 
-/* COMMENT BUBBLE LAGU LATAR */
+/* COMMENT BUBBLE LAGU */
 .bgm-bubble {
   position: fixed; z-index: 70;
   display: inline-flex; align-items: center; gap: 8px;
@@ -147,24 +141,14 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
   background: var(--accent-soft); color: var(--accent); font-size: 12px;
 }
 
-/* STORIES STRIP PENYULUH (Tepat di bawah header profil IPARI) */
+/* STORIES STRIP PENYULUH */
 .stories-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border-hair);
-  border-radius: var(--radius-xl);
-  padding: 14px 12px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-card);
+  background: var(--surface); border: 1px solid var(--border-hair);
+  border-radius: var(--radius-xl); padding: 14px 12px; margin-bottom: 18px; box-shadow: var(--shadow-card);
 }
-.stories-strip {
-  display: flex; gap: 14px; overflow-x: auto; padding: 2px 4px;
-  scroll-snap-type: x proximity; scrollbar-width: none;
-}
+.stories-strip { display: flex; gap: 14px; overflow-x: auto; padding: 2px 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .stories-strip::-webkit-scrollbar { display: none; }
-.story-item {
-  flex: 0 0 auto; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 6px;
-  cursor: pointer; scroll-snap-align: start; transition: transform 0.2s var(--ios-spring);
-}
+.story-item { flex: 0 0 auto; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; scroll-snap-align: start; transition: transform 0.2s var(--ios-spring); }
 .story-item:active { transform: scale(0.93); }
 .story-ring {
   position: relative; width: 62px; height: 62px; border-radius: 50%; padding: 2.5px;
@@ -184,18 +168,11 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
   background: var(--accent); color: #fff; border: 2px solid var(--surface);
   display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
 }
-.story-name {
-  font-size: 11px; font-weight: 600; color: var(--txt-main);
-  width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.story-name { font-size: 11px; font-weight: 600; color: var(--txt-main); width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* SOCIAL FEED POST CARDS */
+/* SOCIAL FEED POSTS */
 .feed-stack { display: flex; flex-direction: column; gap: 18px; }
-.social-card {
-  background: var(--surface); border: 1px solid var(--border-hair);
-  border-radius: var(--radius-xl); padding: 16px; box-shadow: var(--shadow-card);
-  transition: transform 0.28s var(--ios-ease), box-shadow 0.28s var(--ios-ease);
-}
+.social-card { background: var(--surface); border: 1px solid var(--border-hair); border-radius: var(--radius-xl); padding: 16px; box-shadow: var(--shadow-card); }
 .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .post-avatar {
   width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
@@ -204,29 +181,27 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 }
 .post-author { flex: 1; min-width: 0; }
 .post-author-row { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; }
-.verified-badge { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+.verified-badge { width: 15px; height: 15px; color: #1d9bf0; flex-shrink: 0; }
 .post-sub { font-size: 12px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .post-pill-btn {
-  padding: 6px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700;
-  background: var(--accent); color: #fff; transition: transform 0.2s var(--ios-spring), opacity 0.2s;
-  flex-shrink: 0;
+  padding: 6px 13px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700;
+  background: var(--accent); color: #fff; transition: transform 0.2s var(--ios-spring); flex-shrink: 0;
 }
 .post-pill-btn.soft { background: var(--surface-soft); color: var(--txt-main); }
 .post-pill-btn.following { background: var(--accent-soft); color: var(--accent); }
 .post-pill-btn:active { transform: scale(0.94); }
 
-/* HERO POST (UPDATE STATUS PINNED) */
+/* HERO STATUS CARD */
 .hero-media {
-  position: relative; border-radius: var(--radius-lg); overflow: hidden; padding: 22px; min-height: 210px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+  position: relative; border-radius: var(--radius-lg); overflow: hidden; padding: 20px; min-height: 215px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 52%, #7c3aed 100%);
   color: #fff; display: flex; flex-direction: column; justify-content: space-between;
 }
 .hero-media h1 { font-size: clamp(22px, 4.5vw, 28px); max-width: 68%; position: relative; z-index: 2; }
 .hero-media p { font-size: 13px; color: rgba(255,255,255,0.9); max-width: 62%; margin-top: 8px; position: relative; z-index: 2; }
 .hero-mascot {
   position: absolute; right: 12px; bottom: 0; height: 84%; max-height: 185px;
-  object-fit: contain; pointer-events: none; z-index: 1;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+  object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
 }
 @media (max-width: 520px) {
   .hero-media h1 { max-width: 100%; }
@@ -234,21 +209,40 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
   .hero-mascot { height: 112px; right: 6px; }
 }
 .hero-chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 2; }
-.hero-chip {
-  padding: 8px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700;
-  background: rgba(255,255,255,0.2); color: #fff; backdrop-filter: blur(8px);
-  transition: transform 0.2s var(--ios-spring);
-}
+.hero-chip { padding: 8px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.2); color: #fff; backdrop-filter: blur(8px); transition: transform 0.2s var(--ios-spring); }
 .hero-chip.solid { background: #fff; color: #1d4ed8; }
 .hero-chip:active { transform: scale(0.94); }
 
-/* POST ACTION BAR (Like, Comment, Share, Avatar Stack) */
+.micro-stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+@media (max-width: 520px) { .micro-stats-bar { grid-template-columns: repeat(2, 1fr); } }
+.micro-stat {
+  background: var(--surface-soft); border-radius: var(--radius-md); padding: 9px 10px;
+  display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: transform 0.2s var(--ios-spring);
+}
+.micro-stat:active { transform: scale(0.96); }
+.micro-stat-val { font-size: 13.5px; font-weight: 800; color: var(--txt-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.micro-stat-lbl { font-size: 10.5px; font-weight: 600; color: var(--txt-muted); }
+
+/* CARD FOOTER QUICK ACTIONS & REACTIONS */
+.card-quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.quick-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--radius-pill);
+  font-size: 11.5px; font-weight: 700; background: var(--surface-soft); color: var(--txt-main);
+  border: 1px solid var(--border-hair); transition: transform 0.18s var(--ios-spring), background 0.2s, color 0.2s;
+}
+.quick-pill:hover { background: var(--accent-soft); color: var(--accent); }
+.quick-pill:active { transform: scale(0.93); }
+.quick-pill.primary { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
 .post-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-hair); }
 .action-icons { display: flex; align-items: center; gap: 14px; }
 .react-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--txt-muted); transition: transform 0.2s var(--ios-spring), color 0.2s; }
-.react-btn svg { width: 20px; height: 20px; }
+.react-btn svg { width: 19px; height: 19px; }
 .react-btn.liked { color: #ef4444; }
 .react-btn.liked svg { fill: #ef4444; animation: heartPop 0.35s var(--ios-spring); }
+.react-btn.bookmarked { color: var(--accent); }
+.react-btn.bookmarked svg { fill: var(--accent); }
 @keyframes heartPop { 0% { transform: scale(1); } 50% { transform: scale(1.32); } 100% { transform: scale(1); } }
 .react-btn:active { transform: scale(0.88); }
 .mini-stack { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--txt-muted); font-weight: 600; }
@@ -260,63 +254,104 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 }
 .mini-avatars span:first-child, .mini-avatars img:first-child { margin-left: 0; }
 
-/* STATUS HIGHLIGHTS GRID (2 Card Binrohtal + Update Iuran 2027 + Keuangan) */
+/* DETAIL SERVICE CARDS */
 .status-cards-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 600px) { .status-cards-grid { grid-template-columns: repeat(2, 1fr); } }
-.status-banner {
-  border-radius: var(--radius-lg); padding: 16px; color: #fff; cursor: pointer;
-  display: flex; flex-direction: column; justify-content: space-between; min-height: 128px;
-  position: relative; overflow: hidden; transition: transform 0.24s var(--ios-spring);
+.service-detail-card {
+  background: var(--surface-soft); border: 1px solid var(--border-hair); border-radius: var(--radius-lg);
+  padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
 }
-.status-banner:active { transform: scale(0.97); }
+.sdc-banner {
+  border-radius: var(--radius-md); padding: 13px 14px; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 106px;
+  position: relative; overflow: hidden; transition: transform 0.22s var(--ios-spring);
+}
+.sdc-banner:active { transform: scale(0.97); }
 .sb-iuran { background: linear-gradient(135deg, #2563eb, #0284c7); }
 .sb-keuangan { background: linear-gradient(135deg, #059669, #10b981); }
 .sb-rutan { background: linear-gradient(135deg, #7c3aed, #6366f1); }
 .sb-polres { background: linear-gradient(135deg, #f59e0b, #ea580c); }
 .sb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.sb-tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); }
-.sb-title { font-size: 17px; font-weight: 800; margin-top: 12px; }
+.sb-tag { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); }
+.sb-title { font-size: 16.5px; font-weight: 800; margin-top: 8px; }
 .sb-desc { font-size: 12px; opacity: 0.92; margin-top: 2px; }
+.sdc-meta { font-size: 11.5px; color: var(--txt-muted); line-height: 1.45; }
+.sdc-meta strong { color: var(--txt-main); }
+.progress-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(148,163,184,0.22); overflow: hidden; margin-top: 6px; }
+.progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #ffffff); }
 
-/* GALERI 2-KOLOM (Ala Trending Loops di Referensi) */
+/* AGENDA FEED MINI LIST */
+.agenda-feed-item {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; border-radius: var(--radius-md); background: var(--surface-soft); border: 1px solid var(--border-hair);
+}
+.agenda-date-box {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; font-size: 12px; line-height: 1.1;
+}
+
+/* GALERI 6 CARD DENGAN FOTO COVER + GRADIENT OVERLAY KEREN */
 .section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
-.gallery-card-wrap { display: flex; flex-direction: column; gap: 6px; }
+.gallery-card-wrap { display: flex; flex-direction: column; gap: 7px; }
 .gallery-card {
-  position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 4.4;
-  cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; padding: 12px;
-  color: #fff; transition: transform 0.24s var(--ios-spring);
+  position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 4.7;
+  cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; padding: 13px;
+  color: #fff; transition: transform 0.26s var(--ios-spring), box-shadow 0.26s var(--ios-ease);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
+.gallery-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18); }
 .gallery-card:active { transform: scale(0.96); }
-.gallery-card img.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.gallery-card img.bg-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+  transition: transform 0.5s var(--ios-ease);
+}
+.gallery-card:hover img.bg-photo { transform: scale(1.06); }
+.gallery-card .gc-watermark {
+  position: absolute; right: -8px; top: 38%; width: 92px; height: 92px; opacity: 0.16; z-index: 0; pointer-events: none;
+}
 .gallery-card::after {
   content: ''; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.72) 100%);
+  background: var(--gc-overlay, linear-gradient(180deg, rgba(15,23,42,0.10) 0%, rgba(15,23,42,0.45) 48%, rgba(15,23,42,0.88) 100%));
 }
-.gallery-card > * { position: relative; z-index: 2; }
+.gallery-card > *:not(.bg-photo):not(.gc-watermark) { position: relative; z-index: 2; }
+.gc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .gc-handle {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
-  background: rgba(15,23,42,0.42); backdrop-filter: blur(8px); padding: 4px 9px; border-radius: var(--radius-pill); width: fit-content; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700;
+  background: rgba(15,23,42,0.46); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18); padding: 4px 9px; border-radius: var(--radius-pill); max-width: 82%;
 }
 .gc-handle span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gc-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
-.gc-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; }
-.gc-react-bar { display: flex; align-items: center; gap: 6px; padding: 0 4px; }
-.emoji-chip {
-  font-size: 12px; padding: 3px 8px; border-radius: var(--radius-pill);
-  background: var(--surface-soft); transition: transform 0.18s var(--ios-spring), background 0.2s;
+.gc-count {
+  font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.22); backdrop-filter: blur(8px);
 }
-.emoji-chip:active { transform: scale(1.2); }
-.emoji-chip.active { background: var(--accent-soft); }
+.gc-title { font-size: 15.5px; font-weight: 800; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+.gc-sub { font-size: 11px; opacity: 0.92; margin-top: 3px; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
 
-/* TAMBAH TEMAN HORIZONTAL & THREADS LIST */
+.gc-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; padding: 0 2px; }
+.gc-mini-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.gc-pill-btn {
+  font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: var(--radius-pill);
+  background: var(--surface-soft); color: var(--txt-main); border: 1px solid var(--border-hair);
+  transition: transform 0.18s var(--ios-spring), background 0.2s, color 0.2s;
+}
+.gc-pill-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.gc-pill-btn:active { transform: scale(0.92); }
+.gc-save-btn {
+  width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-soft); color: var(--txt-muted); flex-shrink: 0; transition: all 0.2s;
+}
+.gc-save-btn.saved { background: var(--accent-soft); color: var(--accent); }
+
+/* TAMBAH TEMAN & DIREKTORI */
 .friends-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
 .friends-scroll::-webkit-scrollbar { display: none; }
 .friend-card {
-  flex: 0 0 156px; background: var(--surface-soft); border: 1px solid var(--border-hair);
+  flex: 0 0 160px; background: var(--surface-soft); border: 1px solid var(--border-hair);
   border-radius: var(--radius-lg); padding: 14px 12px; text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
 }
 .friend-avatar {
   width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
@@ -326,7 +361,6 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .friend-name { font-size: 13px; font-weight: 700; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .friend-role { font-size: 11px; color: var(--txt-muted); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* DIREKTORI / PENCARIAN PENYULUH (Struktur, Kecamatan, Abjad) */
 .search-box { position: relative; width: 100%; }
 .search-box input {
   width: 100%; padding: 11px 14px 11px 38px; border-radius: var(--radius-pill);
@@ -338,44 +372,25 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 
 .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
 .filter-pills::-webkit-scrollbar { display: none; }
-.fpill {
-  padding: 7px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700;
-  background: var(--surface-soft); color: var(--txt-muted); white-space: nowrap; transition: all 0.2s var(--ios-ease);
-}
+.fpill { padding: 7px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; background: var(--surface-soft); color: var(--txt-muted); white-space: nowrap; transition: all 0.2s var(--ios-ease); }
 .fpill.active { background: var(--accent); color: #fff; }
-.kua-select {
-  width: 100%; padding: 9px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600;
-  background: var(--surface-soft); color: var(--txt-main); border: 1px solid var(--border-hair);
-}
+.kua-select { width: 100%; padding: 9px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; background: var(--surface-soft); color: var(--txt-main); border: 1px solid var(--border-hair); }
 .thread-list { display: flex; flex-direction: column; gap: 8px; }
 .thread-scroll { max-height: 430px; overflow-y: auto; padding-right: 4px; }
 .thread-scroll::-webkit-scrollbar { width: 4px; }
 .thread-scroll::-webkit-scrollbar-thumb { background: var(--border-hair); border-radius: 4px; }
-.group-divider {
-  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-  color: var(--accent); padding: 8px 4px 4px; border-bottom: 1px dashed var(--border-hair); margin-top: 4px;
-}
-.thread-row {
-  display: flex; align-items: center; gap: 11px; padding: 9px 8px; border-radius: var(--radius-md);
-  transition: background 0.2s;
-}
+.group-divider { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); padding: 8px 4px 4px; border-bottom: 1px dashed var(--border-hair); margin-top: 4px; }
+.thread-row { display: flex; align-items: center; gap: 11px; padding: 9px 8px; border-radius: var(--radius-md); transition: background 0.2s; }
 .thread-row:hover { background: var(--surface-soft); }
-.thread-avatar {
-  width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
-  background: linear-gradient(135deg, #2563eb, #6366f1); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
-}
+.thread-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: linear-gradient(135deg, #2563eb, #6366f1); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
 .thread-info { flex: 1; min-width: 0; cursor: pointer; }
 .thread-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
 .thread-sub { font-size: 11.5px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .role-tag { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
-.wa-circle {
-  width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: rgba(22, 163, 74, 0.12); color: var(--success); flex-shrink: 0; transition: all 0.2s;
-}
+.wa-circle { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(22, 163, 74, 0.12); color: var(--success); flex-shrink: 0; transition: all 0.2s; }
 .wa-circle:hover { background: #25D366; color: #fff; transform: scale(1.08); }
 
-/* SIDEBAR KALENDER */
+/* KALENDER */
 .calendar-strip { display: flex; justify-content: space-between; gap: 4px; }
 .cal-day { flex: 1; text-align: center; padding: 8px 0; border-radius: var(--radius-md); background: var(--surface-soft); font-size: 11px; font-weight: 600; color: var(--txt-muted); }
 .cal-day.active { background: var(--accent); color: #fff; }
@@ -408,22 +423,16 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .social-web { background: #64748b; }
 @media (max-width: 768px) { .bottom-footer { flex-direction: column; text-align: center; padding: 22px; } .footer-left { flex-direction: column; } .footer-social { justify-content: center; } }
 
-/* iOS BOTTOM TAB BAR + TOMBOL TENGAH BULAT BIRU (Ala Referensi Loop) */
+/* iOS BOTTOM TAB BAR + FAB TENGAH */
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
   display: flex; justify-content: space-around; align-items: center;
   padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-  background: var(--surface-glass);
-  backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border-top: 1px solid var(--border-hair);
-  transform: translateY(100%); transition: transform 0.36s var(--ios-ease);
+  background: var(--surface-glass); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-top: 1px solid var(--border-hair); transform: translateY(100%); transition: transform 0.36s var(--ios-ease);
 }
 .bottom-nav.show { transform: translateY(0); }
-.nav-item {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  color: var(--txt-muted); font-size: 10.5px; font-weight: 600; padding: 4px 0;
-  transition: color 0.2s, transform 0.2s var(--ios-spring);
-}
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--txt-muted); font-size: 10.5px; font-weight: 600; padding: 4px 0; transition: color 0.2s, transform 0.2s var(--ios-spring); }
 .nav-item svg { width: 22px; height: 22px; }
 .nav-item.active { color: var(--accent); font-weight: 700; }
 .nav-item:active { transform: scale(0.9); }
@@ -431,8 +440,7 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
   width: 50px; height: 50px; border-radius: 50%; margin-top: -22px;
   background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  box-shadow: var(--shadow-float); border: 3px solid var(--surface);
-  transition: transform 0.25s var(--ios-spring);
+  box-shadow: var(--shadow-float); border: 3px solid var(--surface); transition: transform 0.25s var(--ios-spring);
 }
 .nav-center-fab svg { width: 22px; height: 22px; }
 .nav-center-fab:active { transform: scale(0.9); }
@@ -466,7 +474,6 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .item-info { flex: 1; min-width: 0; }
 .item-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item-sub { font-size: 12px; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.glass-panel { background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--border-hair); box-shadow: var(--shadow-card); }
 
 /* QURAN & READER */
 .quran-header { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
@@ -523,7 +530,7 @@ h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
     <img id="nav-logo" class="brand-logo" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w400" alt="MyIPARI" referrerpolicy="no-referrer">
     <div>
       <div class="brand-title">MyIPARI</div>
-      <div class="brand-sub">PD IPARI Bangkalan</div>
+      <div class="brand-sub">@iparibangkalan</div>
     </div>
   </div>
   
@@ -606,6 +613,7 @@ const CACHE_KEY = 'ipari_data_v14';
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 const LIKES_KEY = 'ipari_social_likes';
+const SAVES_KEY = 'ipari_social_saves';
 const FRIENDS_KEY = 'ipari_social_friends';
 
 const DEFAULT_BGM_URL = './lagu-ipari.mp3';
@@ -624,6 +632,7 @@ const S = {
   memberMode: 'struktur',
   memberKua: 'semua',
   likes: JSON.parse(localStorage.getItem(LIKES_KEY) || '{}'),
+  saves: JSON.parse(localStorage.getItem(SAVES_KEY) || '{}'),
   friends: JSON.parse(localStorage.getItem(FRIENDS_KEY) || '[]'),
   bgm: { playing: false, errored: false },
   quran: {
@@ -658,7 +667,21 @@ const getKValue = (obj, keywords) => {
 
 const TIM_IT_IDS = ['IPARI-BKL-074','IPARI-BKL-053','IPARI-BKL-005','IPARI-BKL-022','IPARI-BKL-050','IPARI-BKL-011','IPARI-BKL-004'];
 
-const VERIFIED_SVG = `<svg class="verified-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.39 1.98 3.09-.24.84 2.98 2.68 1.56-.97 2.94 1.37 2.78-2.36 2.02-.38 3.07-3.03.65-1.92 2.43L12 20.9l-2.71 1.27-1.92-2.43-3.03-.65-.38-3.07L1.6 14l1.37-2.78-.97-2.94 2.68-1.56.84-2.98 3.09.24L12 2zm-1.2 13.1l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>`;
+const VERIFIED_SVG = `<svg class="verified-badge" viewBox="0 0 24 24" fill="currentColor" aria-label="Terverifikasi"><path d="M12 2l2.39 1.98 3.09-.24.84 2.98 2.68 1.56-.97 2.94 1.37 2.78-2.36 2.02-.38 3.07-3.03.65-1.92 2.43L12 20.9l-2.71 1.27-1.92-2.43-3.03-.65-.38-3.07L1.6 14l1.37-2.78-.97-2.94 2.68-1.56.84-2.98 3.09.24L12 2zm-1.2 13.1l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>`;
+
+// ==================== COVER FOTO GALERI + DRIVE SUPPORT ====================
+function normalizeDriveImage(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/\/d\/([A-Za-z0-9_-]+)/) || s.match(/[?&]id=([A-Za-z0-9_-]+)/);
+  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`;
+  return s;
+}
+
+function getGalleryCover(profil, keys, fallbackPath) {
+  const fromSheet = getKValue(profil, keys);
+  return fromSheet ? normalizeDriveImage(fromSheet) : fallbackPath;
+}
 
 // ==================== LAGU IPARI & COMMENT BUBBLE ====================
 const bgmEl = $('#bgm-audio');
@@ -729,6 +752,8 @@ function updateBgmUI() {
   btn.title = playing ? 'Matikan Lagu IPARI' : 'Putar Lagu IPARI';
   const unduhBtn = $('#btn-unduh-lagu-play');
   if (unduhBtn) unduhBtn.textContent = playing ? '⏸ Jeda Lagu' : '▶ Putar';
+  const galeriPlay = $('#btn-galeri-lagu');
+  if (galeriPlay) galeriPlay.textContent = playing ? '⏸ Jeda Lagu' : '▶ Putar Lagu';
 }
 
 function toggleBgm() {
@@ -757,7 +782,7 @@ function toggleBgm() {
 
 bgmEl.addEventListener('error', () => { S.bgm.errored = true; S.bgm.playing = false; updateBgmUI(); });
 
-// ==================== INTERAKSI SOSIAL (LIKE & TAMBAH TEMAN) ====================
+// ==================== INTERAKSI SOSIAL ====================
 function toggleLike(postId, btn) {
   const active = !S.likes[postId];
   S.likes[postId] = active;
@@ -770,11 +795,27 @@ function toggleLike(postId, btn) {
   }
 }
 
+function toggleSave(cardId, btn, label = 'Kartu') {
+  const active = !S.saves[cardId];
+  S.saves[cardId] = active;
+  localStorage.setItem(SAVES_KEY, JSON.stringify(S.saves));
+  if (btn) btn.classList.toggle('saved', active);
+  toast(active ? `${label} disimpan ke bookmark` : `${label} dihapus dari bookmark`);
+}
+
+function shareText(text) {
+  if (navigator.share) {
+    navigator.share({ title: 'MyIPARI (@iparibangkalan)', text, url: location.href }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(`${text}\n${location.href}`).then(() => toast('Info disalin ke clipboard'));
+  }
+}
+
 function toggleFriend(memberId, name) {
   const exists = S.friends.includes(memberId);
   if (exists) {
     S.friends = S.friends.filter(id => id !== memberId);
-    toast(`${shortName(name)} dihapus dari daftar teman`);
+    toast(`${shortName(name)} dihapus dari teman`);
   } else {
     S.friends.push(memberId);
     toast(`${shortName(name)} ditambahkan sebagai teman`);
@@ -785,6 +826,11 @@ function toggleFriend(memberId, name) {
     b.classList.toggle('following', nowFriend);
     b.textContent = nowFriend ? 'Teman ✓' : '+ Teman';
   });
+}
+
+function openQuranTab(mode) {
+  S.quran.listMode = mode;
+  navigate('alquran');
 }
 
 function init() {
@@ -820,7 +866,7 @@ function init() {
   });
 
   S.route = location.hash.replace('#', '') || 'beranda';
-  $('#app').innerHTML = `<div class="fade-in"><div class="skeleton" style="height:92px; margin-bottom:16px;"></div><div class="skeleton" style="height:280px; margin-bottom:16px;"></div><div class="skeleton" style="height:180px;"></div></div>`;
+  $('#app').innerHTML = `<div class="fade-in"><div class="skeleton" style="height:92px; margin-bottom:16px;"></div><div class="skeleton" style="height:300px; margin-bottom:16px;"></div><div class="skeleton" style="height:200px;"></div></div>`;
   fetchData(false);
   setTimeout(showBgmBubble, 700);
 }
@@ -831,7 +877,7 @@ function setTheme(t) {
   S.theme = t;
   document.documentElement.setAttribute('data-theme', t);
   localStorage.setItem(THEME_KEY, t);
-  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#090b10' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#080a0f' : '#ffffff';
   const icon = $('#theme-icon');
   if (t === 'dark') {
     icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -857,7 +903,7 @@ async function fetchData(force = false) {
     localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
     syncBgmSource();
     render();
-    if (force) toast('Feed berhasil diperbarui');
+    if (force) toast('Feed @iparibangkalan diperbarui');
   } catch (e) {
     console.error('Fetch error:', e);
     if (!S.data) {
@@ -923,7 +969,7 @@ function renderSocials(p) {
   return html;
 }
 
-// ==================== LOGIKA PENYULUH (Struktur dulu, Cari semua, Kecamatan, Abjad) ====================
+// ==================== LOGIKA PENYULUH ====================
 function getStrukturOrderMap() {
   const pengurus = Array.isArray(S.data?.pengurus) ? S.data.pengurus : [];
   const bidangList = Array.isArray(S.data?.bidang) ? S.data.bidang : [];
@@ -945,8 +991,8 @@ function getOrderedMembersForStories() {
   const anggota = Array.isArray(S.data?.anggota) ? S.data.anggota : [];
   const sMap = getStrukturOrderMap();
   return [...anggota].sort((a, b) => {
-    const af = a.foto ? 0 : 1, bf = b.foto ? 0 : 1;
     const sa = sMap.has(a.id) ? 0 : 1, sb = sMap.has(b.id) ? 0 : 1;
+    const af = a.foto ? 0 : 1, bf = b.foto ? 0 : 1;
     if (sa !== sb) return sa - sb;
     if (af !== bf) return af - bf;
     return (a.nama || '').localeCompare(b.nama || '', 'id', { sensitivity: 'base' });
@@ -1030,9 +1076,9 @@ function renderDirectory(containerSel, searchSel, kuaSel, countSel) {
   container.innerHTML = html || `<div class="text-muted" style="text-align:center; padding:24px;">Penyuluh tidak ditemukan.</div>`;
 }
 
-// ==================== STORIES STRIP & FOOTER ====================
+// ==================== STORIES & FOOTER ====================
 function storiesStripHTML() {
-  const members = getOrderedMembersForStories().slice(0, 24);
+  const members = getOrderedMembersForStories().slice(0, 26);
   return `
     <section class="stories-wrap" aria-label="Stories Penyuluh">
       <div class="stories-strip">
@@ -1043,11 +1089,11 @@ function storiesStripHTML() {
             </div>
             <span class="story-badge-plus">+</span>
           </div>
-          <div class="story-name">PD IPARI</div>
+          <div class="story-name">iparibangkalan</div>
         </div>
         ${members.map((m, i) => `
           <div class="story-item" onclick="openMember('${esc(m.id)}')">
-            <div class="story-ring ${i < 8 ? '' : 'plain'}">
+            <div class="story-ring ${i < 10 ? '' : 'plain'}">
               <div class="story-avatar-inner">
                 ${m.foto ? `<img src="${esc(m.foto)}" referrerpolicy="no-referrer" alt="${esc(shortName(m.nama))}">` : esc(initials(m.nama))}
               </div>
@@ -1097,28 +1143,39 @@ function footerHTML(p, anggota) {
   `;
 }
 
-// ==================== BERANDA (FEED SOSIAL MEDIA) ====================
+// ==================== BERANDA (UI SOCIAL DETAIL LENGKAP) ====================
 function viewBeranda() {
   const p = S.data.profil || {};
   const stats = S.data.stats || { anggota: 0, kua: 0, kegiatan: 0 };
   const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
+  const pengurus = Array.isArray(S.data.pengurus) ? S.data.pengurus : [];
+  const bidang = Array.isArray(S.data.bidang) ? S.data.bidang : [];
+  const unduhan = Array.isArray(S.data.unduhan) ? S.data.unduhan : [];
   const iuran = Array.isArray(S.data.iuran) ? S.data.iuran : [];
   const kegiatan = Array.isArray(S.data.kegiatan) ? S.data.kegiatan : [];
   const jadwalRutin = Array.isArray(S.data.jadwalRutin) ? S.data.jadwalRutin : [];
-  const rutanCount = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('rutan')).length;
-  const polresCount = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('polres')).length;
+
+  const rutanList = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('rutan'));
+  const polresList = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('polres'));
+  const nextRutan = rutanList[0];
+  const nextPolres = polresList[0];
   const maskot = p['Maskot'] || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
 
-  let saldo = 0;
+  let saldo = 0, totalMasuk = 0, totalKeluar = 0;
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
   keuangan.forEach(k => {
     let rawNominal = getKValue(k, ['jumlah', 'nominal', 'jumlah (rp)']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
     const jenis = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
-    if (jenis.includes('pemasukan')) saldo += nominal;
-    else if (jenis.includes('pengeluaran')) saldo -= nominal;
+    if (jenis.includes('pemasukan')) { saldo += nominal; totalMasuk += nominal; }
+    else if (jenis.includes('pengeluaran')) { saldo -= nominal; totalKeluar += nominal; }
   });
+
+  const MONTHS_KEYS = ['jan','feb','mar','apr','mei','jun','jul','ags','sep','okt','nov','des'];
+  let totalCheck = 0;
+  iuran.forEach(r => { const b = r.bulan || {}; MONTHS_KEYS.forEach(k => { if (b[k]) totalCheck++; }); });
+  const iuranPct = iuran.length ? Math.round((totalCheck / (iuran.length * 12)) * 100) : 0;
 
   const kuaList = [...new Set([...(Array.isArray(S.data.kua) ? S.data.kua.map(k => k.nama) : []), ...anggota.map(a => a.kua)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
 
@@ -1126,19 +1183,30 @@ function viewBeranda() {
   const stackHTML = sampleAvatars.map(m => m.foto ? `<img src="${esc(m.foto)}" referrerpolicy="no-referrer" alt="">` : `<span>${esc(initials(m.nama))}</span>`).join('');
   const heroLiked = !!S.likes['post-hero'];
   const iuranLiked = !!S.likes['post-iuran'];
-  const suggestedFriends = getOrderedMembersForStories().slice(0, 10);
-  const nextAgenda = kegiatan[0];
+  const agendaLiked = !!S.likes['post-agenda'];
+  const suggestedFriends = getOrderedMembersForStories().slice(0, 12);
+  const upcomingAgendas = kegiatan.slice(0, 3);
+
+  // 6 Cover Foto Galeri (membaca file langsung di root repo ./nama.jpg atau dari tab Profil)
+  const covers = {
+    alquran: getGalleryCover(p, ['cover alquran', 'gambar alquran'], './alquran.jpg'),
+    pengurus: getGalleryCover(p, ['cover pengurus', 'gambar pengurus'], './pengurus.jpg'),
+    kua: getGalleryCover(p, ['cover kua', 'gambar kua'], './kua.jpg'),
+    kegiatan: getGalleryCover(p, ['cover kegiatan', 'gambar kegiatan'], './kegiatan.jpg'),
+    unduhan: getGalleryCover(p, ['cover unduhan', 'gambar unduhan'], './unduhan.jpg'),
+    surat: getGalleryCover(p, ['cover surat', 'gambar surat'], './surat.jpg')
+  };
 
   const feedHTML = `
     <div class="feed-stack">
 
-      <!-- 1. UPDATE STATUS PINNED (HERO IPARI) -->
+      <!-- 1. UPDATE STATUS UTAMA (@iparibangkalan ✓) -->
       <article class="social-card">
         <div class="post-header">
-          <img class="post-avatar" style="background:#fff; padding:3px; border:1px solid var(--border-hair);" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" alt="IPARI" referrerpolicy="no-referrer">
+          <img class="post-avatar" style="background:#fff; padding:3px; border:1px solid var(--border-hair);" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" alt="iparibangkalan" referrerpolicy="no-referrer">
           <div class="post-author" data-go="profil" style="cursor:pointer;">
-            <div class="post-author-row"><span>pdipari.bangkalan</span>${VERIFIED_SVG}</div>
-            <div class="post-sub">Status Resmi • ${anggota.length} Penyuluh Terhubung</div>
+            <div class="post-author-row"><span>iparibangkalan</span>${VERIFIED_SVG}</div>
+            <div class="post-sub">Portal Resmi PD IPARI Kab. Bangkalan • Aktif</div>
           </div>
           <button class="post-pill-btn soft" onclick="toggleBgm()">♫ Lagu</button>
         </div>
@@ -1155,179 +1223,329 @@ function viewBeranda() {
           </div>
         </div>
 
+        <div class="micro-stats-bar">
+          <div class="micro-stat" data-go="cari"><span class="micro-stat-val">${anggota.length} Penyuluh</span><span class="micro-stat-lbl">Direktori Aktif</span></div>
+          <div class="micro-stat" data-go="kua"><span class="micro-stat-val">${stats.kua} KUA</span><span class="micro-stat-lbl">Tempat Tugas</span></div>
+          <div class="micro-stat" data-go="kegiatan"><span class="micro-stat-val">${kegiatan.length} Agenda</span><span class="micro-stat-lbl">Jadwal Kegiatan</span></div>
+          <div class="micro-stat" onclick="openKeuangan()"><span class="micro-stat-val" style="color:var(--success);">${formatRp(saldo)}</span><span class="micro-stat-lbl">Saldo Kas</span></div>
+        </div>
+
+        <div class="card-quick-pills">
+          <button class="quick-pill primary" data-go="cari">👥 Cari Teman</button>
+          <button class="quick-pill" onclick="openBinrohtal('rutan')">🕌 Rutan</button>
+          <button class="quick-pill" onclick="openBinrohtal('polres')">🛡️ Polres</button>
+          <button class="quick-pill" onclick="openIuran()">💳 Iuran 2027</button>
+          <button class="quick-pill" data-go="unduhan">🎵 Unduh MP3</button>
+        </div>
+
         <div class="post-actions">
           <div class="action-icons">
-            <button class="react-btn ${heroLiked ? 'liked' : ''}" data-base="128" onclick="toggleLike('post-hero', this)">
+            <button class="react-btn ${heroLiked ? 'liked' : ''}" data-base="142" onclick="toggleLike('post-hero', this)">
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <span class="like-count">${128 + (heroLiked ? 1 : 0)}</span>
+              <span class="like-count">${142 + (heroLiked ? 1 : 0)}</span>
             </button>
             <button class="react-btn" data-go="kegiatan">
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <span>${kegiatan.length} Agenda</span>
             </button>
-            <button class="react-btn" onclick="navigator.clipboard?.writeText(location.href); toast('Tautan MyIPARI disalin');">
+            <button class="react-btn" onclick="shareText('Portal Digital PD IPARI Kab. Bangkalan (@iparibangkalan)')">
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
           </div>
           <div class="mini-stack">
             <div class="mini-avatars">${stackHTML}</div>
-            <span>Aktif hari ini</span>
+            <span>@iparibangkalan</span>
           </div>
         </div>
       </article>
 
-      <!-- 2. UPDATE STATUS LAYANAN (Binrohtal Rutan, Binrohtal Polres, Update Iuran 2027, Keuangan) -->
+      <!-- 2. UPDATE LAYANAN & JADWAL -->
       <article class="social-card">
         <div class="post-header">
           <div class="post-avatar">IP</div>
           <div class="post-author">
-            <div class="post-author-row"><span>Update Layanan & Jadwal</span>${VERIFIED_SVG}</div>
-            <div class="post-sub">Binrohtal Rutan/Polres, Update Iuran 2027 & Kas</div>
+            <div class="post-author-row"><span>iparibangkalan</span>${VERIFIED_SVG}</div>
+            <div class="post-sub">Update Layanan: Binrohtal, Iuran 2027 & Buku Kas</div>
           </div>
           <button class="post-pill-btn" onclick="openIuran()">Iuran 2027</button>
         </div>
 
         <div class="status-cards-grid">
-          <div class="status-banner sb-rutan" onclick="openBinrohtal('rutan')">
-            <div class="sb-top"><span class="sb-tag">Binrohtal Rutan</span><span>↗</span></div>
-            <div>
-              <div class="sb-title">Jadwal Rutan</div>
-              <div class="sb-desc">${rutanCount} jadwal petugas aktif</div>
+          <div class="service-detail-card">
+            <div class="sdc-banner sb-rutan" onclick="openBinrohtal('rutan')">
+              <div class="sb-top"><span class="sb-tag">Binrohtal Rutan</span><span>${rutanList.length} Jadwal ↗</span></div>
+              <div><div class="sb-title">Jadwal Rutan</div><div class="sb-desc">Pembinaan rohani warga binaan</div></div>
+            </div>
+            <div class="sdc-meta">
+              ${nextRutan ? `Terdekat: <strong>${esc(nextRutan.tanggal)}</strong><br>Petugas: <strong>${esc(nextRutan.petugas || '-')}</strong>` : 'Belum ada jadwal Rutan tercatat.'}
+            </div>
+            <div class="card-quick-pills" style="margin-top:0;">
+              <button class="quick-pill primary" onclick="openBinrohtal('rutan')">Lihat Semua</button>
+              <button class="quick-pill" onclick="openBinrohtal('rutan', true)">Cari Petugas</button>
             </div>
           </div>
-          <div class="status-banner sb-polres" onclick="openBinrohtal('polres')">
-            <div class="sb-top"><span class="sb-tag">Binrohtal Polres</span><span>↗</span></div>
-            <div>
-              <div class="sb-title">Jadwal Polres</div>
-              <div class="sb-desc">${polresCount} jadwal petugas aktif</div>
+
+          <div class="service-detail-card">
+            <div class="sdc-banner sb-polres" onclick="openBinrohtal('polres')">
+              <div class="sb-top"><span class="sb-tag">Binrohtal Polres</span><span>${polresList.length} Jadwal ↗</span></div>
+              <div><div class="sb-title">Jadwal Polres</div><div class="sb-desc">Pembinaan rohani & mental Polres</div></div>
+            </div>
+            <div class="sdc-meta">
+              ${nextPolres ? `Terdekat: <strong>${esc(nextPolres.tanggal)}</strong><br>Petugas: <strong>${esc(nextPolres.petugas || '-')}</strong>` : 'Belum ada jadwal Polres tercatat.'}
+            </div>
+            <div class="card-quick-pills" style="margin-top:0;">
+              <button class="quick-pill primary" onclick="openBinrohtal('polres')">Lihat Semua</button>
+              <button class="quick-pill" onclick="openBinrohtal('polres', true)">Cari Petugas</button>
             </div>
           </div>
-          <div class="status-banner sb-iuran" onclick="openIuran()">
-            <div class="sb-top"><span class="sb-tag">Iuran Bulanan</span><span>↗</span></div>
-            <div>
-              <div class="sb-title">Update Iuran 2027</div>
-              <div class="sb-desc">Rekap Jan–Des • ${iuran.length} anggota</div>
+
+          <div class="service-detail-card">
+            <div class="sdc-banner sb-iuran" onclick="openIuran()">
+              <div class="sb-top"><span class="sb-tag">Update Iuran 2027</span><span>${iuranPct}% ↗</span></div>
+              <div>
+                <div class="sb-title">Rekap Iuran 2027</div>
+                <div class="sb-desc">${iuran.length} anggota terdata (Jan–Des)</div>
+                <div class="progress-track"><div class="progress-fill" style="width:${iuranPct}%;"></div></div>
+              </div>
+            </div>
+            <div class="sdc-meta">Cek status centang bulanan per anggota sepanjang tahun 2027.</div>
+            <div class="card-quick-pills" style="margin-top:0;">
+              <button class="quick-pill primary" onclick="openIuran()">Buka Tabel</button>
+              <button class="quick-pill" onclick="openIuran(true)">Cari Nama</button>
             </div>
           </div>
-          <div class="status-banner sb-keuangan" onclick="openKeuangan()">
-            <div class="sb-top"><span class="sb-tag">Kas Organisasi</span><span>↗</span></div>
-            <div>
-              <div class="sb-title">Rekap Keuangan</div>
-              <div class="sb-desc">Saldo: ${formatRp(saldo)}</div>
+
+          <div class="service-detail-card">
+            <div class="sdc-banner sb-keuangan" onclick="openKeuangan()">
+              <div class="sb-top"><span class="sb-tag">Kas Organisasi</span><span>${keuangan.length} Transaksi ↗</span></div>
+              <div>
+                <div class="sb-title">${formatRp(saldo)}</div>
+                <div class="sb-desc">Saldo kas aktif PD IPARI</div>
+              </div>
+            </div>
+            <div class="sdc-meta">
+              Masuk: <strong style="color:var(--success);">+${formatRp(totalMasuk)}</strong><br>
+              Keluar: <strong style="color:var(--danger);">-${formatRp(totalKeluar)}</strong>
+            </div>
+            <div class="card-quick-pills" style="margin-top:0;">
+              <button class="quick-pill primary" onclick="openKeuangan()">Buku Kas</button>
+              <button class="quick-pill" onclick="shareText('Update Saldo Kas PD IPARI Bangkalan: ${formatRp(saldo)}')">Bagikan Info</button>
             </div>
           </div>
         </div>
 
         <div class="post-actions">
           <div class="action-icons">
-            <button class="react-btn ${iuranLiked ? 'liked' : ''}" data-base="64" onclick="toggleLike('post-iuran', this)">
+            <button class="react-btn ${iuranLiked ? 'liked' : ''}" data-base="89" onclick="toggleLike('post-iuran', this)">
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <span class="like-count">${64 + (iuranLiked ? 1 : 0)}</span>
+              <span class="like-count">${89 + (iuranLiked ? 1 : 0)}</span>
+            </button>
+            <button class="react-btn ${S.saves['post-iuran'] ? 'bookmarked' : ''}" onclick="toggleSave('post-iuran', this, 'Update Layanan')">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             </button>
           </div>
-          <span class="text-muted" style="font-size:11.5px;">Ketuk kartu untuk melihat detail</span>
+          <span class="text-muted" style="font-size:11.5px;">Transparansi & Jadwal Rutin</span>
         </div>
       </article>
 
-      <!-- 3. GALERI MENU & MOMEN (Gaya 2-Kolom Trending Loops) -->
+      <!-- 3. STATUS AGENDA TERDEKAT -->
+      <article class="social-card">
+        <div class="post-header">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#ea580c,#f59e0b);">AG</div>
+          <div class="post-author">
+            <div class="post-author-row"><span>Agenda iparibangkalan</span>${VERIFIED_SVG}</div>
+            <div class="post-sub">${kegiatan.length} agenda kegiatan terdaftar</div>
+          </div>
+          <button class="post-pill-btn soft" data-go="kegiatan">Semua</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${upcomingAgendas.length ? upcomingAgendas.map(x => `
+            <div class="agenda-feed-item">
+              <div class="agenda-date-box"><span>📅</span></div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:2px;">
+                  <span style="font-weight:700; font-size:13.5px;">${esc(x.nama)}</span>
+                  <span class="badge-pill badge-polres" style="font-size:10px;">${esc(x.kategori || 'Umum')}</span>
+                </div>
+                <div class="text-muted" style="font-size:12px;">${esc(x.tanggal || '-')} ${x.waktu ? `• ${esc(x.waktu)}` : ''} • 📍 ${esc(x.lokasi || '-')}</div>
+              </div>
+            </div>
+          `).join('') : '<div class="text-muted">Belum ada agenda kegiatan.</div>'}
+        </div>
+
+        <div class="card-quick-pills">
+          <button class="quick-pill primary" data-go="kegiatan">Lihat Semua Agenda</button>
+          <button class="quick-pill" onclick="openBinrohtal('rutan')">Jadwal Rutan</button>
+          <button class="quick-pill" onclick="openBinrohtal('polres')">Jadwal Polres</button>
+        </div>
+
+        <div class="post-actions">
+          <div class="action-icons">
+            <button class="react-btn ${agendaLiked ? 'liked' : ''}" data-base="52" onclick="toggleLike('post-agenda', this)">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span class="like-count">${52 + (agendaLiked ? 1 : 0)}</span>
+            </button>
+            <button class="react-btn" onclick="shareText('Agenda Kegiatan PD IPARI Kab. Bangkalan (${kegiatan.length} agenda)')">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <span class="text-muted" style="font-size:11.5px;">Update Jadwal Resmi</span>
+        </div>
+      </article>
+
+      <!-- 4. GALERI 6 CARD DENGAN FOTO COVER + GRADIENT OVERLAY + MENU BAWAH -->
       <article class="social-card">
         <div class="section-row">
           <div>
-            <h3>Galeri & Fitur Utama</h3>
-            <p class="text-muted" style="font-size:12px;">Eksplorasi direktori, ibadah, dan arsip dokumen</p>
+            <h3>Galeri Fitur @iparibangkalan</h3>
+            <p class="text-muted" style="font-size:12px;">Setiap kartu dilengkapi pintasan fungsi relevan</p>
           </div>
-          <button class="post-pill-btn soft" data-go="unduhan">Unduh MP3</button>
+          <button class="post-pill-btn soft" data-go="unduhan">Pusat Unduhan</button>
         </div>
 
         <div class="gallery-grid">
           <div class="gallery-card-wrap">
-            <div class="gallery-card" style="background:linear-gradient(135deg,#0284c7,#2563eb);" data-go="alquran">
-              <div class="gc-handle"><span>@alquran.digital</span></div>
+            <div class="gallery-card" style="background:linear-gradient(135deg,#0284c7,#1d4ed8); --gc-overlay:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(29,78,216,0.38) 50%, rgba(15,23,42,0.90) 100%);" data-go="alquran">
+              <img src="${esc(covers.alquran)}" class="bg-photo" alt="Al-Qur'an Digital" loading="lazy" onerror="this.style.display='none'">
+              <svg class="gc-watermark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h9a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/><path d="M20 4h-4a3 3 0 0 0-3 3v14h4a3 3 0 0 0 3-3z"/></svg>
+              <div class="gc-top">
+                <div class="gc-handle"><span>@alquran.digital</span></div>
+                <span class="gc-count">30 Juz</span>
+              </div>
               <div>
                 <div class="gc-title">Al-Qur'an Digital</div>
-                <div class="gc-sub">Mushaf & 5 Qari Murottal</div>
+                <div class="gc-sub">Mushaf Kemenag & 5 Qari</div>
               </div>
             </div>
-            <div class="gc-react-bar">
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">📖 30 Juz</button>
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">🎧 Audio</button>
+            <div class="gc-footer-actions">
+              <div class="gc-mini-pills">
+                <button class="gc-pill-btn" onclick="openQuranTab('surah')">Per Surat</button>
+                <button class="gc-pill-btn" onclick="openQuranTab('juz')">Per Juz</button>
+              </div>
+              <button class="gc-save-btn ${S.saves['gc-quran'] ? 'saved' : ''}" onclick="toggleSave('gc-quran', this, 'Al-Qur\\'an Digital')" title="Simpan">🔖</button>
             </div>
           </div>
 
           <div class="gallery-card-wrap">
-            <div class="gallery-card" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);" data-go="pengurus">
-              <div class="gc-handle"><span>@struktur.ipari</span></div>
+            <div class="gallery-card" style="background:linear-gradient(135deg,#4f46e5,#7c3aed); --gc-overlay:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(109,40,217,0.38) 50%, rgba(15,23,42,0.90) 100%);" data-go="pengurus">
+              <img src="${esc(covers.pengurus)}" class="bg-photo" alt="Pengurus" loading="lazy" onerror="this.style.display='none'">
+              <svg class="gc-watermark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2.5 20c1-3.4 3.6-5 6.5-5s5.5 1.6 6.5 5"/><circle cx="17" cy="9" r="2.4"/></svg>
+              <div class="gc-top">
+                <div class="gc-handle"><span>@pengurus</span></div>
+                <span class="gc-count">${bidang.length} Bidang</span>
+              </div>
               <div>
                 <div class="gc-title">Pengurus & Bidang</div>
-                <div class="gc-sub">Dewan, Inti & Seksi</div>
+                <div class="gc-sub">${pengurus.length} Posisi & Tupoksi</div>
               </div>
             </div>
-            <div class="gc-react-bar">
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">✨ Struktur</button>
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">📋 Tupoksi</button>
+            <div class="gc-footer-actions">
+              <div class="gc-mini-pills">
+                <button class="gc-pill-btn" data-go="pengurus">Struktur</button>
+                <button class="gc-pill-btn" data-go="cari">Cari</button>
+              </div>
+              <button class="gc-save-btn ${S.saves['gc-pengurus'] ? 'saved' : ''}" onclick="toggleSave('gc-pengurus', this, 'Pengurus')" title="Simpan">🔖</button>
             </div>
           </div>
 
           <div class="gallery-card-wrap">
-            <div class="gallery-card" style="background:linear-gradient(135deg,#0d9488,#059669);" data-go="kua">
-              <div class="gc-handle"><span>@kua.bangkalan</span></div>
+            <div class="gallery-card" style="background:linear-gradient(135deg,#0d9488,#059669); --gc-overlay:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(13,148,136,0.40) 50%, rgba(15,23,42,0.90) 100%);" data-go="kua">
+              <img src="${esc(covers.kua)}" class="bg-photo" alt="Tempat Tugas" loading="lazy" onerror="this.style.display='none'">
+              <svg class="gc-watermark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <div class="gc-top">
+                <div class="gc-handle"><span>@kua.bangkalan</span></div>
+                <span class="gc-count">${stats.kua} Unit</span>
+              </div>
               <div>
                 <div class="gc-title">Tempat Tugas</div>
-                <div class="gc-sub">${stats.kua} KUA & Unit Kerja</div>
+                <div class="gc-sub">Sebaran KUA Kec. Bangkalan</div>
               </div>
             </div>
-            <div class="gc-react-bar">
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">📍 ${stats.kua} KUA</button>
+            <div class="gc-footer-actions">
+              <div class="gc-mini-pills">
+                <button class="gc-pill-btn" data-go="kua">Daftar KUA</button>
+                <button class="gc-pill-btn" onclick="S.memberMode='kecamatan'; navigate('cari');">Filter Kec.</button>
+              </div>
+              <button class="gc-save-btn ${S.saves['gc-kua'] ? 'saved' : ''}" onclick="toggleSave('gc-kua', this, 'Tempat Tugas')" title="Simpan">🔖</button>
             </div>
           </div>
 
           <div class="gallery-card-wrap">
-            <div class="gallery-card" style="background:linear-gradient(135deg,#ea580c,#f59e0b);" data-go="kegiatan">
-              <div class="gc-handle"><span>@agenda.ipari</span></div>
+            <div class="gallery-card" style="background:linear-gradient(135deg,#ea580c,#f59e0b); --gc-overlay:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(234,88,12,0.38) 50%, rgba(15,23,42,0.90) 100%);" data-go="kegiatan">
+              <img src="${esc(covers.kegiatan)}" class="bg-photo" alt="Agenda Kegiatan" loading="lazy" onerror="this.style.display='none'">
+              <svg class="gc-watermark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              <div class="gc-top">
+                <div class="gc-handle"><span>@agenda.ipari</span></div>
+                <span class="gc-count">${kegiatan.length} Acara</span>
+              </div>
               <div>
                 <div class="gc-title">Agenda Kegiatan</div>
-                <div class="gc-sub">${nextAgenda ? esc(nextAgenda.nama) : `${stats.kegiatan} Agenda`}</div>
+                <div class="gc-sub">Rakor, Rapat & Binrohtal</div>
               </div>
             </div>
-            <div class="gc-react-bar">
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">📅 ${stats.kegiatan} Acara</button>
+            <div class="gc-footer-actions">
+              <div class="gc-mini-pills">
+                <button class="gc-pill-btn" data-go="kegiatan">Semua</button>
+                <button class="gc-pill-btn" onclick="openBinrohtal('rutan')">Rutan</button>
+                <button class="gc-pill-btn" onclick="openBinrohtal('polres')">Polres</button>
+              </div>
+              <button class="gc-save-btn ${S.saves['gc-kegiatan'] ? 'saved' : ''}" onclick="toggleSave('gc-kegiatan', this, 'Agenda')" title="Simpan">🔖</button>
             </div>
           </div>
 
           <div class="gallery-card-wrap">
-            <div class="gallery-card" style="background:linear-gradient(135deg,#0891b2,#2563eb);" data-go="unduhan">
-              <div class="gc-handle"><span>@arsip.mp3</span></div>
+            <div class="gallery-card" style="background:linear-gradient(135deg,#0891b2,#2563eb); --gc-overlay:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(8,145,178,0.40) 50%, rgba(15,23,42,0.90) 100%);" data-go="unduhan">
+              <img src="${esc(covers.unduhan)}" class="bg-photo" alt="Pusat Unduhan" loading="lazy" onerror="this.style.display='none'">
+              <svg class="gc-watermark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <div class="gc-top">
+                <div class="gc-handle"><span>@arsip.mp3</span></div>
+                <span class="gc-count">${unduhan.length + 1} File</span>
+              </div>
               <div>
                 <div class="gc-title">Pusat Unduhan</div>
-                <div class="gc-sub">SK, Dokumen & Lagu MP3</div>
+                <div class="gc-sub">SK, Dokumen & Lagu IPARI</div>
               </div>
             </div>
-            <div class="gc-react-bar">
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">🎵 MP3 IPARI</button>
+            <div class="gc-footer-actions">
+              <div class="gc-mini-pills">
+                <button class="gc-pill-btn" id="btn-galeri-lagu" onclick="toggleBgm()">${(S.bgm.playing && !bgmEl.paused) ? '⏸ Jeda Lagu' : '▶ Putar Lagu'}</button>
+                <button class="gc-pill-btn" data-go="unduhan">Unduh MP3</button>
+              </div>
+              <button class="gc-save-btn ${S.saves['gc-unduhan'] ? 'saved' : ''}" onclick="toggleSave('gc-unduhan', this, 'Unduhan')" title="Simpan">🔖</button>
             </div>
           </div>
 
           <div class="gallery-card-wrap">
-            <div class="gallery-card" style="background:linear-gradient(135deg,#475569,#1e293b);" data-go="surat">
-              <div class="gc-handle"><span>@layanan.surat</span></div>
+            <div class="gallery-card" style="background:linear-gradient(135deg,#475569,#1e293b); --gc-overlay:linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(51,65,85,0.42) 50%, rgba(15,23,42,0.92) 100%);" data-go="surat">
+              <img src="${esc(covers.surat)}" class="bg-photo" alt="Surat Otomatis" loading="lazy" onerror="this.style.display='none'">
+              <svg class="gc-watermark" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <div class="gc-top">
+                <div class="gc-handle"><span>@layanan.surat</span></div>
+                <span class="gc-count">Info</span>
+              </div>
               <div>
                 <div class="gc-title">Surat Otomatis</div>
-                <div class="gc-sub">Dalam Pemeliharaan</div>
+                <div class="gc-sub">Status: Maintenance</div>
               </div>
             </div>
-            <div class="gc-react-bar">
-              <button class="emoji-chip" onclick="this.classList.toggle('active')">🛠️ Segera</button>
+            <div class="gc-footer-actions">
+              <div class="gc-mini-pills">
+                <button class="gc-pill-btn" data-go="surat">Cek Status</button>
+                <button class="gc-pill-btn" data-go="profil">Kontak</button>
+              </div>
+              <button class="gc-save-btn ${S.saves['gc-surat'] ? 'saved' : ''}" onclick="toggleSave('gc-surat', this, 'Surat')" title="Simpan">🔖</button>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 4. CARD TAMBAH TEMAN (Rekan Penyuluh) -->
+      <!-- 5. CARD TAMBAH TEMAN PENYULUH -->
       <article class="social-card">
         <div class="section-row">
           <div>
             <h3>Tambah Teman Penyuluh</h3>
-            <p class="text-muted" style="font-size:12px;">Kenali dan hubungi sesama penyuluh Bangkalan</p>
+            <p class="text-muted" style="font-size:12px;">${S.friends.length} teman tersimpan • Ketuk foto untuk profil & WA</p>
           </div>
           <button class="post-pill-btn soft" data-go="cari">Cari Semua</button>
         </div>
@@ -1345,6 +1563,11 @@ function viewBeranda() {
               </div>
             `;
           }).join('')}
+        </div>
+        <div class="card-quick-pills">
+          <button class="quick-pill primary" onclick="S.memberMode='struktur'; navigate('cari');">Struktur & Bidang</button>
+          <button class="quick-pill" onclick="S.memberMode='kecamatan'; navigate('cari');">1. Per Kecamatan</button>
+          <button class="quick-pill" onclick="S.memberMode='abjad'; navigate('cari');">2. Urut Abjad (Semua)</button>
         </div>
       </article>
 
@@ -1424,7 +1647,7 @@ function viewBeranda() {
   calEl.innerHTML = calHTML;
 }
 
-// ==================== HALAMAN CARI & TAMBAH TEMAN (Ala Screen 2 & 3) ====================
+// ==================== HALAMAN CARI & TAMBAH TEMAN ====================
 function viewCari() {
   const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
   const kuaList = [...new Set([...(Array.isArray(S.data.kua) ? S.data.kua.map(k => k.nama) : []), ...anggota.map(a => a.kua)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
@@ -1435,7 +1658,7 @@ function viewCari() {
         <div class="section-row" style="margin-bottom:12px;">
           <div>
             <h2>Cari & Tambah Teman</h2>
-            <p class="text-muted" style="font-size:12px;">Struktur & Bidang diutamakan, ketik untuk cari semua penyuluh</p>
+            <p class="text-muted" style="font-size:12px;">Struktur & Bidang dulu, ketik untuk cari semua penyuluh</p>
           </div>
           <span class="badge-pill" id="cari-count">0 orang</span>
         </div>
@@ -1485,7 +1708,7 @@ function openModal(html, wide = false) {
 }
 $('#modal-overlay').onclick = (e) => { if (e.target.id === 'modal-overlay') $('#modal-overlay').classList.remove('active'); };
 
-function openBinrohtal(defaultLoc = 'semua') {
+function openBinrohtal(defaultLoc = 'semua', focusSearch = false) {
   openModal(`
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
       <div>
@@ -1546,9 +1769,10 @@ function openBinrohtal(defaultLoc = 'semua') {
   });
   $('#binrohtal-search').oninput = renderList;
   renderList();
+  if (focusSearch) setTimeout(() => $('#binrohtal-search')?.focus(), 180);
 }
 
-function openIuran() {
+function openIuran(focusSearch = false) {
   const MONTHS = [['jan','Jan'],['feb','Feb'],['mar','Mar'],['apr','Apr'],['mei','Mei'],['jun','Jun'],['jul','Jul'],['ags','Ags'],['sep','Sep'],['okt','Okt'],['nov','Nov'],['des','Des']];
   openModal(`
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1596,6 +1820,7 @@ function openIuran() {
   };
   $('#iuran-search').oninput = renderTable;
   renderTable();
+  if (focusSearch) setTimeout(() => $('#iuran-search')?.focus(), 180);
 }
 
 function openKeuangan() {
@@ -1676,9 +1901,7 @@ function openKUA(id) {
     <h2 style="font-size:19px; margin-bottom:4px;">${esc(k.nama)}</h2>
     <p class="text-muted" style="margin-bottom:16px;">${esc(k.alamat || 'Kabupaten Bangkalan')}</p>
     <div style="font-weight:700; margin-bottom:10px;">Daftar Penyuluh (${members.length})</div>
-    <div class="thread-list">
-      ${members.map(m => threadRowHTML(m, null)).join('') || '<div class="text-muted">Belum ada data penyuluh.</div>'}
-    </div>
+    <div class="thread-list">${members.map(m => threadRowHTML(m, null)).join('') || '<div class="text-muted">Belum ada data penyuluh.</div>'}</div>
   `);
 }
 
@@ -1766,7 +1989,7 @@ function viewProfil() {
       <div class="social-card" style="margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
         <div style="display:flex; align-items:center; gap:12px;">
           <img src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" style="width:54px; height:54px; border-radius:50%; background:#fff; padding:4px; border:1px solid var(--border-hair);" referrerpolicy="no-referrer">
-          <div><h2>PD IPARI Bangkalan</h2><p class="text-muted">Portal Resmi Penyuluh Agama</p></div>
+          <div><div style="display:flex; align-items:center; gap:5px;"><h2>iparibangkalan</h2>${VERIFIED_SVG}</div><p class="text-muted">Portal Resmi PD IPARI Kab. Bangkalan</p></div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="post-pill-btn soft" data-go="pengurus">Pengurus</button>
