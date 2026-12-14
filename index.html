@@ -24,7 +24,7 @@
   --glass-bg: rgba(255, 255, 255, 0.65); --glass-border: rgba(255, 255, 255, 0.9);
   --glass-hover: rgba(255, 255, 255, 0.9); --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
   --primary: #007aff; --success: #34c759; --warning: #ff9f0a; --danger: #ff3b30;
-  --purple: #af52de; --teal: #30b0c7;
+  --purple: #af52de; --teal: #30b0c7; --slate: #64748b;
   --radius-lg: 24px; --radius-md: 16px; --radius-sm: 12px; --radius-pill: 999px;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-ar: 'Amiri', serif;
@@ -62,6 +62,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .text-muted { font-size: 13px; color: var(--txt-muted); font-weight: 500; }
 .fade-in { animation: fadeIn 0.4s var(--ease); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 1024px) { .desktop-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; } }
 .top-header {
@@ -100,6 +101,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .bento-card:active { transform: scale(0.97); }
 .bento-card.span-2 { grid-column: span 2; }
 .card-blue { background: linear-gradient(135deg, #007aff, #00c6ff); color: white; }
+.card-indigo { background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: white; }
 .card-orange { background: linear-gradient(135deg, #ff9500, #ff5e00); color: white; }
 .card-purple { background: linear-gradient(135deg, #af52de, #5e5ce6); color: white; }
 .card-emerald { background: linear-gradient(135deg, #10b981, #059669); color: white; }
@@ -173,8 +175,15 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .modal-overlay.active { opacity: 1; pointer-events: auto; }
 @media (min-width: 768px) { .modal-overlay { align-items: center; } }
 .modal-content { background: var(--bg-app); width: 100%; max-width: 600px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 24px; max-height: 85vh; overflow-y: auto; transform: translateY(100%); transition: transform 0.3s var(--spring); }
-@media (min-width: 768px) { .modal-content { border-radius: var(--radius-lg); transform: translateY(20px) scale(0.95); } }
+@media (min-width: 768px) { .modal-content { border-radius: var(--radius-lg); transform: translateY(20px) scale(0.95); } .modal-content.modal-wide { max-width: 920px; } }
 .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+.badge-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; background: var(--glass-border); }
+.badge-rutan { background: rgba(175, 82, 222, 0.16); color: var(--purple); }
+.badge-polres { background: rgba(0, 122, 255, 0.16); color: var(--primary); }
+.iuran-dot { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; font-size: 12px; font-weight: 800; }
+.iuran-dot.paid { background: rgba(52, 199, 89, 0.18); color: var(--success); }
+.iuran-dot.unpaid { background: var(--glass-border); color: var(--txt-muted); opacity: 0.55; }
+.sticky-col { position: sticky; left: 0; background: var(--bg-app); z-index: 2; box-shadow: 2px 0 6px rgba(0,0,0,0.04); }
 .chip-btn { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; background: var(--glass-border); transition: all 0.2s; display: inline-block; text-align: center; }
 .chip-btn.active { background: var(--primary); color: white; }
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-around; padding: 10px 10px 20px 10px; background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-top: 1px solid var(--glass-border); transform: translateY(100%); transition: transform 0.4s var(--spring); }
@@ -304,7 +313,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
-const CACHE_KEY = 'ipari_data_v13'; // Naikkan versi cache
+const CACHE_KEY = 'ipari_data_v14';
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
 
@@ -359,8 +368,9 @@ function init() {
 
   $('#btn-theme').onclick = () => setTheme(S.theme === 'dark' ? 'light' : 'dark');
   $('#btn-refresh').onclick = (e) => {
-    e.currentTarget.querySelector('svg').style.animation = 'spin 1s linear infinite';
-    fetchData(true).finally(() => e.currentTarget.querySelector('svg').style.animation = '');
+    const svg = e.currentTarget.querySelector('svg');
+    svg.style.animation = 'spin 1s linear infinite';
+    fetchData(true).finally(() => svg.style.animation = '');
   };
 
   window.addEventListener('hashchange', () => {
@@ -392,7 +402,7 @@ function setTheme(t) {
 async function fetchData(force = false) {
   if (!force) {
     const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) { try { S.data = JSON.parse(cached); render(); checkAnnouncements(); } catch(e) {} }
+    if (cached) { try { S.data = JSON.parse(cached); render(); } catch(e) {} }
   }
   try {
     const res = await fetch(GAS_API_URL + (force ? '?action=refresh' : ''));
@@ -401,21 +411,14 @@ async function fetchData(force = false) {
     try { json = JSON.parse(text); } catch (err) { throw new Error("API GAS tidak mengembalikan JSON."); }
     const fetchedData = json.data || json;
     if (!fetchedData.profil) throw new Error("Format data profil tidak ditemukan.");
-    
-    const oldAnnCount = S.data?.pengumuman?.length || 0;
-    const newAnnCount = fetchedData.pengumuman?.length || 0;
-    if (newAnnCount > oldAnnCount) {
-      localStorage.removeItem('dismissed_ann'); 
-    }
 
     S.data = fetchedData;
     localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
     render();
-    checkAnnouncements();
   } catch (e) {
     console.error('Fetch error:', e);
     if (!S.data) {
-        $('#app').innerHTML = `<div class="glass-panel" style="padding:24px; text-align:center;"><h3 style="color:var(--danger); margin-bottom:8px;">Gagal Memuat Data</h3><p class="text-muted">${esc(e.message)}</p><button class="chip-btn" style="background:var(--primary); color:white; margin-top:16px;" onclick="location.reload()">Muat Ulang</button></div>`;
+      $('#app').innerHTML = `<div class="glass-panel" style="padding:24px; text-align:center;"><h3 style="color:var(--danger); margin-bottom:8px;">Gagal Memuat Data</h3><p class="text-muted">${esc(e.message)}</p><button class="chip-btn" style="background:var(--primary); color:white; margin-top:16px;" onclick="location.reload()">Muat Ulang</button></div>`;
     }
   }
 }
@@ -472,31 +475,22 @@ function viewBeranda() {
   const p = S.data.profil || {};
   const stats = S.data.stats || { anggota: 0, kua: 0, kegiatan: 0 };
   const anggota = Array.isArray(S.data.anggota) ? S.data.anggota : [];
-  const allAnn = Array.isArray(S.data.pengumuman) ? S.data.pengumuman : [];
-  const pengumuman = allAnn.filter(a => String(a.Status || '').toLowerCase() === 'aktif');
+  const iuran = Array.isArray(S.data.iuran) ? S.data.iuran : [];
+  const jadwalRutin = Array.isArray(S.data.jadwalRutin) ? S.data.jadwalRutin : [];
+  const rutanCount = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('rutan')).length;
+  const polresCount = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('polres')).length;
   const maskot = p['Maskot'] || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
 
-  let saldo = 0, masuk = 0, keluar = 0;
+  let saldo = 0;
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
   keuangan.forEach(k => {
     let rawNominal = getKValue(k, ['jumlah', 'nominal', 'jumlah (rp)']) || 0;
     if (typeof rawNominal === 'string') rawNominal = Number(rawNominal.replace(/[^0-9.-]+/g,""));
     const nominal = Number(rawNominal) || 0;
     const jenis = (getKValue(k, ['jenis', 'jenis (pemasukan iuran / pemasukan lain / pengeluaran)']) || '').toLowerCase();
-    if (jenis.includes('pemasukan')) { saldo += nominal; masuk += nominal; }
-    else if (jenis.includes('pengeluaran')) { saldo -= nominal; keluar += nominal; }
+    if (jenis.includes('pemasukan')) saldo += nominal;
+    else if (jenis.includes('pengeluaran')) saldo -= nominal;
   });
-
-  const latestAnn = pengumuman.length > 0 ? pengumuman[pengumuman.length - 1] : null;
-  const annCardHTML = latestAnn ? `
-    <div class="bento-card card-yellow span-2" onclick="showAnnouncementById('${esc(latestAnn.ID || latestAnn.Judul)}')">
-      <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
-      <div>
-        <div class="bento-title" style="color:#422006;">📢 Pengumuman</div>
-        <div class="bento-desc" style="color:#422006; font-weight:700; line-clamp:2;">${esc(latestAnn.Judul)}</div>
-      </div>
-    </div>
-  ` : '';
 
   const sidebarHTML = `
     <div class="sidebar">
@@ -551,7 +545,13 @@ function viewBeranda() {
             <div class="bento-desc">Mushaf, Terjemah & Murottal</div>
           </div>
         </div>
-        ${annCardHTML}
+        <div class="bento-card card-indigo span-2" onclick="openIuran()">
+          <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
+          <div>
+            <div class="bento-title">Update Iuran 2027</div>
+            <div class="bento-desc">Rekap Iuran Bulanan Jan–Des • ${iuran.length} Anggota</div>
+          </div>
+        </div>
         <div class="bento-card card-gray" data-go="pengurus">
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2.5 20c1-3.4 3.6-5 6.5-5s5.5 1.6 6.5 5"/><circle cx="17" cy="9" r="2.4"/></svg></div>
           <div>
@@ -579,6 +579,20 @@ function viewBeranda() {
             <div class="bento-title">Rekap Keuangan</div>
             <div class="bento-desc" style="font-size:14px; font-weight:700;">Saldo: ${formatRp(saldo)}</div>
             <button style="margin-top:8px; background:rgba(255,255,255,0.2); padding:6px 12px; border-radius:12px; font-size:11px; font-weight:bold; color:white; border:none; cursor:pointer;">Lihat Detail</button>
+          </div>
+        </div>
+        <div class="bento-card card-purple" onclick="openBinrohtal('rutan')">
+          <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <div class="bento-title">Binrohtal Rutan</div>
+            <div class="bento-desc">${rutanCount} Jadwal Petugas</div>
+          </div>
+        </div>
+        <div class="bento-card card-yellow" onclick="openBinrohtal('polres')">
+          <div class="bento-icon" style="background:rgba(66,32,6,0.12);"><svg style="color:#422006;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div>
+            <div class="bento-title" style="color:#422006;">Binrohtal Polres</div>
+            <div class="bento-desc" style="color:#422006;">${polresCount} Jadwal Petugas</div>
           </div>
         </div>
         <div class="bento-card card-teal" data-go="unduhan">
@@ -668,49 +682,141 @@ function viewBeranda() {
   calEl.innerHTML = calHTML;
 }
 
-function checkAnnouncements() {
-  const allAnn = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
-  const pengumuman = allAnn.filter(a => String(a.Status || '').toLowerCase() === 'aktif');
-  if (pengumuman.length === 0) return;
-  const latestAnn = pengumuman[pengumuman.length - 1];
-  const annId = latestAnn.ID || latestAnn.Judul;
-  const dismissed = JSON.parse(localStorage.getItem('dismissed_ann') || '[]');
-  if (dismissed.includes(annId)) return;
-  setTimeout(() => { showAnnouncementById(annId); }, 1500);
+function openModal(html, wide = false) {
+  const mc = $('#modal-content');
+  mc.classList.toggle('modal-wide', wide);
+  mc.innerHTML = html;
+  $('#modal-overlay').classList.add('active');
 }
-
-function showAnnouncementById(id) {
-  const allAnn = Array.isArray(S.data?.pengumuman) ? S.data.pengumuman : [];
-  const ann = allAnn.find(p => (p.ID || p.Judul) === id);
-  if (ann) showAnnouncement(ann.Judul, ann.Isi, id);
-}
-
-function showAnnouncement(judul, isi, id = null) {
-  openModal(`
-    <div style="text-align:center; margin-bottom:16px;">
-      <div style="width:60px; height:60px; border-radius:50%; background:rgba(250, 204, 21, 0.2); color:#eab308; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">
-        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-      </div>
-      <h2 style="font-size:20px; line-height:1.3;">${esc(judul)}</h2>
-    </div>
-    <div style="font-size:15px; line-height:1.6; color:var(--txt-main); margin-bottom:24px;">${esc(isi)}</div>
-    <button onclick="closeAnnouncement('${esc(id)}')" style="width:100%; padding:14px; border-radius:12px; background:var(--primary); color:white; font-weight:700; font-size:15px;">Mengerti & Tutup</button>
-  `);
-}
-
-function closeAnnouncement(id) {
-  $('#modal-overlay').classList.remove('active');
-  if (id && id !== 'null') {
-    let dismissed = JSON.parse(localStorage.getItem('dismissed_ann') || '[]');
-    if (!dismissed.includes(id)) {
-      dismissed.push(id);
-      localStorage.setItem('dismissed_ann', JSON.stringify(dismissed));
-    }
-  }
-}
-
-function openModal(html) { $('#modal-content').innerHTML = html; $('#modal-overlay').classList.add('active'); }
 $('#modal-overlay').onclick = (e) => { if (e.target.id === 'modal-overlay') $('#modal-overlay').classList.remove('active'); };
+
+function openBinrohtal(defaultLoc = 'semua') {
+  openModal(`
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:4px;">Jadwal Binrohtal</h2>
+        <p class="text-muted">Pembinaan Rohani & Mental di Rutan dan Polres Bangkalan</p>
+      </div>
+      <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px;">
+      <div class="segmented-control" id="binrohtal-tabs">
+        <button class="${defaultLoc === 'semua' ? 'active' : ''}" data-loc="semua">Semua</button>
+        <button class="${defaultLoc === 'rutan' ? 'active' : ''}" data-loc="rutan">Rutan</button>
+        <button class="${defaultLoc === 'polres' ? 'active' : ''}" data-loc="polres">Polres</button>
+      </div>
+      <div class="search-box" style="flex:1; min-width:200px;">
+        <input type="search" id="binrohtal-search" placeholder="Cari petugas atau tanggal...">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+    </div>
+
+    <div id="binrohtal-list" style="display:flex; flex-direction:column; gap:10px; max-height:58vh; overflow-y:auto;"></div>
+  `, true);
+
+  let activeLoc = defaultLoc;
+  const renderList = () => {
+    const q = ($('#binrohtal-search')?.value || '').toLowerCase();
+    const list = Array.isArray(S.data?.jadwalRutin) ? S.data.jadwalRutin : [];
+    const filtered = list.filter(item => {
+      const lok = String(item.lokasi || '').toLowerCase();
+      const matchLoc = activeLoc === 'semua' || lok.includes(activeLoc);
+      const matchText = !q || `${item.tanggal} ${item.lokasi} ${item.petugas} ${item.id}`.toLowerCase().includes(q);
+      return matchLoc && matchText;
+    });
+
+    $('#binrohtal-list').innerHTML = filtered.length ? filtered.map(j => {
+      const lokLower = String(j.lokasi || '').toLowerCase();
+      const badgeCls = lokLower.includes('rutan') ? 'badge-rutan' : (lokLower.includes('polres') ? 'badge-polres' : '');
+      return `
+        <div class="glass-panel" style="padding:14px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="badge-pill ${badgeCls}">${esc(j.lokasi || '-')}</span>
+              ${j.id ? `<span class="text-muted" style="font-size:11px;">#${esc(j.id)}</span>` : ''}
+            </div>
+            <div style="font-weight:700; font-size:15px;">👤 ${esc(j.petugas || 'Belum ditentukan')}</div>
+          </div>
+          <div class="text-muted" style="font-weight:600; font-size:13px;">📅 ${esc(j.tanggal || '-')}</div>
+        </div>
+      `;
+    }).join('') : `<div class="text-muted" style="text-align:center; padding:24px;">Tidak ada jadwal Binrohtal ditemukan.</div>`;
+  };
+
+  $$('#binrohtal-tabs button').forEach(btn => {
+    btn.onclick = () => {
+      activeLoc = btn.dataset.loc;
+      $$('#binrohtal-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+      renderList();
+    };
+  });
+  $('#binrohtal-search').oninput = renderList;
+  renderList();
+}
+
+function openIuran() {
+  const MONTHS = [
+    ['jan','Jan'],['feb','Feb'],['mar','Mar'],['apr','Apr'],
+    ['mei','Mei'],['jun','Jun'],['jul','Jul'],['ags','Ags'],
+    ['sep','Sep'],['okt','Okt'],['nov','Nov'],['des','Des']
+  ];
+
+  openModal(`
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:4px;">Update Iuran 2027</h2>
+        <p class="text-muted">Status pembayaran iuran bulanan anggota (Januari – Desember)</p>
+      </div>
+      <button onclick="document.getElementById('modal-overlay').classList.remove('active')" style="background:var(--glass-border); width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
+    </div>
+
+    <div class="search-box" style="margin-bottom:14px;">
+      <input type="search" id="iuran-search" placeholder="Cari nama atau ID anggota...">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+
+    <div style="overflow-x:auto; max-height:58vh; border:1px solid var(--glass-border); border-radius:var(--radius-md);">
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead style="background:var(--glass-border); position:sticky; top:0; z-index:10;">
+          <tr>
+            <th class="sticky-col" style="padding:10px 12px; text-align:left; font-weight:800; min-width:170px;">Nama Anggota</th>
+            ${MONTHS.map(([, label]) => `<th style="padding:10px 6px; text-align:center; font-weight:700;">${label}</th>`).join('')}
+            <th style="padding:10px 10px; text-align:center; font-weight:800;">Total</th>
+          </tr>
+        </thead>
+        <tbody id="iuran-tbody"></tbody>
+      </table>
+    </div>
+  `, true);
+
+  const renderTable = () => {
+    const q = ($('#iuran-search')?.value || '').toLowerCase();
+    const data = Array.isArray(S.data?.iuran) ? S.data.iuran : [];
+    const filtered = data.filter(r => !q || String(r.nama || '').toLowerCase().includes(q) || String(r.id || '').toLowerCase().includes(q));
+
+    $('#iuran-tbody').innerHTML = filtered.length ? filtered.map(r => {
+      const b = r.bulan || {};
+      const countPaid = MONTHS.filter(([k]) => b[k]).length;
+      return `
+        <tr style="border-bottom:1px solid var(--glass-border);">
+          <td class="sticky-col" style="padding:10px 12px; font-weight:600;">${esc(r.nama)}</td>
+          ${MONTHS.map(([k]) => `
+            <td style="padding:8px 6px; text-align:center;">
+              <span class="iuran-dot ${b[k] ? 'paid' : 'unpaid'}">${b[k] ? '✓' : '·'}</span>
+            </td>
+          `).join('')}
+          <td style="padding:8px 10px; text-align:center; font-weight:800; color:var(--primary); white-space:nowrap;">
+            ${esc(r.total || `${countPaid} Bln`)}
+          </td>
+        </tr>
+      `;
+    }).join('') : `<tr><td colspan="14" class="text-muted" style="text-align:center; padding:24px;">Data iuran belum tersedia atau tidak ditemukan.</td></tr>`;
+  };
+
+  $('#iuran-search').oninput = renderTable;
+  renderTable();
+}
 
 function openKeuangan() {
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
@@ -765,7 +871,7 @@ function openKeuangan() {
         <tbody>${rows || '<tr><td colspan="5" style="text-align: center; padding: 20px;" class="text-muted">Belum ada data.</td></tr>'}</tbody>
       </table>
     </div>
-  `);
+  `, true);
 }
 
 function openMember(id) {
@@ -877,7 +983,17 @@ function viewKUA() {
 
 function viewKegiatan() {
   const kegiatan = Array.isArray(S.data.kegiatan) ? S.data.kegiatan : [];
-  $('#app').innerHTML = `<div class="fade-in"><h1 style="margin-bottom:24px;">Jadwal Kegiatan</h1><div class="list-grid">${kegiatan.map(x => `<div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;"><div style="display:flex; justify-content:space-between; align-items:start;"><span class="chip-btn" style="background:var(--primary); color:white;">${esc(x.kategori || 'Umum')}</span><span class="text-muted" style="font-weight:700;">${esc(x.status || 'Rencana')}</span></div><div><h3 style="font-size:16px; margin-bottom:4px;">${esc(x.nama)}</h3><div class="text-muted">📅 ${esc(x.tanggal)} ${x.waktu ? `• ${esc(x.waktu)}` : ''}</div><div class="text-muted">📍 ${esc(x.lokasi)}</div></div></div>`).join('')}</div></div>`;
+  $('#app').innerHTML = `
+    <div class="fade-in">
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:24px;">
+        <h1>Jadwal Kegiatan</h1>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="chip-btn" style="background:var(--purple); color:white;" onclick="openBinrohtal('rutan')">Binrohtal Rutan</button>
+          <button class="chip-btn" style="background:var(--primary); color:white;" onclick="openBinrohtal('polres')">Binrohtal Polres</button>
+        </div>
+      </div>
+      <div class="list-grid">${kegiatan.map(x => `<div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;"><div style="display:flex; justify-content:space-between; align-items:start;"><span class="chip-btn" style="background:var(--primary); color:white;">${esc(x.kategori || 'Umum')}</span><span class="text-muted" style="font-weight:700;">${esc(x.status || 'Rencana')}</span></div><div><h3 style="font-size:16px; margin-bottom:4px;">${esc(x.nama)}</h3><div class="text-muted">📅 ${esc(x.tanggal)} ${x.waktu ? `• ${esc(x.waktu)}` : ''}</div><div class="text-muted">📍 ${esc(x.lokasi)}</div></div></div>`).join('')}</div>
+    </div>`;
 }
 
 function viewProfil() {
