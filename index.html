@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#f5f5f7" />
+<meta name="theme-color" content="#f4f5f8" />
 <title>MyIPARI (PD IPARI Kab. Bangkalan)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@ a { text-decoration: none; color: var(--primary); }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 input, select { font-family: inherit; font-size: 16px; outline: none; }
 
-/* 1. TEKSTUR BACKGROUND: Mesh kalem + dot grid redup + grain halus */
+/* TEKSTUR BACKGROUND */
 .bg-mesh {
   position: fixed; inset: 0; z-index: -2;
   background:
@@ -93,10 +93,11 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .brand-logo { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; background: white; padding: 4px; }
 .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
 .brand-sub { font-size: 11px; color: var(--txt-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-.header-actions { display: flex; gap: 8px; }
-.icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s var(--spring), background 0.2s; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--glass-border); color: var(--txt-main); transition: transform 0.2s var(--spring), background 0.2s, color 0.2s, box-shadow 0.2s; }
 .icon-btn:hover { background: var(--glass-hover); }
 .icon-btn:active { transform: scale(0.9); }
+.icon-btn.bgm-on { background: rgba(0, 122, 255, 0.16); color: var(--primary); box-shadow: 0 0 0 1px rgba(0, 122, 255, 0.25); }
 .desktop-nav { display: none; gap: 4px; }
 @media (min-width: 1024px) {
   .desktop-nav { display: flex; }
@@ -104,7 +105,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
   .nav-link:hover, .nav-link.active { background: var(--glass-border); color: var(--txt-main); }
 }
 
-/* 2. HERO: Gradien lebih dalam, teks bertahap, parallax maskot, tombol interaktif */
+/* HERO */
 .hero {
   padding: clamp(24px, 5vw, 48px); border-radius: var(--radius-lg);
   background: linear-gradient(135deg, #3b4cca 0%, #5b42b8 55%, #6d48c7 100%);
@@ -137,7 +138,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; margin-top: 32px; }
 .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 
-/* 3. KARTU BENTO: Stagger, kilau kursor, gerak ikon, panah sudut kanan bawah */
+/* BENTO GRID */
 .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
 @media (min-width: 768px) { .bento-grid { grid-template-columns: repeat(4, 1fr); } }
 .bento-card {
@@ -187,7 +188,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 }
 .bento-card:hover .bento-arrow { opacity: 0.85; transform: translate(0, 0); }
 
-/* 4. SIDEBAR: Fokus pencarian animasi, denyut kalender, hover penyuluh & WA */
+/* SIDEBAR */
 .sidebar { display: flex; flex-direction: column; gap: 20px; }
 .widget { padding: 20px; border-radius: var(--radius-lg); }
 .widget-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -301,7 +302,7 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .chip-btn { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; background: var(--glass-border); transition: all 0.2s; display: inline-block; text-align: center; }
 .chip-btn.active { background: var(--primary); color: white; }
 
-/* 6. BOTTOM NAV: Liquid glass transparan, pil mengembang + label tunda, kilapan bergerak 3.6s */
+/* BOTTOM NAV: Liquid glass transparan, pil mengembang + kilapan bergerak */
 .bottom-nav {
   position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 14px; right: 14px; z-index: 60;
   display: flex; justify-content: space-around; align-items: center; padding: 8px;
@@ -376,7 +377,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .arab-only-mode .ayah-text { font-size: 32px; line-height: 2; text-align: justify; text-align-last: center; margin-bottom: 0; }
 .arab-only-mode .ayah-text::after { content: "﴿" attr(data-ayah) "﴾"; font-family: var(--font-ar); font-size: 0.7em; color: var(--primary); margin: 0 8px; }
 
-/* 5. SKELETON LEBIH HALUS & TOAST */
 .skeleton {
   background: linear-gradient(100deg, rgba(128,128,136,0.08) 25%, rgba(128,128,136,0.16) 50%, rgba(128,128,136,0.08) 75%);
   background-size: 220% 100%; animation: shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; border-radius: var(--radius-md);
@@ -406,7 +406,6 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 .audio-controls .btn-close { background: rgba(255, 59, 48, 0.1); color: var(--danger); }
 .audio-controls .btn-close:hover { background: var(--danger); color: white; }
 
-/* KURANGI GERAKAN (prefers-reduced-motion) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -442,6 +441,9 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
   </nav>
 
   <div class="header-actions">
+    <button class="icon-btn" id="btn-bgm" aria-label="Musik Latar" title="Nyalakan / Matikan Lagu Latar">
+      <svg id="bgm-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </button>
     <button class="icon-btn" id="btn-theme" aria-label="Toggle Theme">
       <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -496,12 +498,19 @@ h3 { font-size: clamp(16px, 3vw, 20px); font-weight: 700; letter-spacing: -0.01e
 </div>
 
 <audio id="global-audio"></audio>
+<audio id="bgm-audio" loop preload="auto"></audio>
 
 <script>
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
 const CACHE_KEY = 'ipari_data_v14';
 const QURAN_CACHE = 'ipari_quran_v4';
 const THEME_KEY = 'ipari_theme';
+const BGM_KEY = 'ipari_bgm';
+
+// Letakkan file MP3 di repo GitHub bernama lagu-ipari.mp3, atau isi URL langsung di sini / di tab Profil
+const DEFAULT_BGM_URL = './lagu-ipari.mp3';
+// Opsional: isi link YouTube resmi di sini jika belum ada di tab Profil spreadsheet
+const YOUTUBE_FALLBACK_URL = '';
 
 const JUZ_START = [
   [1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],
@@ -513,8 +522,13 @@ const S = {
   data: null,
   route: 'beranda',
   theme: localStorage.getItem(THEME_KEY) || 'light',
-  memberMode: 'struktur', // 'struktur' | 'kecamatan' | 'abjad'
+  memberMode: 'struktur',
   memberKua: 'semua',
+  bgm: {
+    enabled: localStorage.getItem(BGM_KEY) !== 'off',
+    playing: false,
+    errored: false
+  },
   quran: {
     listMode: 'surah',
     surahList: JSON.parse(localStorage.getItem(QURAN_CACHE)) || null,
@@ -546,9 +560,117 @@ const getKValue = (obj, keywords) => {
 
 const TIM_IT_IDS = ['IPARI-BKL-074','IPARI-BKL-053','IPARI-BKL-005','IPARI-BKL-022','IPARI-BKL-050','IPARI-BKL-011','IPARI-BKL-004'];
 
+// ==================== MUSIK LATAR (BGM) ====================
+const bgmEl = $('#bgm-audio');
+bgmEl.volume = 0.16; // pelan & nyaman di latar
+
+function normalizeDriveAudioUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/\/d\/([A-Za-z0-9_-]+)/) || s.match(/[?&]id=([A-Za-z0-9_-]+)/);
+  if (m) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
+  return s;
+}
+
+function getLaguUrl() {
+  const p = S.data?.profil || {};
+  const fromProfil = getKValue(p, ['lagu ipari', 'lagu latar', 'mp3 ipari', 'mars ipari', 'audio latar']);
+  if (fromProfil) return normalizeDriveAudioUrl(fromProfil);
+  const unduhan = Array.isArray(S.data?.unduhan) ? S.data.unduhan : [];
+  const matchUnduhan = unduhan.find(u => /lagu|mars|mp3/i.test(`${u.judul || ''} ${u.tipe || ''}`) && (u.unduh || u.lihat));
+  if (matchUnduhan) return normalizeDriveAudioUrl(matchUnduhan.unduh || matchUnduhan.lihat);
+  return DEFAULT_BGM_URL;
+}
+
+function syncBgmSource() {
+  const target = getLaguUrl();
+  if (target && bgmEl.dataset.src !== target) {
+    bgmEl.dataset.src = target;
+    bgmEl.src = target;
+    S.bgm.errored = false;
+  }
+}
+
+function updateBgmUI() {
+  const btn = $('#btn-bgm');
+  const icon = $('#bgm-icon');
+  if (!btn || !icon) return;
+  const active = S.bgm.enabled && S.bgm.playing;
+  btn.classList.toggle('bgm-on', active);
+  if (S.bgm.enabled) {
+    icon.innerHTML = '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
+    btn.title = active ? 'Matikan Lagu Latar' : 'Putar Lagu Latar';
+  } else {
+    icon.innerHTML = '<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>';
+    btn.title = 'Nyalakan Lagu Latar';
+  }
+  const unduhBtn = $('#btn-unduh-lagu-play');
+  if (unduhBtn) unduhBtn.textContent = (S.bgm.playing && !bgmEl.paused) ? '⏸ Jeda Lagu' : '▶ Putar';
+}
+
+function tryPlayBgm(silent = true) {
+  if (!S.bgm.enabled || S.audio.isPlaying) { updateBgmUI(); return; }
+  syncBgmSource();
+  if (!bgmEl.src) return;
+  bgmEl.volume = 0.16;
+  bgmEl.play().then(() => {
+    S.bgm.playing = true;
+    updateBgmUI();
+  }).catch(() => {
+    S.bgm.playing = false;
+    updateBgmUI();
+    if (silent) {
+      const unlock = () => {
+        if (S.bgm.enabled && !S.audio.isPlaying && bgmEl.paused) {
+          bgmEl.play().then(() => { S.bgm.playing = true; updateBgmUI(); }).catch(() => {});
+        }
+      };
+      document.addEventListener('pointerdown', unlock, { once: true });
+      document.addEventListener('keydown', unlock, { once: true });
+    }
+  });
+}
+
+function toggleBgm() {
+  if (S.bgm.enabled && !bgmEl.paused) {
+    S.bgm.enabled = false;
+    S.bgm.playing = false;
+    bgmEl.pause();
+    localStorage.setItem(BGM_KEY, 'off');
+    updateBgmUI();
+    toast('Lagu latar dimatikan');
+  } else {
+    if (S.bgm.errored) {
+      toast('File lagu-ipari.mp3 belum tersedia');
+      return;
+    }
+    S.bgm.enabled = true;
+    localStorage.setItem(BGM_KEY, 'on');
+    if (S.audio.isPlaying) audioStop();
+    syncBgmSource();
+    bgmEl.volume = 0.16;
+    bgmEl.play().then(() => {
+      S.bgm.playing = true;
+      updateBgmUI();
+      toast('Lagu latar dinyalakan');
+    }).catch(() => {
+      toast('Gagal memutar lagu latar');
+    });
+  }
+}
+
+bgmEl.addEventListener('error', () => {
+  S.bgm.errored = true;
+  S.bgm.playing = false;
+  updateBgmUI();
+});
+
 function init() {
   setTheme(S.theme);
+  updateBgmUI();
   if (window.innerWidth < 1024) $('#bottom-nav').classList.add('show');
+
+  $('#btn-bgm').onclick = toggleBgm;
 
   document.body.addEventListener('click', e => {
     const btn = e.target.closest('[data-go]');
@@ -561,7 +683,6 @@ function init() {
     }
   });
 
-  // Navigasi keyboard panah kiri/kanan pada bottom-nav
   const bottomNav = $('#bottom-nav');
   bottomNav.addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -574,7 +695,6 @@ function init() {
     tabs[nextIdx].click();
   });
 
-  // Parallax gulir ringan untuk maskot hero
   window.addEventListener('scroll', () => {
     if (prefersReducedMotion()) return;
     const mascot = document.querySelector('.hero-mascot');
@@ -606,6 +726,7 @@ function init() {
   
   $('#app').innerHTML = `<div class="fade-in desktop-layout" style="padding-top:20px;"><div><div class="skeleton" style="height:250px; margin-bottom:24px; border-radius:24px;"></div><div class="skeleton" style="height:150px; margin-bottom:24px; border-radius:24px;"></div></div><div class="sidebar"><div class="skeleton" style="height:150px; margin-bottom:20px; border-radius:24px;"></div><div class="skeleton" style="height:250px; border-radius:24px;"></div></div></div>`;
   fetchData(false);
+  tryPlayBgm(true);
 }
 
 function navigate(route) { location.hash = route; }
@@ -626,7 +747,7 @@ function setTheme(t) {
 async function fetchData(force = false) {
   if (!force) {
     const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) { try { S.data = JSON.parse(cached); render(); } catch(e) {} }
+    if (cached) { try { S.data = JSON.parse(cached); render(); syncBgmSource(); } catch(e) {} }
   }
   try {
     const res = await fetch(GAS_API_URL + (force ? '?action=refresh' : ''));
@@ -638,6 +759,7 @@ async function fetchData(force = false) {
 
     S.data = fetchedData;
     localStorage.setItem(CACHE_KEY, JSON.stringify(S.data));
+    syncBgmSource();
     render();
     if (force) toast('Data berhasil diperbarui');
   } catch (e) {
@@ -676,23 +798,35 @@ function render() {
   }
 }
 
-// MEDSOS DINAMIS
-function renderSocials(p) {
-  const socials = {
-    'Facebook': { icon: '<path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>', color: 'social-fb', name: 'Facebook' },
-    'Instagram': { icon: '<path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2M7.6 4C5.6 4 4 5.6 4 7.6V16.4C4 18.4 5.6 20 7.6 20H16.4C18.4 20 20 18.4 20 16.4V7.6C20 5.6 18.4 4 16.4 4H7.6M17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5M12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7M12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z"/>', color: 'social-ig', name: 'Instagram' },
-    'TikTok': { icon: '<path d="M12.5 2H15.5V6.5C16.8 5.8 18.3 5.8 20 6.5V9.5C19 9 17.8 8.8 16.5 9.2V15.5C16.5 19 14 21 10.5 21C7.5 21 5 18.8 5 15.5C5 12 8 10.5 11 11V14C10 13.5 8.5 14 8.5 15.5C8.5 17 9.5 18 11 18C12.5 18 13.5 17 13.5 15.5V2Z"/>', color: 'social-tt', name: 'TikTok' },
-    'YouTube': { icon: '<path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/>', color: 'social-yt', name: 'YouTube' },
-    'Twitter': { icon: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>', color: 'social-tw', name: 'Twitter' },
-    'WhatsApp': { icon: '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>', color: 'social-wa', name: 'WhatsApp' },
-    'Website': { icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>', color: 'social-web', name: 'Website' }
-  };
+// MEDSOS DINAMIS (Case-insensitive + normalisasi https:// + fallback YouTube)
+function normalizeSocialUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^(www\.|facebook\.com|fb\.com|instagram\.com|tiktok\.com|youtube\.com|youtu\.be|twitter\.com|x\.com|wa\.me)/i.test(s)) {
+    return 'https://' + s;
+  }
+  return '';
+}
 
+function renderSocials(p) {
+  const socials = [
+    { keys: ['facebook', 'fb'], icon: '<path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>', color: 'social-fb', name: 'Facebook' },
+    { keys: ['instagram', 'ig'], icon: '<path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2M7.6 4C5.6 4 4 5.6 4 7.6V16.4C4 18.4 5.6 20 7.6 20H16.4C18.4 20 20 18.4 20 16.4V7.6C20 5.6 18.4 4 16.4 4H7.6M17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5M12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7M12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z"/>', color: 'social-ig', name: 'Instagram' },
+    { keys: ['tiktok'], icon: '<path d="M12.5 2H15.5V6.5C16.8 5.8 18.3 5.8 20 6.5V9.5C19 9 17.8 8.8 16.5 9.2V15.5C16.5 19 14 21 10.5 21C7.5 21 5 18.8 5 15.5C5 12 8 10.5 11 11V14C10 13.5 8.5 14 8.5 15.5C8.5 17 9.5 18 11 18C12.5 18 13.5 17 13.5 15.5V2Z"/>', color: 'social-tt', name: 'TikTok' },
+    { keys: ['youtube', 'yt'], fallback: YOUTUBE_FALLBACK_URL, icon: '<path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/>', color: 'social-yt', name: 'YouTube' },
+    { keys: ['twitter', 'x'], icon: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>', color: 'social-tw', name: 'Twitter' },
+    { keys: ['whatsapp', 'wa'], icon: '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>', color: 'social-wa', name: 'WhatsApp' },
+    { keys: ['website', 'web'], icon: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>', color: 'social-web', name: 'Website' }
+  ];
+
+  const pEntries = Object.entries(p || {});
   let html = '';
-  for (const key in socials) {
-    if (p[key] && p[key].startsWith('http')) {
-      const s = socials[key];
-      html += `<a href="${esc(p[key])}" target="_blank" rel="noopener" class="social-icon ${s.color}" title="${s.name}">
+  for (const s of socials) {
+    const found = pEntries.find(([k]) => s.keys.some(alias => k.trim().toLowerCase() === alias || k.trim().toLowerCase().includes(alias)));
+    const url = normalizeSocialUrl((found && found[1]) || s.fallback || '');
+    if (url) {
+      html += `<a href="${esc(url)}" target="_blank" rel="noopener" class="social-icon ${s.color}" title="${s.name}" aria-label="${s.name}">
                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">${s.icon}</svg>
                </a>`;
     }
@@ -700,7 +834,7 @@ function renderSocials(p) {
   return html;
 }
 
-// Helper: Bangun daftar penyuluh dengan prioritas Struktur & Bidang, lalu mode Kecamatan / Abjad
+// DAFTAR PENYULUH: Struktur & Bidang dulu, cari semua, pilihan Kecamatan & Abjad
 function getStrukturOrderMap() {
   const pengurus = Array.isArray(S.data?.pengurus) ? S.data.pengurus : [];
   const bidangList = Array.isArray(S.data?.bidang) ? S.data.bidang : [];
@@ -774,7 +908,6 @@ function renderSidebarMembers() {
       });
 
     if (q) {
-      // Saat mencari: tampilkan yang ada di Struktur & Bidang dulu, baru semua penyuluh lainnya
       const othersList = anggota
         .filter(m => !isInStruktur(m) && matchQuery(m))
         .sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id', { sensitivity: 'base' }));
@@ -789,7 +922,6 @@ function renderSidebarMembers() {
         html += othersList.map(m => memberRowHTML(m, null)).join('');
       }
     } else {
-      // Default: tampil yang ada di Struktur & Bidang dulu
       totalShown = strukturList.length;
       if (strukturList.length) {
         html += `<div class="member-group-title">Struktur & Bidang (${strukturList.length})</div>`;
@@ -821,7 +953,6 @@ function renderSidebarMembers() {
       html += list.map(m => memberRowHTML(m, getStrukturInfo(m))).join('');
     });
   } else {
-    // Mode Abjad: benar-benar semua penyuluh A-Z
     const allSorted = anggota
       .filter(matchQuery)
       .sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id', { sensitivity: 'base' }));
@@ -886,7 +1017,6 @@ function viewBeranda() {
     else if (jenis.includes('pengeluaran')) saldo -= nominal;
   });
 
-  // Kumpulkan daftar kecamatan unik untuk dropdown filter
   const kuaList = [...new Set([
     ...(Array.isArray(S.data.kua) ? S.data.kua.map(k => k.nama) : []),
     ...anggota.map(a => a.kua)
@@ -1006,7 +1136,7 @@ function viewBeranda() {
           <div class="bento-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
           <div>
             <div class="bento-title">Unduhan</div>
-            <div class="bento-desc">SK & Dokumen</div>
+            <div class="bento-desc">SK, Dokumen & Lagu IPARI</div>
           </div>
           <span class="bento-arrow">↗</span>
         </div>
@@ -1067,7 +1197,6 @@ function viewBeranda() {
     ${footerHTML}
   `;
 
-  // Parallax maskot mengikuti kursor
   const heroEl = $('#hero-card');
   const mascotEl = heroEl?.querySelector('.hero-mascot');
   if (heroEl && mascotEl && !prefersReducedMotion()) {
@@ -1088,7 +1217,6 @@ function viewBeranda() {
     });
   }
 
-  // Kilau kursor pada setiap kartu bento
   $$('#bento-grid .bento-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       if (prefersReducedMotion()) return;
@@ -1098,7 +1226,6 @@ function viewBeranda() {
     });
   });
 
-  // Event Pencarian & Mode Daftar Penyuluh
   $('#sidebar-search').oninput = () => renderSidebarMembers();
   $$('#member-mode-tabs .member-tab').forEach(btn => {
     btn.onclick = () => {
@@ -1115,7 +1242,6 @@ function viewBeranda() {
   renderSidebarMembers();
   runCountUps();
 
-  // Kalender pekan ini
   const calEl = $('#sidebar-cal');
   const monthEl = $('#cal-month');
   const today = new Date();
@@ -1453,7 +1579,42 @@ function viewProfil() {
 
 function viewUnduhan() {
   const unduhan = Array.isArray(S.data.unduhan) ? S.data.unduhan : [];
-  $('#app').innerHTML = `<div class="fade-in"><h1 style="margin-bottom:24px;">Pusat Unduhan</h1><div class="list-grid">${unduhan.map(x => `<div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;"><div><span class="text-muted" style="font-weight:700;">${esc(x.kategori)}</span><h3 style="font-size:16px; margin:4px 0 8px 0;">${esc(x.judul)}</h3><p class="text-muted" style="margin-bottom:16px;">${esc(x.deskripsi)}</p></div><div style="display:flex; gap:8px;">${x.siap && x.unduh ? `<a href="${esc(x.unduh)}" target="_blank" class="chip-btn" style="flex:1; text-align:center; background:var(--primary); color:white; text-decoration:none;">Unduh</a>` : `<span class="chip-btn" style="flex:1; text-align:center; opacity:0.5;">Segera</span>`}</div></div>`).join('')}</div></div>`;
+  const laguUrl = getLaguUrl();
+  const hasLaguInSheet = unduhan.some(x => /lagu.*ipari|mars.*ipari/i.test(x.judul || ''));
+
+  const laguCardHTML = !hasLaguInSheet ? `
+    <div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid rgba(0,122,255,0.28);">
+      <div>
+        <span class="text-muted" style="font-weight:700; color:var(--primary);">Audio • MP3</span>
+        <h3 style="font-size:16px; margin:4px 0 8px 0;">Lagu IPARI (MP3)</h3>
+        <p class="text-muted" style="margin-bottom:16px;">Lagu resmi IPARI — dapat diputar langsung atau diunduh dalam format MP3.</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-unduh-lagu-play" onclick="toggleBgm()" class="chip-btn" style="flex:1; background:var(--glass-border); color:var(--txt-main);">${(S.bgm.playing && !bgmEl.paused) ? '⏸ Jeda Lagu' : '▶ Putar'}</button>
+        <a href="${esc(laguUrl)}" download="Lagu-IPARI.mp3" target="_blank" rel="noopener" class="chip-btn" style="flex:1; text-align:center; background:var(--primary); color:white; text-decoration:none;">Unduh MP3</a>
+      </div>
+    </div>
+  ` : '';
+
+  $('#app').innerHTML = `
+    <div class="fade-in">
+      <h1 style="margin-bottom:24px;">Pusat Unduhan</h1>
+      <div class="list-grid">
+        ${laguCardHTML}
+        ${unduhan.map(x => `
+          <div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="text-muted" style="font-weight:700;">${esc(x.kategori)}</span>
+              <h3 style="font-size:16px; margin:4px 0 8px 0;">${esc(x.judul)}</h3>
+              <p class="text-muted" style="margin-bottom:16px;">${esc(x.deskripsi)}</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              ${x.siap && x.unduh ? `<a href="${esc(x.unduh)}" target="_blank" rel="noopener" class="chip-btn" style="flex:1; text-align:center; background:var(--primary); color:white; text-decoration:none;">Unduh</a>` : `<span class="chip-btn" style="flex:1; text-align:center; opacity:0.5;">Segera</span>`}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
 }
 
 function viewSurat() {
@@ -1541,13 +1702,26 @@ function playAudio(index, title) { S.audio.title = title; S.audio.currentIndex =
 function playFromIndex(index) {
   const track = S.audio.playlist[index];
   if (!track || !track.url) { toast('Audio tidak tersedia, lanjut...'); return audioNext(); }
+  // Jeda lagu latar otomatis saat memutar Murottal
+  if (!bgmEl.paused) { bgmEl.pause(); S.bgm.playing = false; updateBgmUI(); }
   audioEl.src = track.url;
   audioEl.play().then(() => { S.audio.isPlaying = true; updatePlayerUI(); playerUI.classList.add('show'); }).catch(() => { toast('Gagal memutar audio.'); S.audio.isPlaying = false; updatePlayerUI(); });
 }
-function audioToggle() { if (!audioEl.src) return; if (S.audio.isPlaying) { audioEl.pause(); } else { audioEl.play(); } S.audio.isPlaying = !S.audio.isPlaying; updatePlayerUI(); }
+function audioToggle() {
+  if (!audioEl.src) return;
+  if (S.audio.isPlaying) { audioEl.pause(); }
+  else {
+    if (!bgmEl.paused) { bgmEl.pause(); S.bgm.playing = false; updateBgmUI(); }
+    audioEl.play();
+  }
+  S.audio.isPlaying = !S.audio.isPlaying; updatePlayerUI();
+}
 function audioNext() { let nextIdx = S.audio.currentIndex + 1; if (nextIdx >= S.audio.playlist.length) { audioStop(); return; } S.audio.currentIndex = nextIdx; playFromIndex(nextIdx); }
 function audioPrev() { let prevIdx = S.audio.currentIndex - 1; if (prevIdx < 0) return; S.audio.currentIndex = prevIdx; playFromIndex(prevIdx); }
-function audioStop() { audioEl.pause(); audioEl.currentTime = 0; audioEl.src = ''; S.audio.isPlaying = false; playerUI.classList.remove('show'); }
+function audioStop() {
+  audioEl.pause(); audioEl.currentTime = 0; audioEl.src = ''; S.audio.isPlaying = false; playerUI.classList.remove('show');
+  if (S.bgm.enabled) tryPlayBgm(true);
+}
 function updatePlayerUI() { const track = S.audio.playlist[S.audio.currentIndex]; if (!track) return; $('#audio-title').textContent = S.audio.title; $('#audio-subtitle').textContent = `Ayat ${track.ayah}`; const playIcon = $('#audio-play-icon'); if (S.audio.isPlaying) { playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; } else { playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; } }
 audioEl.addEventListener('ended', () => { audioNext(); });
 audioEl.addEventListener('error', () => { if (S.audio.isPlaying) { toast('File audio rusak, lanjut...'); audioNext(); } });
