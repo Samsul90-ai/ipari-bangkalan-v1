@@ -2,6 +2,7 @@ import { initQuran } from './quran.js?v=2';
 
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
 const APP_LOGO = './My-Ipari.png';
+const APP_MASKOT = './Maskot-Ipari.png';
 const CACHE_KEY = 'ipari_data_v15';
 const THEME_KEY = 'ipari_theme';
 const LIKES_KEY = 'ipari_social_likes';
@@ -531,7 +532,7 @@ function viewBeranda() {
   const rutanList = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('rutan'));
   const polresList = jadwalRutin.filter(j => String(j.lokasi || '').toLowerCase().includes('polres'));
   const nextRutan = rutanList[0], nextPolres = polresList[0];
-  const maskot = safeUrl(p['Maskot'], { allowRelative: true }) || 'https://bahriasyiq.ac.id/wp-content/uploads/2026/11/@kuabangkalan.png';
+  const maskot = APP_MASKOT;
 
   let saldo = 0, totalMasuk = 0, totalKeluar = 0;
   const keuangan = Array.isArray(S.data.keuangan) ? S.data.keuangan : [];
