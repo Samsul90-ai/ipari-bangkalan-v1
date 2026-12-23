@@ -104,8 +104,8 @@ h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
 .hero-media { position: relative; border-radius: var(--radius-lg); overflow: hidden; padding: 20px; min-height: 205px; background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 52%, #7c3aed 100%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
 .hero-media h1 { max-width: 68%; position: relative; z-index: 2; }
 .hero-media p { font-size: 13px; color: rgba(255,255,255,0.9); max-width: 62%; margin-top: 8px; position: relative; z-index: 2; }
-.hero-mascot { position: absolute; right: 10px; bottom: 0; height: 84%; max-height: 180px; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
-@media (max-width: 500px) { .hero-media h1 { max-width: 100%; } .hero-media p { max-width: 68%; } .hero-mascot { height: 110px; right: 6px; } }
+.hero-mascot { position: absolute; right: 6px; bottom: 0; height: 96%; max-height: 230px; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25)); }
+@media (max-width: 500px) { .hero-media h1 { max-width: 100%; } .hero-media p { max-width: 60%; } .hero-mascot { height: 150px; right: 2px; } }
 .hero-chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 2; }
 .hero-chip { padding: 8px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.2); color: #fff; backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s var(--ios-spring); }
 .hero-chip.solid { background: #fff; color: #1d4ed8; }
