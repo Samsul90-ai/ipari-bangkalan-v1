@@ -3,18 +3,18 @@
   "short_name": "IPARI BKL",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f5f7",
-  "theme_color": "#007aff",
+  "background_color": "#f5f6fa",
+  "theme_color": "#2563eb",
   "description": "Portal Digital PD IPARI Kabupaten Bangkalan",
   "icons": [
     {
-      "src": "https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192",
+      "src": "/My-Ipari.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w512",
+      "src": "/My-Ipari.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
