@@ -1,11 +1,12 @@
-const CACHE_NAME = 'ipari-pwa-v3';
+const CACHE_NAME = 'ipari-pwa-v4';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
   './My-Ipari.png',
+  './Maskot-Ipari.png',
   './css/style.css?v=2',
-  './js/app.js?v=3',
+  './js/app.js?v=4',
   './js/quran.js?v=2'
 ];
 
