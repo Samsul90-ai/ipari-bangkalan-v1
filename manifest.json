@@ -1,6 +1,6 @@
 {
   "name": "Portal PD IPARI Bangkalan",
-  "short_name": "IPARI BKL",
+  "short_name": "MyIPARI",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5f6fa",
