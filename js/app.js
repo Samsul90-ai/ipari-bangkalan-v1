@@ -249,6 +249,8 @@ function openSavedAction(id, route) {
 
 function shareText(text) {
   if (navigator.share) navigator.share({ title: 'MyIpari', text, url: location.href }).catch(() => {});
+  else navigator.clipboard?.writeText(`${text}\n${location.href}`).then(() => toast('Info disalin ke clipboard'));
+}
 
 function toggleFriend(memberId, name) {
   const exists = S.friends.includes(memberId);
@@ -579,7 +581,7 @@ function viewBeranda() {
             <button class="post-pill-btn soft" data-go="profil">Profil</button>
           </div>
           <div class="hero-media">
-            <img src="${esc(maskot)}" class="hero-mascot" alt="Maskot" referrerpolicy="no-referrer">
+            <img src="${esc(maskot)}" class="hero-mascot" alt="Maskot">
             <div><h1>Assalamu'alaikum,<br>Penyuluh Agama</h1><p>${esc(p['Judul Sambutan'] || 'Portal resmi PD IPARI Kabupaten Bangkalan. Silaturahmi, jadwal, dan layanan digital dalam satu genggaman.')}</p></div>
             <div class="hero-chip-row">
               <button class="hero-chip solid" data-go="kegiatan">${svgIc('calendar', 14)}<span>Lihat Agenda</span></button>
