@@ -1,6 +1,7 @@
 import { initQuran } from './quran.js?v=2';
 
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGv9ebmYZmyN-xHCxkFOrs1AfuQ3usOSpMlHx_1YCP3R09grid1RACl3umc7Ub5TrOKg/exec';
+const APP_LOGO = './My-Ipari.png';
 const CACHE_KEY = 'ipari_data_v15';
 const THEME_KEY = 'ipari_theme';
 const LIKES_KEY = 'ipari_social_likes';
@@ -165,7 +166,7 @@ function spotifyWidgetHTML() {
   return `
     <article class="spotify-card ${playing ? 'playing' : ''}" id="sp-card">
       <div class="sp-top">
-        <img src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" class="sp-art" alt="IPARI" referrerpolicy="no-referrer">
+        <img src="${APP_LOGO}" class="sp-art" alt="IPARI">
         <div class="sp-meta">
           <div class="sp-badge"><span class="sp-eq"><i></i><i></i><i></i></span><span>Audio Resmi IPARI</span></div>
           <div class="sp-title" id="sp-title">${esc(track.title)}</div>
@@ -505,7 +506,7 @@ function storiesStripHTML() {
     <section class="stories-wrap" aria-label="Stories Penyuluh">
       <div class="stories-strip">
         <div class="story-item" data-go="profil">
-          <div class="story-ring"><div class="av-box story-avatar-inner" style="background:#fff; padding:4px;"><img src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" alt="iparibangkalan" referrerpolicy="no-referrer" style="position:static;"></div><span class="story-badge-plus">+</span></div>
+          <div class="story-ring"><div class="av-box story-avatar-inner" style="background:#fff; padding:4px;"><img src="${APP_LOGO}" alt="iparibangkalan" style="position:static;"></div><span class="story-badge-plus">+</span></div>
           <div class="story-name">iparibangkalan</div>
         </div>
         ${members.map((m, i) => `<div class="story-item" data-act="open-member" data-id="${esc(m.id)}"><div class="story-ring ${i < 10 ? '' : 'plain'}">${memberAvatarHTML(m.id, m.nama, m.foto, 'story-avatar-inner', 'width:100%; height:100%; font-size:15px;')}</div><div class="story-name">${esc(shortName(m.nama).split(' ')[0])}</div></div>`).join('')}
@@ -517,7 +518,7 @@ function storiesStripHTML() {
 function footerHTML(p, anggota) {
   const timMembers = anggota.filter(a => TIM_IT_IDS.includes(a.id));
   const timHtml = timMembers.length ? `<div style="margin-top: 20px;"><div class="text-muted" style="text-align:center; font-size:11px; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px;">TIM IT MYIPARI</div><div class="marquee-wrapper"><div class="marquee-track">${[...timMembers, ...timMembers].map(m => `<div class="tim-card-mini" data-act="open-member" data-id="${esc(m.id)}">${memberAvatarHTML(m.id, m.nama, m.foto, '', 'width:38px; height:38px; font-size:12px;')}<div class="info"><h5>${esc(shortName(m.nama))}</h5><p>${esc(m.id === 'IPARI-BKL-074' ? 'Ketua Tim IT' : 'Anggota Tim IT')}</p></div></div>`).join('')}</div></div></div>` : '';
-  return `${timHtml}<footer class="bottom-footer"><div><img src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w400" class="footer-logo" alt="Logo" referrerpolicy="no-referrer"><div class="footer-text"><h4>${esc(p['Footer Credit'] || 'Developed by TIM-IT MyIPARI Kemenag Bangkalan')}</h4><p>${esc(p['Footer Hak Cipta'] || '© 2026 PD IPARI Kabupaten Bangkalan')}<br>Jl. Sukarno Hatta 9-a Mlajah Bangkalan 69116 Telp. 031-3096386 / Seksi Bimas Islam Kantor Kemenag Kab. Bangkalan CP. 08175096663</p></div></div><div class="footer-social">${renderSocials(p)}</div></footer>`;
+  return `${timHtml}<footer class="bottom-footer"><div><img src="${APP_LOGO}" class="footer-logo" alt="Logo"><div class="footer-text"><h4>${esc(p['Footer Credit'] || 'Developed by TIM-IT MyIPARI Kemenag Bangkalan')}</h4><p>${esc(p['Footer Hak Cipta'] || '© 2026 PD IPARI Kabupaten Bangkalan')}<br>Jl. Sukarno Hatta 9-a Mlajah Bangkalan 69116 Telp. 031-3096386 / Seksi Bimas Islam Kantor Kemenag Kab. Bangkalan CP. 08175096663</p></div></div><div class="footer-social">${renderSocials(p)}</div></footer>`;
 }
 
 // ==================== BERANDA ====================
@@ -571,7 +572,7 @@ function viewBeranda() {
       <div class="feed-stack">
         <article class="social-card">
           <div class="post-header">
-            <img style="width:40px; height:40px; border-radius:50%; object-fit:contain; background:#fff; padding:3px; border:1px solid var(--border-hair);" src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" alt="iparibangkalan" referrerpolicy="no-referrer">
+            <img style="width:40px; height:40px; border-radius:50%; object-fit:contain; background:#fff; padding:3px; border:1px solid var(--border-hair);" src="${APP_LOGO}" alt="iparibangkalan">
             <div class="post-author" data-go="profil" style="cursor:pointer;">
               <div class="post-author-row"><span>iparibangkalan</span>${VERIFIED_SVG}</div>
               <div class="post-sub">Portal Resmi PD IPARI Kab. Bangkalan • Aktif</div>
@@ -979,7 +980,7 @@ function viewProfil() {
   $('#app').innerHTML = `
     <div class="fade-in feed-stack">
       <div class="social-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-        <div style="display:flex; align-items:center; gap:12px;"><img src="https://drive.google.com/thumbnail?id=1Q8-v_by8l2iXl4pKhAUyztSoiakhjVGS&sz=w192" style="width:54px; height:54px; border-radius:50%; background:#fff; padding:4px; border:1px solid var(--border-hair);" referrerpolicy="no-referrer"><div><div style="display:flex; align-items:center; gap:5px;"><h2>iparibangkalan</h2>${VERIFIED_SVG}</div><p class="text-muted">Portal Resmi PD IPARI Kab. Bangkalan</p></div></div>
+        <div style="display:flex; align-items:center; gap:12px;"><img src="${APP_LOGO}" style="width:54px; height:54px; border-radius:50%; background:#fff; padding:4px; border:1px solid var(--border-hair);" alt="iparibangkalan"><div><div style="display:flex; align-items:center; gap:5px;"><h2>iparibangkalan</h2>${VERIFIED_SVG}</div><p class="text-muted">Portal Resmi PD IPARI Kab. Bangkalan</p></div></div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="post-pill-btn soft" data-go="pengurus">Pengurus</button><button class="post-pill-btn soft" data-go="kua">Tempat Tugas</button><button class="post-pill-btn" data-go="unduhan">Unduhan</button></div>
       </div>
       <div class="social-card">
