@@ -1,54 +1,63 @@
-const CACHE_NAME = 'ipari-pwa-v1';
+const CACHE_NAME = 'ipari-pwa-v3';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap'
+  './',
+  './index.html',
+  './manifest.json',
+  './My-Ipari.png',
+  './css/style.css?v=2',
+  './js/app.js?v=3',
+  './js/quran.js?v=2'
 ];
 
-// Install Service Worker dan simpan file ke cache
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        return cache.addAll(urlsToCache);
-      })
+    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache).catch(() => {}))
   );
 });
 
-// Ambil data dari cache jika offline
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(names => Promise.all(names.map(n => (n !== CACHE_NAME ? caches.delete(n) : null))))
+      .then(() => self.clients.claim())
+  );
+});
+
 self.addEventListener('fetch', event => {
-  // Hanya tangani request GET
-  if (event.request.method !== 'GET') return;
-  
-  // Abaikan request ke API (GAS atau EQuran) agar tidak error
-  if (event.request.url.includes('script.google.com') || event.request.url.includes('equran.id')) {
-    return; 
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return;
+
+  const url = req.url;
+  if (
+    url.includes('script.google.com') ||
+    url.includes('script.googleusercontent.com') ||
+    url.includes('equran.id')
+  ) {
+    return;
+  }
+
+  const isAppShell =
+    req.mode === 'navigate' ||
+    /\.(html|css|js)(\?|$)/i.test(url);
+
+  if (isAppShell) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
   }
 
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Kembalikan dari cache jika ada
-        if (response) {
-          return response;
-        }
-        // Jika tidak ada, ambil dari jaringan
-        return fetch(event.request);
-      })
-  );
-});
-
-// Hapus cache lama jika ada update
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.match(req).then(hit => hit || fetch(req))
   );
 });
