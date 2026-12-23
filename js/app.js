@@ -248,9 +248,7 @@ function openSavedAction(id, route) {
 }
 
 function shareText(text) {
-  if (navigator.share) navigator.share({ title: 'MyIPARI (@iparibangkalan)', text, url: location.href }).catch(() => {});
-  else navigator.clipboard?.writeText(`${text}\n${location.href}`).then(() => toast('Info disalin ke clipboard'));
-}
+  if (navigator.share) navigator.share({ title: 'MyIpari', text, url: location.href }).catch(() => {});
 
 function toggleFriend(memberId, name) {
   const exists = S.friends.includes(memberId);
