@@ -66,7 +66,7 @@ h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
 }
 .top-header-inner { max-width: 640px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
 .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.brand-logo { width: 36px; height: 36px; border-radius: 11px; object-fit: contain; background: #fff; padding: 3px; border: 1px solid var(--border-hair); }
+.brand-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: contain; background: #fff; padding: 3px; border: 1px solid var(--border-hair); }
 .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; background: linear-gradient(135deg, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .brand-sub { font-size: 11px; color: var(--txt-muted); font-weight: 600; margin-top: 2px; }
 .header-actions { display: flex; gap: 8px; align-items: center; }
