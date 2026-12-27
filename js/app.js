@@ -503,15 +503,17 @@ function renderDirectory(containerSel, searchSel, kuaSel, countSel) {
 
 function storiesStripHTML() {
   const members = getOrderedMembersForStories().slice(0, 22);
+  const itemsHTML = `
+    <div class="story-item" data-go="profil">
+      <div class="story-ring"><div class="av-box story-avatar-inner" style="background:#fff; padding:4px;"><img src="${APP_LOGO}" alt="iparibangkalan" style="position:static;"></div><span class="story-badge-plus">+</span></div>
+      <div class="story-name">iparibangkalan</div>
+    </div>
+    ${members.map((m, i) => `<div class="story-item" data-act="open-member" data-id="${esc(m.id)}"><div class="story-ring ${i < 10 ? '' : 'plain'}">${memberAvatarHTML(m.id, m.nama, m.foto, 'story-avatar-inner', 'width:100%; height:100%; font-size:15px;')}</div><div class="story-name">${esc(shortName(m.nama))}</div></div>`).join('')}
+    <div class="story-item" data-go="cari"><div class="story-ring all"><div class="av-box story-avatar-inner" style="background:var(--surface-soft); color:var(--accent); border:none;">${svgIc('arrowRight', 22)}</div></div><div class="story-name" style="color:var(--accent);">Semua</div></div>`;
   return `
     <section class="stories-wrap" aria-label="Stories Penyuluh">
       <div class="stories-strip">
-        <div class="story-item" data-go="profil">
-          <div class="story-ring"><div class="av-box story-avatar-inner" style="background:#fff; padding:4px;"><img src="${APP_LOGO}" alt="iparibangkalan" style="position:static;"></div><span class="story-badge-plus">+</span></div>
-          <div class="story-name">iparibangkalan</div>
-        </div>
-        ${members.map((m, i) => `<div class="story-item" data-act="open-member" data-id="${esc(m.id)}"><div class="story-ring ${i < 10 ? '' : 'plain'}">${memberAvatarHTML(m.id, m.nama, m.foto, 'story-avatar-inner', 'width:100%; height:100%; font-size:15px;')}</div><div class="story-name">${esc(shortName(m.nama))}</div></div>`).join('')}
-        <div class="story-item" data-go="cari"><div class="story-ring all"><div class="av-box story-avatar-inner" style="background:var(--surface-soft); color:var(--accent); border:none;">${svgIc('arrowRight', 22)}</div></div><div class="story-name" style="color:var(--accent);">Semua</div></div>
+        <div class="stories-track">${itemsHTML}${itemsHTML}</div>
       </div>
     </section>`;
 }
