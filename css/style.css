@@ -367,3 +367,31 @@ h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
 .audio-controls button { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface-soft); color: var(--txt-main); }
 .audio-controls .btn-play { width: 42px; height: 42px; background: var(--accent); color: #fff; }
 .audio-controls .btn-close { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+
+/* ==================== RESPONSIVE TABLET & DESKTOP ==================== */
+@media (min-width: 768px) {
+  .app-shell, .top-header-inner { max-width: 880px; padding-left: 20px; padding-right: 20px; }
+  .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .list-grid, .thread-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .group-divider { grid-column: 1 / -1; }
+  .surah-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bottom-footer { flex-direction: row; text-align: left; justify-content: space-between; }
+  .bottom-footer > div:first-child { display: flex; align-items: center; gap: 16px; }
+  .footer-logo { margin: 0; flex-shrink: 0; }
+  .floating-audio { right: 24px; left: auto; bottom: 24px; width: 380px; }
+}
+
+@media (min-width: 1024px) {
+  .app-shell, .top-header-inner { max-width: 1180px; padding-left: 24px; padding-right: 24px; }
+  .feed-stack:has(.hero-media) { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .feed-stack:has(.hero-media) > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .feed-stack:has(.hero-media) > :nth-child(2) { grid-column: 2; grid-row: 1; }
+  .feed-stack:has(.hero-media) > :nth-child(3) { grid-column: 1; grid-row: 2; }
+  .feed-stack:has(.hero-media) > :nth-child(4) { grid-column: 2; grid-row: 2; }
+  .feed-stack:has(.hero-media) > :nth-child(5),
+  .feed-stack:has(.hero-media) > :nth-child(6) { grid-column: 1 / -1; }
+  .feed-stack:not(:has(.hero-media)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .gallery-card { aspect-ratio: 16 / 11; }
+  .surah-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .list-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
