@@ -348,10 +348,23 @@ h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
 .ayah-text { font-family: var(--font-ar); font-size: 28px; line-height: 2.2; text-align: right; direction: rtl; margin-bottom: 14px; color: var(--txt-main); }
 .ayah-latin { font-size: 14px; font-style: italic; color: var(--accent); margin-bottom: 6px; line-height: 1.5; }
 .ayah-trans { font-size: 14.5px; color: var(--txt-main); line-height: 1.6; }
-.arab-only-mode .ayah-block { padding: 12px 14px; background: transparent; border: none; border-bottom: 1px dashed var(--border-hair); border-radius: 0; margin-bottom: 0; box-shadow: none; }
+#ayah-container.arab-only-mode {
+  background: var(--surface);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-xl);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  direction: rtl;
+  text-align: justify;
+  text-align-last: center;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.arab-only-mode .ayah-block { display: inline; padding: 0; background: transparent; border: none; margin: 0; box-shadow: none; }
 .arab-only-mode .ayah-latin, .arab-only-mode .ayah-trans, .arab-only-mode .ayah-tools { display: none; }
-.arab-only-mode .ayah-text { font-size: 32px; line-height: 2; text-align: justify; text-align-last: center; margin-bottom: 0; }
-.arab-only-mode .ayah-text::after { content: "﴿" attr(data-ayah) "﴾"; font-family: var(--font-ar); font-size: 0.7em; color: var(--accent); margin: 0 8px; }
+.arab-only-mode .ayah-text { display: inline; line-height: 2.35; margin: 0; word-spacing: 2px; }
+.arab-only-mode .ayah-text::after { content: " ﴿" attr(data-ayah) "﴾ "; font-family: var(--font-ar); font-size: 0.74em; color: var(--accent); white-space: nowrap; }
+@media (max-width: 500px) { #ayah-container.arab-only-mode { padding: 18px 14px; } }
 
 .skeleton { background: linear-gradient(100deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.22) 50%, rgba(148,163,184,0.12) 75%); background-size: 220% 100%; animation: shimmer 1.6s infinite; border-radius: var(--radius-lg); }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
