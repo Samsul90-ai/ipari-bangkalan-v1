@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ipari-pwa-v7';
+const CACHE_NAME = 'ipari-pwa-v8';
 const urlsToCache = [
   './',
   './index.html',
